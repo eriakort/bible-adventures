@@ -14,8 +14,11 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 | David and Goliath | 1 Samuel 17 | 7 |
 | Jonah and the Great Fish | Jonah 1–4 | 6 |
 | Daniel in the Lions’ Den | Daniel 6 | 6 |
-
-Planned: the Birth of Jesus, Jesus Calms the Storm, Feeding the 5,000, the Resurrection.
+| The Birth of Jesus | Luke 1–2; Matthew 2 | 6 |
+| Jesus Calms the Storm | Mark 4 | 5 |
+| Jesus Heals | Mark 2, 5, 10; Luke 17 | 6 |
+| Feeding the Five Thousand | John 6; Mark 6 | 6 |
+| Jesus Is Risen | the four Gospels | 6 |
 
 ## How to play
 

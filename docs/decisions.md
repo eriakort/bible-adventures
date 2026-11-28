@@ -39,3 +39,11 @@ Creation (Genesis 1–2), Noah’s Ark (Genesis 6–9), Joseph (Genesis 37–50)
 - **Red Sea:** the pillar of cloud and fire, 600 chariots, a strong east wind all night, and walls of water on both sides. The drowning of the army is told, not shown.
 - **Jericho:** Rahab’s scarlet cord; seven priests with rams’ horns in front of the ark; six silent days, then seven circuits. Joshua 6:21 is left out and flagged for parents. The text doesn’t say whether Rahab’s part of the wall stood.
 - **Scenes without a verse box:** for a few scenes (Creation days 2–5, Red Sea 14:19–20, Rahab in Joshua 2) the verse text couldn't be fetched, so they use narration with references only. Paraphrases are never presented as Bible quotations.
+
+## Gospel stories
+- **Jesus** is drawn as a first-century Jewish man in a plain tunic and cloak, with no halo. The Bible doesn't describe his appearance.
+- **Birth:** no donkey, innkeeper or animals (Luke mentions none). The Magi are not counted (Matthew doesn't say how many), and they visit a house, separate from the shepherds.
+- **Storm:** a Galilee fishing boat of about 8 m, not a large ship.
+- **Jesus Heals:** the paralysed man through the roof, the woman who touched his cloak, Jairus's daughter, the ten men with leprosy and Bartimaeus. The parent notes explain that the Greek word for "healed" also means "saved" (NIV "healed you" / Nuova Riveduta "ti ha salvato").
+- **Easter:** the crucifixion is shown only as small dark shapes in the distance. Each scene takes its details from the Gospel it cites, without combining all four accounts.
+- **Verses from several books** in one story: a verse can carry its own book (`b`), and references are grouped by book and chapter.

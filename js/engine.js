@@ -75,10 +75,12 @@ function renderTask() {
 }
 function verses() { const S = scene(); return (S.v || []).concat(st[idx].done && S.vDone ? S.vDone : []); }
 function refText(keys) {
+  /* Group verses by book and chapter: "Luke 2:7, 11; Matthew 2:2" */
   const parts = [];
-  keys.forEach((k) => { const [c, v] = T(story.V[k].r).split(':'); const last = parts[parts.length - 1]; if (last && last.c === c) last.v.push(v); else parts.push({ c, v: [v] }); });
+  keys.forEach((k) => { const V = story.V[k], bk = T(V.b || story.book), [c, v] = T(V.r).split(':'); const last = parts[parts.length - 1];
+    if (last && last.bk === bk && last.c === c) last.v.push(v); else parts.push({ bk, c, v: [v] }); });
   const fmt = (vs) => { const n = vs.map((x) => parseInt(x, 10)); return vs.length > 1 && n.every((x, i) => !i || x === n[i - 1] + 1) && vs.every((x) => /^\d+$/.test(x)) ? vs[0] + '–' + vs[vs.length - 1] : vs.join(', '); };
-  return T(story.book) + parts.map((p) => p.c + ':' + fmt(p.v)).join('; ') + (lang === 'en' ? ' (NIV)' : ' (Nuova Riveduta 2006)');
+  return parts.map((p, i) => (i && parts[i - 1].bk === p.bk ? '' : p.bk) + p.c + ':' + fmt(p.v)).join('; ') + (lang === 'en' ? ' (NIV)' : ' (Nuova Riveduta 2006)');
 }
 function renderQuiz() {
   const S = scene(), s = st[idx], el = $('#quiz'), Q = S.quiz;

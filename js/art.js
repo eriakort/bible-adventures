@@ -86,4 +86,36 @@ B.kneel = (o) => {
  ${beard ? `<path d="M6 -70 Q14 -56 16 -72Z" fill="${hair}"/>` : ''}
  <circle cx="10" cy="-76" r="1.6" fill="#22170c"/></g>`;
 };
+
+/* Jesus: a first-century Jewish man in a plain tunic and outer cloak. No halo; the text gives no description of his looks. */
+B.jesus = (x, y, s, o = {}) => B.person({ x, y, s, tunic: '#ece2cc', hair: '#3b2414', beard: 1, robe: 1, skin: '#b98256', ...o,
+  over: '<path d="M-14 -72 Q-24 -40 -18 -6 L-8 -6 Q-12 -40 6 -70Z" fill="#8a5a3a"/>' + (o.over || '') });
+/* Disciples and crowds */
+B.PALETTE = ['#5b7fa6', '#a35b3a', '#c9774a', '#6a7a3a', '#d8a73c', '#3f6f8a', '#b98a6a', '#8a5a3a'];
+B.crowd = (x, y, cols, rows, s = .55, gap = 26) => {
+  let out = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = r * cols + c, v = i % 3 === 1;
+    out += B.person({ x: x + c * gap + (r % 2) * gap / 2, y: y + r * 16, s: s * (i % 5 === 4 ? .7 : 1), tunic: B.PALETTE[i % 8], hair: '#2a1a0c', veil: v ? B.PALETTE[(i + 3) % 8] : '', robe: v, beard: v ? 0 : 1 });
+  }
+  return out;
+};
+/* An angel: the Bible rarely describes angels' looks, so the game shows only light. */
+B.angel = (x, y, r = 90) => `<g class="pulse"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#holy)"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#fffbe6" opacity=".9"/></g>`;
+
+/* A reusable "tap N times" task. The scene's art reads a.st.k (taps so far); update() changes the drawing after each tap. */
+B.k = (d, a, n) => (d ? n : (a.st.k || 0));
+B.steps = (o) => ({
+  task: 1,
+  act: (el, a) => {
+    if (a.st.done || el.dataset.act !== o.act || a.data.busy || (o.guard && !o.guard(el, a))) return;
+    a.st.k = (a.st.k || 0) + 1; const k = a.st.k; if (o.update) o.update(a, k, el);
+    if (o.guard) { el.removeAttribute('data-act'); el.removeAttribute('tabindex'); el.style.cursor = 'default'; }
+    const m = o.msgs && o.msgs[k - 1];
+    const fin = () => { if (k >= o.n) a.done(o.done || m); else { if (m) a.toast(a.T(m), 1); a.renderTask(); } };
+    if (o.wait) { a.data.busy = true; a.renderTask(); setTimeout(() => { if (!a.still()) return; a.data.busy = false; fin(); }, o.wait); } else fin();
+  },
+  taskHTML: (a) => a.st.done ? '' : (o.btn ? `<button class="big" data-act="${o.act}" ${a.data.busy ? 'disabled' : ''}>${a.T(typeof o.btn === 'function' ? o.btn(a.st.k || 0) : o.btn)}</button>` : '') +
+    (o.label ? `<span>${a.T(o.label)}</span>` : '') + (o.n > 1 ? `<span class="slots">${Array.from({ length: o.n }, (_, i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>` : '')
+});
 }
