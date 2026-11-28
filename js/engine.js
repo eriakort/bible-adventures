@@ -33,6 +33,7 @@ const UI = {
   en: {
     title: 'Bible Adventures', tag: 'Play the stories, read the verses', choose: 'Choose a story',
     menu: '← All stories', next: 'Next', back: 'Back', again: 'Back to the stories',
+    replay: 'Play again', nextStory: 'Next story →',
     read: 'Read aloud', reading: 'Reading…', q: 'Question',
     memory: 'Memory verse: pick the missing word',
     buildVerse: 'Memory verse: tap the words in order!',
@@ -80,6 +81,7 @@ const UI = {
   it: {
     title: 'Avventure nella Bibbia', tag: 'Gioca le storie, leggi i versetti', choose: 'Scegli una storia',
     menu: '← Tutte le storie', next: 'Avanti', back: 'Indietro', again: 'Torna alle storie',
+    replay: 'Rigioca', nextStory: 'Storia successiva →',
     read: 'Leggi ad alta voce', reading: 'Sto leggendo…', q: 'Domanda',
     memory: 'Versetto da ricordare: scegli la parola mancante',
     buildVerse: 'Versetto da ricordare: tocca le parole in ordine!',
@@ -789,11 +791,30 @@ function renderQuiz() {
   const last = idx === story.scenes.length - 1, m = story.scenes.length;
   const stars = st.filter((x) => x.ok && x.first).length;
 
+  const endActions = () => {
+    if (!last || !s.ok) return '';
+    const nextIdx = B.stories.indexOf(story) + 1;
+    const nxt = nextIdx > 0 && nextIdx < B.stories.length ? B.stories[nextIdx] : null;
+    return `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(m - stars)} ${U('stars')(stars, m)}</div>
+      <div class="row" style="gap:8px;justify-content:flex-start">
+        <button class="ghost" id="replayStory">${U('replay')}</button>
+        ${nxt ? `<button class="primary" id="nextStory">${U('nextStory')}</button>` : ''}
+      </div>`;
+  };
+  const bindEndActions = () => {
+    $('#replayStory')?.addEventListener('click', () => { SFX.tap(); openStory(story); });
+    $('#nextStory')?.addEventListener('click', () => {
+      SFX.tap();
+      const nextIdx = B.stories.indexOf(story) + 1;
+      if (nextIdx > 0 && nextIdx < B.stories.length) location.hash = B.stories[nextIdx].id;
+    });
+  };
+
   if (Q.memory && age === '8-12') {
     ensureVerseState(s, Q);
     if (s.ok) {
-      el.innerHTML = `<span class="lbl">${U('buildVerse')}</span><p class="verse-done">${sc(s.vTarget.join(' '))}</p>` +
-        (last ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(m - stars)} ${U('stars')(stars, m)}</div>` : '');
+      el.innerHTML = `<span class="lbl">${U('buildVerse')}</span><p class="verse-done">${sc(s.vTarget.join(' '))}</p>${endActions()}`;
+      bindEndActions();
       return;
     }
     const pickedSet = new Set(s.vPicked);
@@ -840,10 +861,10 @@ function renderQuiz() {
     return;
   }
 
-  el.innerHTML = `<span class="lbl">${Q.memory ? U('memory') : U('q')}</span><h4>${sc(T(Q.q))}</h4><div class="opts">${Q.o.map((o, i) => `<button data-i="${i}" class="${s.ok && i === Q.a ? 'right' : ''}" ${s.ok ? 'disabled' : ''}>${sc(T(o))}</button>`).join('')}</div>` +
-    (last && s.ok ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(m - stars)} ${U('stars')(stars, m)}</div>` : '');
+  el.innerHTML = `<span class="lbl">${Q.memory ? U('memory') : U('q')}</span><h4>${sc(T(Q.q))}</h4><div class="opts">${Q.o.map((o, i) => `<button data-i="${i}" class="${s.ok && i === Q.a ? 'right' : ''}" ${s.ok ? 'disabled' : ''}>${sc(T(o))}</button>`).join('')}</div>${endActions()}`;
+  bindEndActions();
 
-  el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  el.querySelectorAll('.opts button').forEach((b) => b.addEventListener('click', () => {
     if (s.ok) return;
     if (+b.dataset.i === Q.a) {
       completeQuiz(s, last);
@@ -979,6 +1000,25 @@ function triggerEgg(el) {
   setTimeout(() => el.classList.remove('egg-pop'), 550);
 }
 
+function setDropRing(el, active) {
+  $('#dropTargetRing')?.remove();
+  const layer = $('#fx');
+  if (!el || !layer) return;
+  const tx = +(el.dataset.dropX ?? 480);
+  const ty = +(el.dataset.dropY ?? 270);
+  const tr = Math.min(130, Math.max(48, +(el.dataset.dropR ?? 180) * 0.55));
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('id', 'dropTargetRing');
+  c.setAttribute('cx', String(tx));
+  c.setAttribute('cy', String(ty));
+  c.setAttribute('r', String(tr));
+  c.setAttribute('fill', active ? 'rgba(127, 208, 138, 0.22)' : 'rgba(255, 251, 230, 0.14)');
+  c.setAttribute('stroke', active ? '#7fd08a' : '#fffbe6');
+  c.setAttribute('stroke-width', active ? '5' : '3.5');
+  c.setAttribute('stroke-dasharray', '10 8');
+  layer.appendChild(c);
+}
+
 $('#art').addEventListener('pointerdown', (e) => {
   if (!story) return;
   const el = e.target.closest('[data-drag]');
@@ -1000,6 +1040,10 @@ window.addEventListener('pointermove', (e) => {
   }
   if (dragState.moved) {
     dragState.el.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) ${dragState.baseTransform}`);
+    const tx = +(dragState.el.dataset.dropX ?? 480);
+    const ty = +(dragState.el.dataset.dropY ?? 270);
+    const tr = +(dragState.el.dataset.dropR ?? 180);
+    setDropRing(dragState.el, Math.hypot(cx - tx, cy - ty) <= tr);
   }
 });
 
@@ -1008,6 +1052,7 @@ window.addEventListener('pointerup', (e) => {
   const { el, moved, baseTransform } = dragState;
   dragState = null;
   el.classList.remove('dragging');
+  setDropRing(null);
   if (!moved) return;
   const [cx, cy] = svgCoords(e.clientX, e.clientY);
   const tx = +(el.dataset.dropX ?? 480);

@@ -22,13 +22,14 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 
 ## How to play
 
-Download or clone the repo and open `index.html` in any modern browser. Keep the `js/` and `stories/` folders next to it. There's nothing to install and no build step.
+Run `npm install` and `npm start` (or open via a local server) on port `3000`. You can also install the app onto a tablet or phone for offline play.
 
-- Choose a story from the menu. Your best star score for each story is remembered on that device.
-
+- Choose a story from the menu. Your best star score, Sticker Chest badges, and Challenge Crowns are saved on that device.
+- Switch between **Ages 5–7** (with optional Auto-read) and **Ages 8–12** (with an interactive memory-verse word builder).
 - Use **English / Italiano** at the top to switch language at any time.
-- Tap **Read aloud** to hear the story or the verse in your device's built-in voice.
-- Each scene ends with a question. A correct first try earns a star.
+- Tap **Read aloud** to hear the story or verse with follow-along word highlighting.
+- Tap or drag interactive scene items, discover hidden animal and nature reactions, switch to **Coloring** mode, or **Print** any scene as a coloring page.
+- Try **Challenge** from the story shelf for chronological **Timeline Order** and **Quiz Blitz** rounds.
 
 ## How the game stays faithful to the Bible
 
@@ -48,13 +49,18 @@ This project is for personal family use. The NIV free-use guidelines have limits
 ## Project structure
 
 ```
-index.html          Page layout and styles
-js/art.js           Shared drawing helpers (people, skies, animals)
-js/engine.js        Story menu, scene flow, verses, questions, language switch
-stories/*.js        One file per story: verses, scenes, art, questions, parent notes
-docs/decisions.md   Design and accuracy decisions
+index.html            Page layout, styles, print & coloring CSS, modals
+server.js             Express static server on port 3000
+manifest.webmanifest  Web App Manifest for tablet/mobile installation
+sw.js                 Offline Service Worker caching assets and stories
+icons/                SVG and PNG app icons (180, 192, 512, maskable)
+js/sfx.js             Procedural Web Audio sound effects
+js/art.js             Shared SVG drawing helpers, animals, and stickers
+js/engine.js          Story menu, scene flow, drag/drop, speech highlight, Challenge Mode
+stories/*.js          One file per story: verses, scenes, art, questions, parent notes
+docs/decisions.md     Design and accuracy decisions
 ```
 
 ### Adding a story
 
-Copy an existing file in `stories/`, change its `id`, verses and scenes, and add a `<script>` line for it in `index.html` before `js/engine.js`. Each scene has a title and narration in both languages, verse keys, an `art()` function that returns SVG, an optional task (`act`, `taskHTML`), and a question.
+Copy an existing file in `stories/`, change its `id`, verses and scenes, add a sticker in `js/art.js`, and add a `<script>` line for it in `index.html` before `js/engine.js` (plus `sw.js` precache list). Each scene has a title and narration in both languages, verse keys, an `art()` function that returns SVG, an optional task (`act`, `taskHTML`), and a question.
