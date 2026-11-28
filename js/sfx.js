@@ -113,6 +113,23 @@ window.BA_SFX = (() => {
         tone(1320, 0.11, 'sine', 0.07, 0.1, 1740);
       } else if (kind === 'camel') {
         tone(185, 0.2, 'triangle', 0.08, 0, 155);
+      } else if (kind === 'donkey') {
+        tone(420, 0.13, 'sawtooth', 0.055, 0, 620);
+        tone(250, 0.2, 'sawtooth', 0.055, 0.14, 170);
+      } else if (kind === 'fish') {
+        tone(380, 0.08, 'sine', 0.09, 0, 690);
+        tone(540, 0.09, 'sine', 0.08, 0.08, 860);
+      } else if (kind === 'star') {
+        tone(880, 0.14, 'sine', 0.07, 0, 1318);
+        tone(1318, 0.18, 'sine', 0.06, 0.07, 1760);
+      } else if (kind === 'boat') {
+        noise(0.22, 950, 'bandpass', 0.1);
+        tone(220, 0.12, 'triangle', 0.07, 0, 160);
+      } else if (kind === 'palm' || kind === 'bush') {
+        noise(0.18, 1800, 'bandpass', 0.07);
+        tone(660, 0.1, 'sine', 0.06, 0.04, 880);
+      } else if (kind === 'tent') {
+        tone(290, 0.1, 'triangle', 0.08, 0, 220);
       } else {
         this.tap();
       }

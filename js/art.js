@@ -31,7 +31,7 @@ B.SKY = (o = {}) => {
   let s = `<rect width="960" height="540" fill="url(#${id})"/>`;
   if (id === 'night') {
     s += `<circle cx="${o.moonX || 820}" cy="90" r="30" fill="#f4f1de"/><circle cx="${(o.moonX || 820) + 12}" cy="82" r="27" fill="#16244a"/>`;
-    s += [[90,60],[200,120],[330,50],[460,100],[600,40],[700,130],[900,170],[260,190],[540,170],[140,155],[640,95]].map(([x,y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.45).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 3 === 0 ? 2.6 : 1.9}" fill="#fff" opacity=".85"/>`).join('');
+    s += [[90,60],[200,120],[330,50],[460,100],[600,40],[700,130],[900,170],[260,190],[540,170],[140,155],[640,95]].map(([x,y], i) => `<g data-egg="star" style="cursor:pointer"><circle class="twinkle" style="animation-delay:${(i * 0.45).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 3 === 0 ? 2.6 : 1.9}" fill="#fff" opacity=".85"/><circle cx="${x}" cy="${y}" r="14" fill="transparent"/></g>`).join('');
   } else if (id !== 'storm' && o.sun !== false) {
     const x = o.sunX ?? 830, y = o.sunY ?? 92;
     s += `<circle class="pulse" cx="${x}" cy="${y}" r="66" fill="#ffe08a" opacity=".3"/><circle cx="${x}" cy="${y}" r="42" fill="#ffe08a"/>`;
@@ -47,7 +47,7 @@ B.SKY = (o = {}) => {
 B.HILLS = `<path d="M0 320 Q195 210 400 330 L400 540 L0 540Z" fill="url(#hA)"/><path d="M560 330 Q770 200 960 300 L960 540 L560 540Z" fill="url(#hB)"/>`;
 B.bush = (x, y, r) => `<g data-egg="bush" style="cursor:pointer"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#7d8a3c"/><ellipse cx="${x-r*.4}" cy="${y-r*.25}" rx="${r*.5}" ry="${r*.4}" fill="#94a24a"/></g>`;
 B.FLOOR = `<path d="M0 408 Q480 362 960 408 L960 540 L0 540Z" fill="url(#fl)"/>` + B.bush(70,520,34) + B.bush(900,515,40) + B.bush(470,530,22);
-B.tent = (x, y, c) => `<path d="M${x-36} ${y} L${x} ${y-48} L${x+36} ${y}Z" fill="${c}"/><path d="M${x} ${y-48} L${x-9} ${y} L${x+9} ${y}Z" fill="#3a2a1a" opacity=".55"/>`;
+B.tent = (x, y, c) => `<g data-egg="tent" style="cursor:pointer"><path d="M${x-36} ${y} L${x} ${y-48} L${x+36} ${y}Z" fill="${c}"/><path d="M${x} ${y-48} L${x-9} ${y} L${x+9} ${y}Z" fill="#3a2a1a" opacity=".55"/></g>`;
 B.rain = (n = 70) => `<g class="rain" stroke="#c9d6e3" stroke-width="2" opacity=".6">${Array.from({length: n}, (_, i) => { const x = (i * 137) % 1000 - 20, y = (i * 71) % 560 - 20; return `<path d="M${x} ${y} l-8 26"/>`; }).join('')}</g>`;
 B.waves = (y, c1, c2) => `<g class="wave"><path d="M-60 ${y} q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V540 H-60Z" fill="${c1}"/></g><g class="wave w2"><path d="M-20 ${y+22} q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V540 H-20Z" fill="${c2}"/></g>`;
 

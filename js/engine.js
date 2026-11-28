@@ -1,12 +1,17 @@
-/* Game engine: story menu, scene flow, verses, tasks, drag/drop, FX, SFX, age modes, sticker book. */
+/* Game engine: story menu, scene flow, follow-along speech, coloring/print, Challenge Mode, drag/drop, FX, SFX, age modes, sticker book, PWA. */
 {
 const B = window.BA;
 const SFX = window.BA_SFX || new Proxy({}, { get: () => () => {} });
 const $ = (s) => document.querySelector(s);
+
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const VOL_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
 const VOL_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
 const CHEST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M12 10v4"/></svg>';
+const TROPHY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>';
+const BRUSH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l3 3-9.5 9.5-3-3L18 3z"/><path d="M8.5 12.5C6 12.5 5 14.5 5 16c0 1.5-1 2.5-2 3 2 .8 4.5.5 6-1 1-1 1.5-2.5-.5-5.5z"/></svg>';
+const PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>';
+const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>';
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -17,6 +22,12 @@ let lang = store.get('bg-lang') || 'en';
 let age = store.get('ba-age') || '5-7';
 let autoRead = store.get('ba-autoread') === '1';
 let story = null, idx = 0, st = [], raf = 0, data = {}, dragState = null;
+let coloringMode = false;
+let speechTokens = [], speechTimer = 0, speechFallbackTimer = 0, speechRestoreEl = null, speechOriginalHTML = '';
+let deferredPrompt = null, isInstalled = false, isIOS = false;
+let chMode = 'timeline', chState = null;
+
+const TIMELINE_ORDER = ['creation', 'noah', 'joseph', 'redsea', 'jericho', 'david', 'jonah', 'daniel', 'birth', 'easter'];
 
 const UI = {
   en: {
@@ -43,8 +54,27 @@ const UI = {
     stickerLocked: 'Finish this story to unlock',
     stickerUnlocked: (n) => `New sticker unlocked: ${n}!`,
     close: 'Close',
-    shelfStats: (s, ms, k, mk) => `${s} / ${ms} stars · ${k} / ${mk} stickers`,
-    dragHint: 'Tap or drag onto the target!',
+    shelfStats: (s, ms, k, mk, c) => `${s} / ${ms} stars · ${k} / ${mk} stickers${c ? ` · ${c} crowns` : ''}`,
+    colorMode: 'Coloring',
+    printPage: 'Print',
+    challengeBtn: 'Challenge',
+    chTitle: 'Bible Challenge',
+    chTimeline: 'Timeline Order',
+    chBlitz: 'Quiz Blitz',
+    tlSub: 'Put these 5 Bible stories in order from earliest (1) to latest (5)! Tap a story to place it.',
+    tlSlot: (n) => `${n}. Tap a story below`,
+    tlCheck: 'Check Order',
+    tlNew: 'New Round',
+    tlWin: 'Perfect timeline! You earned a Challenge Crown!',
+    tlOops: 'Not quite in order yet — tap a placed card to move it and try again!',
+    blitzSub: (i, n, scN) => `Question ${i} of ${n} · Score: ${scN}`,
+    blitzDone: (scN, n) => `You scored ${scN} of ${n}!`,
+    blitzCrown: 'Great Bible knowledge! Challenge Crown earned!',
+    blitzRetry: 'Good try! Play another round to earn a Challenge Crown (4+ right).',
+    installApp: 'Install App',
+    installIOS: 'Install on iPad / iPhone',
+    iosBody: '1. Tap the Share button in Safari’s toolbar. 2. Scroll down and tap “Add to Home Screen” so you can play anytime, even offline!',
+    offline: 'Offline Mode — Ready to play',
     foot: 'English verses: New International Version® Anglicised, NIV®, Copyright © 1979, 1984, 2011 by Biblica, Inc.® Used with permission. Italian verses: La Sacra Bibbia Nuova Riveduta 2006 © Società Biblica di Ginevra. For personal family use.'
   },
   it: {
@@ -71,8 +101,27 @@ const UI = {
     stickerLocked: 'Completa la storia per sbloccarlo',
     stickerUnlocked: (n) => `Nuovo adesivo sbloccato: ${n}!`,
     close: 'Chiudi',
-    shelfStats: (s, ms, k, mk) => `${s} / ${ms} stelle · ${k} / ${mk} adesivi`,
-    dragHint: 'Tocca o trascina al posto giusto!',
+    shelfStats: (s, ms, k, mk, c) => `${s} / ${ms} stelle · ${k} / ${mk} adesivi${c ? ` · ${c} corone` : ''}`,
+    colorMode: 'Da colorare',
+    printPage: 'Stampa',
+    challengeBtn: 'Sfida',
+    chTitle: 'Sfida Biblica',
+    chTimeline: 'Ordine Cronologico',
+    chBlitz: 'Quiz Lampo',
+    tlSub: 'Metti queste 5 storie bibliche in ordine dalla più antica (1) alla più recente (5)! Tocca una storia per inserirla.',
+    tlSlot: (n) => `${n}. Tocca una storia qui sotto`,
+    tlCheck: 'Controlla ordine',
+    tlNew: 'Nuova partita',
+    tlWin: 'Ordine perfetto! Hai vinto una Corona Sfida!',
+    tlOops: 'Non è ancora nell’ordine giusto — tocca una casella per toglierla e riprova!',
+    blitzSub: (i, n, scN) => `Domanda ${i} di ${n} · Punti: ${scN}`,
+    blitzDone: (scN, n) => `Hai fatto ${scN} su ${n}!`,
+    blitzCrown: 'Ottima conoscenza biblica! Hai vinto una Corona Sfida!',
+    blitzRetry: 'Bel tentativo! Riprova per vincere una Corona Sfida (almeno 4 giuste).',
+    installApp: 'Installa App',
+    installIOS: 'Installa su iPad / iPhone',
+    iosBody: '1. Tocca il pulsante Condividi nella barra di Safari. 2. Scorri e tocca «Aggiungi alla schermata Home» per giocare anche offline!',
+    offline: 'Modalità offline — Tutto pronto',
     foot: 'Versetti in inglese: New International Version® Anglicised, NIV®, Copyright © 1979, 1984, 2011 by Biblica, Inc.® Used with permission. Versetti in italiano: La Sacra Bibbia Nuova Riveduta 2006 © Società Biblica di Ginevra. Per uso personale in famiglia.'
   }
 };
@@ -83,33 +132,119 @@ const sc = (s) => s.replace(/LORD/g, '<span class="sc">Lord</span>');
 
 function toast(m, good) {
   const t = $('#toast');
+  if (!t) return;
   t.textContent = m;
   t.className = 'toast show' + (good ? ' good' : '');
   clearTimeout(toast.h);
   toast.h = setTimeout(() => { t.className = 'toast'; }, 2800);
 }
 
-function setSpeaking(on) {
-  document.body.classList.toggle('speaking', !!on);
+/* ---------- Follow-Along Speech Highlighting ---------- */
+function setSpeaking(mode) {
+  document.body.classList.toggle('speaking-n', mode === 'n');
+  document.body.classList.toggle('speaking-v', mode === 'v');
+}
+
+function clearHighlight() {
+  clearTimeout(speechTimer);
+  clearTimeout(speechFallbackTimer);
+  speechTokens = [];
+  if (speechRestoreEl && speechRestoreEl.isConnected) {
+    speechRestoreEl.innerHTML = speechOriginalHTML;
+  }
+  speechRestoreEl = null;
+  speechOriginalHTML = '';
 }
 
 function stopSpeech() {
-  setSpeaking(false);
+  setSpeaking('');
+  clearHighlight();
   try { speechSynthesis.cancel(); } catch (e) {}
 }
 
-function say(text) {
+function prepareTokens(container) {
+  speechRestoreEl = container;
+  speechOriginalHTML = container.innerHTML;
+  const tokens = [];
+  let charPos = 0;
+
+  function wrapNode(node) {
+    if (node.nodeType === 3) {
+      const txt = node.nodeValue;
+      if (!txt) return;
+      const frag = document.createDocumentFragment();
+      const parts = txt.split(/(\s+)/);
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+          charPos += part.length;
+        } else {
+          const span = document.createElement('span');
+          span.className = 'w-tok';
+          span.textContent = part;
+          const start = charPos;
+          charPos += part.length;
+          tokens.push({ el: span, start, end: charPos });
+          frag.appendChild(span);
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeType === 1) {
+      Array.from(node.childNodes).forEach(wrapNode);
+    }
+  }
+
+  Array.from(container.childNodes).forEach(wrapNode);
+  speechTokens = tokens;
+  return container.textContent.replace(/LORD/g, 'Lord');
+}
+
+function highlightAt(i) {
+  speechTokens.forEach((t, k) => t.el.classList.toggle('hl', k === i));
+}
+
+function say(targetSel, mode, fallbackText) {
+  stopSpeech();
+  const el = targetSel ? $(targetSel) : null;
+  const text = el ? prepareTokens(el) : (fallbackText || '').replace(/LORD/g, 'Lord');
+  if (!text) return;
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/LORD/g, 'Lord'));
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = lang === 'it' ? 'it-IT' : 'en-GB';
     u.rate = age === '5-7' ? 0.88 : 0.94;
-    u.onstart = () => setSpeaking(true);
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
+    let boundarySeen = false;
+    let fbIdx = 0;
+
+    const runFallback = () => {
+      if (boundarySeen || fbIdx >= speechTokens.length || !speechRestoreEl) return;
+      highlightAt(fbIdx);
+      const wordLen = Math.max(2, speechTokens[fbIdx].end - speechTokens[fbIdx].start);
+      fbIdx++;
+      const ms = Math.max(190, Math.round((130 + wordLen * 44) / u.rate));
+      speechFallbackTimer = setTimeout(runFallback, ms);
+    };
+
+    u.onstart = () => {
+      setSpeaking(mode || 'n');
+      if (speechTokens.length) highlightAt(0);
+      speechTimer = setTimeout(() => { if (!boundarySeen) runFallback(); }, 650);
+    };
+    u.onboundary = (e) => {
+      if (typeof e.charIndex !== 'number') return;
+      boundarySeen = true;
+      clearTimeout(speechFallbackTimer);
+      const ci = e.charIndex;
+      let match = speechTokens.findIndex((t) => ci >= t.start && ci <= t.end);
+      if (match === -1) match = speechTokens.findIndex((t) => t.start >= ci);
+      if (match >= 0) highlightAt(match);
+    };
+    u.onend = () => { setSpeaking(''); clearHighlight(); };
+    u.onerror = () => { setSpeaking(''); clearHighlight(); };
     speechSynthesis.speak(u);
   } catch (e) {
-    setSpeaking(false);
+    setSpeaking('');
+    clearHighlight();
     toast(U('noVoice'));
   }
 }
@@ -273,7 +408,6 @@ function buildTargetWords(Q) {
   const ans = T(Q.o[Q.a]);
   const full = cleanSentence(T(Q.q).replace(/____/g, ans));
   const raw = full.split(/\s+/).filter(Boolean);
-  // Group very short words with neighbors if > 9 tokens so tiles stay big and fun
   if (raw.length <= 9) return raw;
   const grouped = [];
   for (let i = 0; i < raw.length; i++) {
@@ -294,7 +428,6 @@ function ensureVerseState(s, Q) {
       const j = Math.floor(Math.random() * (i + 1));
       [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
     }
-    // Ensure not already completely in order if > 2 tokens
     if (indexed.length > 2 && indexed.every((x, i) => x.i === i)) {
       [indexed[0], indexed[1]] = [indexed[1], indexed[0]];
     }
@@ -348,17 +481,205 @@ function closeStickers() {
   $('#stickersDlg').hidden = true;
 }
 
+/* ---------- Challenge Mode (Timeline Order & Quiz Blitz) ---------- */
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initTimelineRound() {
+  const pool = shuffleArr(TIMELINE_ORDER).slice(0, 5);
+  const target = TIMELINE_ORDER.filter((id) => pool.includes(id));
+  const cards = shuffleArr(target);
+  if (cards.every((id, i) => id === target[i])) [cards[0], cards[1]] = [cards[1], cards[0]];
+  chState = { mode: 'timeline', target, cards, slots: Array(5).fill(null), checked: false, won: false };
+}
+
+function initBlitzRound() {
+  const questions = [];
+  B.stories.forEach((s) => {
+    s.scenes.forEach((scItem) => {
+      if (scItem.quiz && !scItem.quiz.memory) {
+        questions.push({ story: s, scene: scItem, quiz: scItem.quiz });
+      }
+    });
+  });
+  const picked = shuffleArr(questions).slice(0, 6);
+  chState = { mode: 'blitz', list: picked, i: 0, score: 0, answered: false, chosen: -1, done: false };
+}
+
+function openChallenge(mode) {
+  SFX.tap();
+  stopSpeech();
+  cancelAnimationFrame(raf);
+  story = null;
+  if (mode) chMode = mode;
+  if (chMode === 'timeline') initTimelineRound();
+  else initBlitzRound();
+  $('#menu').hidden = true;
+  $('#game').hidden = true;
+  $('#challenge').hidden = false;
+  renderChallenge();
+}
+
+function renderChallenge() {
+  $('#chToMenu').textContent = U('menu');
+  $('#chTitle').textContent = U('chTitle');
+  document.querySelectorAll('.ch-mode button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.cm === chMode));
+    b.textContent = b.dataset.cm === 'timeline' ? U('chTimeline') : U('chBlitz');
+  });
+
+  const body = $('#chBody');
+  if (!chState || chState.mode !== chMode) {
+    if (chMode === 'timeline') initTimelineRound();
+    else initBlitzRound();
+  }
+
+  if (chMode === 'timeline') {
+    const used = new Set(chState.slots.filter(Boolean));
+    const allFilled = chState.slots.every(Boolean);
+    body.innerHTML = `<p class="ch-sub">${U('tlSub')}</p>
+      <div class="tl-slots">${chState.slots.map((sid, i) => {
+        if (!sid) return `<button class="tl-slot" data-slot="${i}"><span>${U('tlSlot')(i + 1)}</span></button>`;
+        const stObj = B.stories.find((x) => x.id === sid);
+        const cls = chState.checked ? (chState.target[i] === sid ? ' ok' : ' bad') : '';
+        return `<button class="tl-slot filled${cls}" data-slot="${i}">
+          <svg viewBox="0 0 80 80" aria-hidden="true">${B.STICKERS[sid] || ''}</svg>
+          <b>${i + 1}. ${T(stObj.title)}</b>
+          ${chState.checked ? `<span>${T(stObj.ref)}</span>` : ''}
+        </button>`;
+      }).join('')}</div>
+      <div class="tl-pool">${chState.cards.map((sid) => {
+        const stObj = B.stories.find((x) => x.id === sid);
+        return `<button class="tl-item" data-card="${sid}" ${used.has(sid) || chState.won ? 'disabled' : ''}>
+          <svg viewBox="0 0 80 80" aria-hidden="true">${B.STICKERS[sid] || ''}</svg>
+          <span>${T(stObj.title)}</span>
+        </button>`;
+      }).join('')}</div>
+      <div class="nav">
+        <button class="ghost" id="tlNew">${U('tlNew')}</button>
+        <button class="primary" id="tlCheck" ${!allFilled || chState.won ? 'disabled' : ''}>${U('tlCheck')}</button>
+      </div>`;
+
+    body.querySelectorAll('[data-card]').forEach((b) => b.addEventListener('click', () => {
+      if (chState.won) return;
+      const emptyIdx = chState.slots.indexOf(null);
+      if (emptyIdx === -1) return;
+      SFX.tap();
+      chState.slots[emptyIdx] = b.dataset.card;
+      chState.checked = false;
+      renderChallenge();
+    }));
+
+    body.querySelectorAll('[data-slot]').forEach((b) => b.addEventListener('click', () => {
+      if (chState.won) return;
+      const i = +b.dataset.slot;
+      if (!chState.slots[i]) return;
+      SFX.step();
+      chState.slots[i] = null;
+      chState.checked = false;
+      renderChallenge();
+    }));
+
+    $('#tlNew')?.addEventListener('click', () => {
+      SFX.tap();
+      initTimelineRound();
+      renderChallenge();
+    });
+
+    $('#tlCheck')?.addEventListener('click', () => {
+      chState.checked = true;
+      const win = chState.slots.every((sid, i) => sid === chState.target[i]);
+      if (win) {
+        chState.won = true;
+        SFX.fanfare();
+        store.set('ba-crowns', (+store.get('ba-crowns') || 0) + 1);
+        toast(U('tlWin'), 1);
+      } else {
+        SFX.oops();
+        toast(U('tlOops'));
+      }
+      renderChallenge();
+    });
+    return;
+  }
+
+  // Quiz Blitz
+  if (chState.done) {
+    const won = chState.score >= 4;
+    body.innerHTML = `<div class="stars">${'★'.repeat(chState.score)}${'☆'.repeat(chState.list.length - chState.score)} ${U('blitzDone')(chState.score, chState.list.length)}</div>
+      <p class="ch-sub">${won ? U('blitzCrown') : U('blitzRetry')}</p>
+      <div class="nav"><button class="primary" id="blNew">${U('tlNew')}</button></div>`;
+    $('#blNew')?.addEventListener('click', () => {
+      SFX.tap();
+      initBlitzRound();
+      renderChallenge();
+    });
+    return;
+  }
+
+  const cur = chState.list[chState.i];
+  const Q = cur.quiz;
+  body.innerHTML = `<div class="row"><span class="ch-sub">${T(cur.story.title)} · ${T(cur.story.ref)}</span><span class="ch-sub">${U('blitzSub')(chState.i + 1, chState.list.length, chState.score)}</span></div>
+    <h3 style="margin:0;font:800 clamp(22px,3vw,28px)/1.15 'Baloo 2',Nunito,sans-serif">${sc(T(Q.q))}</h3>
+    <div class="opts">${Q.o.map((o, i) => {
+      let cls = '';
+      if (chState.answered) {
+        if (i === Q.a) cls = 'right';
+        else if (i === chState.chosen) cls = 'wrong';
+      }
+      return `<button data-i="${i}" class="${cls}" ${chState.answered ? 'disabled' : ''}>${sc(T(o))}</button>`;
+    }).join('')}</div>
+    <div class="nav"><span></span><button class="primary" id="blNext" ${chState.answered ? '' : 'disabled'}>${chState.i === chState.list.length - 1 ? U('tlNew') : U('next') + ' →'}</button></div>`;
+
+  body.querySelectorAll('.opts button').forEach((b) => b.addEventListener('click', () => {
+    if (chState.answered) return;
+    chState.answered = true;
+    chState.chosen = +b.dataset.i;
+    if (chState.chosen === Q.a) {
+      chState.score++;
+      SFX.win();
+    } else {
+      SFX.oops();
+    }
+    if (chState.i === chState.list.length - 1) {
+      chState.done = true;
+      if (chState.score >= 4) {
+        SFX.fanfare();
+        store.set('ba-crowns', (+store.get('ba-crowns') || 0) + 1);
+      }
+    }
+    renderChallenge();
+  }));
+
+  $('#blNext')?.addEventListener('click', () => {
+    SFX.tap();
+    chState.i++;
+    chState.answered = false;
+    chState.chosen = -1;
+    renderChallenge();
+  });
+}
+
 /* ---------- menu ---------- */
 function renderMenu() {
   cancelAnimationFrame(raf);
   stopSpeech();
   $('#menu').hidden = false;
   $('#game').hidden = true;
+  $('#challenge').hidden = true;
   $('#choose').textContent = U('choose');
 
   const [stars, maxStars] = totalStars();
   const got = unlockedCount();
-  $('#shelfStats').textContent = U('shelfStats')(stars, maxStars, got, B.stories.length);
+  const crowns = +store.get('ba-crowns') || 0;
+  $('#shelfStats').textContent = U('shelfStats')(stars, maxStars, got, B.stories.length, crowns);
+  $('#openChallenge').innerHTML = TROPHY + `<span>${U('challengeBtn')}</span>`;
   $('#openStickers').innerHTML = CHEST + `<span>${U('stickersBtn')} (${got}/${B.stories.length})</span>`;
 
   $('#cards').innerHTML = B.stories.map((s, i) => {
@@ -378,6 +699,7 @@ function openStory(s) {
   story = s;
   st = s.scenes.map((scItem) => ({ done: !scItem.task, ok: false, first: true }));
   $('#menu').hidden = true;
+  $('#challenge').hidden = true;
   $('#game').hidden = false;
   $('#cards').innerHTML = '';
   go(0);
@@ -390,7 +712,7 @@ function go(i) {
   renderText();
   if (autoRead) {
     setTimeout(() => {
-      if (story && idx === i) say($('#narr').textContent);
+      if (story && idx === i) say('#narr', 'n');
     }, 280);
   }
   scrollTo({ top: 0, behavior: 'smooth' });
@@ -467,7 +789,6 @@ function renderQuiz() {
   const last = idx === story.scenes.length - 1, m = story.scenes.length;
   const stars = st.filter((x) => x.ok && x.first).length;
 
-  // Older kids (8-12) get interactive word-tile memory verse assembly
   if (Q.memory && age === '8-12') {
     ensureVerseState(s, Q);
     if (s.ok) {
@@ -540,6 +861,7 @@ function renderQuiz() {
 
 function renderText() {
   if (!story) return;
+  stopSpeech();
   const S = scene(), s = st[idx];
   $('#toMenu').textContent = U('menu');
   $('#storyName').textContent = T(story.title);
@@ -547,16 +869,32 @@ function renderText() {
   $('#narr').innerHTML = sc(T(S.n) + (s.done && S.nDone ? ' ' + T(S.nDone) : ''));
   $('#art').setAttribute('aria-label', T(S.t));
 
+  const colorBtn = $('#colorModeBtn');
+  if (colorBtn) {
+    colorBtn.setAttribute('aria-pressed', String(coloringMode));
+    colorBtn.innerHTML = BRUSH + `<span>${U('colorMode')}</span>`;
+  }
+  const printBtn = $('#printPageBtn');
+  if (printBtn) {
+    printBtn.innerHTML = PRINT + `<span>${U('printPage')}</span>`;
+  }
+  $('#stageBox')?.classList.toggle('coloring', coloringMode);
+
   const vs = verses();
   $('#verse').hidden = !vs.length;
-  // Hide exact memory verse spoiler while older-kid word builder is active
   const hideVerseForPuzzle = S.quiz && S.quiz.memory && age === '8-12' && s.done && !s.ok;
   $('#vText').innerHTML = vs.map((k) => {
     let txt = story.V[k][lang];
     if (hideVerseForPuzzle) txt = '…';
     return `<p>${sc(txt)}</p>`;
   }).join('');
-  $('#vRef').textContent = vs.length ? refText(vs) : '';
+  const vRef = vs.length ? refText(vs) : '';
+  $('#vRef').textContent = vRef;
+
+  const cap = $('#printCap');
+  if (cap) {
+    cap.innerHTML = `${T(story.title)} — ${T(S.t)}${vRef ? `<small>${vRef}</small>` : ''}`;
+  }
 
   $('#readN').innerHTML = SPK + '<span>' + U('read') + '</span>';
   $('#readV').innerHTML = SPK + '<span>' + U('read') + '</span>';
@@ -570,6 +908,25 @@ function renderText() {
   $('#notesB').innerHTML = T(story.notes);
   renderTask();
   renderQuiz();
+}
+
+function updateInstallUI() {
+  const btn = $('#installBtn');
+  if (!btn) return;
+  if (isInstalled || (!deferredPrompt && !isIOS)) {
+    btn.hidden = true;
+    return;
+  }
+  btn.hidden = false;
+  btn.innerHTML = DOWN + `<span>${isIOS && !deferredPrompt ? U('installIOS') : U('installApp')}</span>`;
+}
+
+function updateOfflineUI() {
+  const b = $('#offlineBadge');
+  const txt = $('#offlineText');
+  if (!b || !txt) return;
+  txt.textContent = U('offline');
+  b.hidden = navigator.onLine !== false;
 }
 
 function renderChrome() {
@@ -590,6 +947,8 @@ function renderChrome() {
     autoBtn.setAttribute('aria-pressed', String(autoRead));
     autoBtn.innerHTML = SPK + `<span>${U('autoRead')}</span>`;
   }
+  updateInstallUI();
+  updateOfflineUI();
   $('#home').textContent = U('title');
   $('#tag').textContent = U('tag');
   $('#foot').textContent = U('foot');
@@ -616,7 +975,7 @@ function triggerEgg(el) {
   el.classList.remove('egg-pop');
   void el.getBBox();
   el.classList.add('egg-pop');
-  fx('sparkle', el);
+  fx(kind === 'fish' || kind === 'boat' ? 'splash' : 'sparkle', el);
   setTimeout(() => el.classList.remove('egg-pop'), 550);
 }
 
@@ -697,9 +1056,30 @@ $('#next').addEventListener('click', () => {
 });
 $('#back').addEventListener('click', () => { SFX.tap(); if (idx > 0) go(idx - 1); });
 $('#toMenu').addEventListener('click', () => { SFX.tap(); location.hash = ''; });
+$('#chToMenu')?.addEventListener('click', () => { SFX.tap(); location.hash = ''; });
 $('#home').addEventListener('click', () => { SFX.tap(); location.hash = ''; });
-$('#readN').addEventListener('click', () => say($('#narr').textContent));
-$('#readV').addEventListener('click', () => say(verses().map((k) => story.V[k][lang]).join(' ')));
+$('#readN').addEventListener('click', () => say('#narr', 'n'));
+$('#readV').addEventListener('click', () => say('#vText', 'v', verses().map((k) => story.V[k][lang]).join(' ')));
+
+$('#colorModeBtn')?.addEventListener('click', () => {
+  coloringMode = !coloringMode;
+  SFX.tap();
+  $('#stageBox')?.classList.toggle('coloring', coloringMode);
+  $('#colorModeBtn').setAttribute('aria-pressed', String(coloringMode));
+});
+
+$('#printPageBtn')?.addEventListener('click', () => {
+  SFX.tap();
+  const prev = coloringMode;
+  $('#stageBox')?.classList.add('coloring');
+  const restore = () => {
+    $('#stageBox')?.classList.toggle('coloring', prev);
+    window.removeEventListener('afterprint', restore);
+  };
+  window.addEventListener('afterprint', restore);
+  try { window.print(); } catch (e) {}
+  setTimeout(restore, 1500);
+});
 
 $('#soundToggle')?.addEventListener('click', () => {
   SFX.setMuted(!SFX.isMuted());
@@ -719,7 +1099,8 @@ document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('cli
   store.set('bg-lang', lang);
   stopSpeech();
   renderChrome();
-  if (story) renderText();
+  if (!$('#challenge').hidden) renderChallenge();
+  else if (story) renderText();
   else renderMenu();
 }));
 
@@ -731,17 +1112,78 @@ document.querySelectorAll('.age-sw button').forEach((b) => b.addEventListener('c
   if (story) renderText();
 }));
 
+$('#openChallenge')?.addEventListener('click', () => {
+  location.hash = 'challenge';
+});
+document.querySelectorAll('.ch-mode button').forEach((b) => b.addEventListener('click', () => {
+  SFX.tap();
+  chMode = b.dataset.cm;
+  if (chMode === 'timeline') initTimelineRound();
+  else initBlitzRound();
+  renderChallenge();
+}));
+
 $('#openStickers')?.addEventListener('click', openStickers);
 $('#closeStickers')?.addEventListener('click', closeStickers);
 $('#stickersDlg')?.addEventListener('click', (e) => {
   if (e.target.id === 'stickersDlg') closeStickers();
 });
+$('#closeIos')?.addEventListener('click', () => { $('#iosInstallDlg').hidden = true; });
+$('#iosInstallDlg')?.addEventListener('click', (e) => {
+  if (e.target.id === 'iosInstallDlg') $('#iosInstallDlg').hidden = true;
+});
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !$('#stickersDlg').hidden) closeStickers();
+  if (e.key === 'Escape') {
+    if (!$('#stickersDlg').hidden) closeStickers();
+    if (!$('#iosInstallDlg').hidden) $('#iosInstallDlg').hidden = true;
+  }
 });
 
+/* ---------- PWA Install & Offline ---------- */
+isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  updateInstallUI();
+});
+
+window.addEventListener('appinstalled', () => {
+  isInstalled = true;
+  deferredPrompt = null;
+  updateInstallUI();
+});
+
+$('#installBtn')?.addEventListener('click', async () => {
+  SFX.tap();
+  if (deferredPrompt) {
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') isInstalled = true;
+    deferredPrompt = null;
+    updateInstallUI();
+  } else if (isIOS) {
+    $('#iosTitle').textContent = U('installIOS');
+    $('#iosBody').textContent = U('iosBody');
+    $('#closeIos').textContent = U('close');
+    $('#iosInstallDlg').hidden = false;
+  }
+});
+
+window.addEventListener('online', updateOfflineUI);
+window.addEventListener('offline', updateOfflineUI);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
 function route() {
-  const id = location.hash.slice(1), s = B.stories.find((x) => x.id === id);
+  const id = location.hash.slice(1);
+  if (id === 'challenge') { openChallenge(); return; }
+  const s = B.stories.find((x) => x.id === id);
   if (s) { if (s !== story) openStory(s); }
   else { story = null; renderMenu(); }
 }

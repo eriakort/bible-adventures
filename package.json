@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node --check server.js",
-    "lint": "node --check server.js && node --check js/sfx.js && node --check js/art.js && node --check js/engine.js && for f in stories/*.js; do node --check \"$f\" || exit 1; done"
+    "lint": "node --check server.js && node --check sw.js && node --check js/sfx.js && node --check js/art.js && node --check js/engine.js && for f in stories/*.js; do node --check \"$f\" || exit 1; done"
   },
   "dependencies": {
     "express": "^5.3.0"

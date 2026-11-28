@@ -29,7 +29,7 @@ B.register({
       t: { en: 'Like sheep without a shepherd', it: 'Come pecore senza pastore' },
       n: { en: 'Jesus and his disciples went by boat to a quiet place to rest. But the crowds saw them leaving and ran ahead on foot, and got there first (Mark 6:31–33). So Jesus began teaching them many things (6:34).',
            it: 'Gesù e i suoi discepoli andarono in barca in un luogo appartato per riposarsi. Ma la folla li vide partire, corse a piedi e arrivò prima di loro (Marco 6:31-33). Così Gesù si mise a insegnare loro molte cose (6:34).' },
-      art: () => HILL + `<g transform="translate(150 300) scale(.35)"><path d="M-180 -40 L180 -40 Q170 0 130 10 L-140 10 Q-176 0 -180 -40Z" fill="#7a5230"/></g>` + B.crowd(320, 360, 16, 7, .55, 34) + JESUS(200, 440, 1.25, { armR: 'M12 -66 Q26 -76 30 -90' }),
+      art: () => HILL + `<g data-egg="boat" style="cursor:pointer" transform="translate(150 300) scale(.35)"><path d="M-180 -40 L180 -40 Q170 0 130 10 L-140 10 Q-176 0 -180 -40Z" fill="#7a5230"/></g>` + B.crowd(320, 360, 16, 7, .55, 34) + JESUS(200, 440, 1.25, { armR: 'M12 -66 Q26 -76 30 -90' }),
       quiz: { q: { en: 'Why did Jesus have compassion on the crowd?', it: 'Perché Gesù ebbe compassione della folla?' }, o: [{ en: 'They were like sheep without a shepherd', it: 'Erano come pecore senza pastore' }, { en: 'They were lost in the desert', it: 'Si erano persi nel deserto' }, { en: 'It was raining', it: 'Pioveva' }], a: 0 } },
 
     { key: 'philip',

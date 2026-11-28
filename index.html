@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bible Adventures</title>
-<meta name="description" content="An animated Bible game for children aged 5–12, in English and Italian.">
+<meta name="description" content="An animated Bible story game for children aged 5–12, in English and Italian.">
+<meta name="theme-color" content="#fbf3e2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BibleAdv">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -75,9 +83,11 @@ h1 button{all:unset;cursor:pointer}
 .sc{font-variant-small-caps}
 .ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:none;color:var(--ink);font:800 15px Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .ghost svg{width:20px;height:20px}
-body.speaking #readN{border-color:var(--bronze);background:var(--parch)}
-body.speaking #readN svg{animation:spkPulse .7s ease-in-out infinite}
+body.speaking-n #readN,body.speaking-v #readV{border-color:var(--bronze);background:var(--parch)}
+body.speaking-n #readN svg,body.speaking-v #readV svg{animation:spkPulse .7s ease-in-out infinite}
 @keyframes spkPulse{50%{transform:scale(1.18)}}
+.w-tok{border-radius:6px;transition:background-color .12s,color .12s}
+.w-tok.hl{background:#ffd86a;color:#2b2414;padding:1px 3px;margin:0 -1px;box-shadow:0 1px 0 #b8792b}
 .quiz{display:grid;gap:10px}
 .quiz h4{margin:0;font:800 19px Nunito,sans-serif}
 .quiz .lbl{font-size:14px;color:var(--soft);font-weight:800}
@@ -105,9 +115,44 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
 .notes summary{cursor:pointer;font-weight:800;min-height:32px}
 .notes p{max-width:75ch;font-size:16px}
 .foot{margin-top:22px;font-size:13px;color:var(--soft);max-width:80ch}
+/* Coloring Page & Print */
+.gbar-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage.coloring{background:#fff!important;border:2px solid var(--line)}
+.stage.coloring svg rect[width="960"][height="540"]{fill:#fff!important;stroke:none!important}
+.stage.coloring svg :is(path,circle,ellipse,rect,polygon):not([fill="transparent"]):not([fill="none"]){fill:#fff!important;stroke:#241c12!important;stroke-width:2.2px!important;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.stage.coloring svg :is(path,circle,ellipse,rect,polygon)[fill="none"]{stroke:#241c12!important}
+.stage.coloring svg :is(#fx,#fx *,[fill^="url(#holy)"],.ring){display:none!important}
+.print-cap{display:none}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  .top,.gbar,.dots,.task,.panel,.notes,.foot,#menu,#challenge,.modal-bg,.offline-badge,#toast{display:none!important}
+  #game{display:block!important}.game-grid{display:block!important}.stage-col{position:static!important;width:100%!important}
+  .stage{box-shadow:none!important;border:2px solid #222!important;background:#fff!important}
+  .stage svg *{animation:none!important;transition:none!important}
+  .print-cap{display:block!important;margin-top:14px;text-align:center;font:800 24px "Baloo 2",Nunito,sans-serif;color:#111}
+  .print-cap small{display:block;font:700 15px Nunito,sans-serif;margin-top:4px;color:#333}
+}
+/* Challenge Mode */
+.ch-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.ch-sub{margin:0;color:var(--soft);font-weight:700}
+.tl-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.tl-slot{min-height:112px;border:2px dashed var(--bronze);border-radius:16px;background:var(--parch);padding:10px;display:grid;place-items:center;text-align:center;gap:6px;cursor:pointer;color:var(--ink);font:800 15px Nunito,sans-serif}
+.tl-slot.filled{border-style:solid;background:var(--card)}
+.tl-slot.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.tl-slot.bad{border-color:var(--bad);animation:shake .4s}
+.tl-slot svg{width:46px;height:46px}
+.tl-pool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px}
+.tl-item{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:10px;display:grid;justify-items:center;gap:6px;text-align:center;font:800 15px Nunito,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s}
+.tl-item:hover:not(:disabled){transform:translateY(-2px);border-color:var(--bronze)}
+.tl-item:disabled{opacity:.3;cursor:default}
+.tl-item svg{width:54px;height:54px}
+/* Offline indicator */
+.offline-badge{position:fixed;bottom:14px;left:14px;z-index:45;display:inline-flex;align-items:center;gap:8px;background:#b8792b;color:#fff;font:800 14px Nunito,sans-serif;padding:8px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.offline-dot{width:8px;height:8px;border-radius:50%;background:#fff}
 /* Sticker Chest Modal */
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(15,12,8,.65);display:grid;place-items:center;padding:16px}
 .modal{width:min(860px,100%);max-height:88vh;overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,26px);display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-sm{width:min(440px,100%)}
 .modal-sub{margin:0;color:var(--soft);font-weight:700}
 .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .sticker-card{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:12px;display:grid;justify-items:center;gap:6px;text-align:center;font-family:Nunito,sans-serif}
@@ -199,6 +244,7 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
       </div>
       <button class="toolbtn" id="soundToggle" aria-pressed="true"></button>
       <button class="toolbtn" id="autoToggle" aria-pressed="false"></button>
+      <button class="toolbtn" id="installBtn" hidden></button>
       <div class="seg lang" role="group" aria-label="Language / Lingua">
         <button data-l="en" aria-pressed="true">English</button><button data-l="it" aria-pressed="false">Italiano</button>
       </div>
@@ -210,6 +256,7 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
       <h2 class="shelf-title" id="choose"></h2>
       <div class="shelf-right">
         <span class="shelf-stats" id="shelfStats"></span>
+        <button class="toolbtn" id="openChallenge"></button>
         <button class="toolbtn" id="openStickers"></button>
       </div>
     </div>
@@ -217,11 +264,19 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
   </main>
 
   <main id="game" hidden>
-    <div class="gbar"><button class="ghost" id="toMenu"></button><h2 id="storyName"></h2></div>
+    <div class="gbar">
+      <button class="ghost" id="toMenu"></button>
+      <h2 id="storyName"></h2>
+      <div class="gbar-tools">
+        <button class="toolbtn" id="colorModeBtn" aria-pressed="false"></button>
+        <button class="toolbtn" id="printPageBtn"></button>
+      </div>
+    </div>
     <ol class="dots" id="dots"></ol>
     <div class="game-grid">
       <div class="stage-col">
-        <div class="stage"><svg id="art" viewBox="0 0 960 540" role="img"></svg><div id="toast" class="toast" role="status" aria-live="polite"></div></div>
+        <div class="stage" id="stageBox"><svg id="art" viewBox="0 0 960 540" role="img"></svg><div id="toast" class="toast" role="status" aria-live="polite"></div></div>
+        <div class="print-cap" id="printCap"></div>
         <div class="task" id="task"></div>
       </div>
       <div>
@@ -236,7 +291,23 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
       </div>
     </div>
   </main>
+
+  <main id="challenge" hidden>
+    <div class="gbar">
+      <button class="ghost" id="chToMenu"></button>
+      <h2 id="chTitle"></h2>
+      <div class="seg ch-mode" role="group" aria-label="Challenge mode">
+        <button data-cm="timeline" aria-pressed="true"></button><button data-cm="blitz" aria-pressed="false"></button>
+      </div>
+    </div>
+    <section class="ch-card" id="chBody"></section>
+  </main>
+
   <p class="foot" id="foot"></p>
+</div>
+
+<div class="offline-badge" id="offlineBadge" hidden role="status" aria-live="polite">
+  <span class="offline-dot"></span><span id="offlineText"></span>
 </div>
 
 <div class="modal-bg" id="stickersDlg" role="dialog" aria-modal="true" aria-labelledby="stTitle" hidden>
@@ -244,6 +315,13 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
     <div class="row"><h2 id="stTitle"></h2><button class="ghost" id="closeStickers"></button></div>
     <p class="modal-sub" id="stSub"></p>
     <div class="st-grid" id="stGrid"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="iosInstallDlg" role="dialog" aria-modal="true" aria-labelledby="iosTitle" hidden>
+  <div class="modal modal-sm">
+    <div class="row"><h2 id="iosTitle"></h2><button class="ghost" id="closeIos"></button></div>
+    <p class="modal-sub" id="iosBody"></p>
   </div>
 </div>
 

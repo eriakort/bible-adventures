@@ -12,21 +12,21 @@ function W(o) {
   if (o.split) s += `<rect width="480" height="540" fill="url(#night)"/><rect x="480" width="480" height="540" fill="url(#sky)"/>`;
   else if (o.sky) s += `<rect width="960" height="540" fill="url(#${o.dusk ? 'dusk' : 'sky'})"/>`;
   else s += `<rect width="960" height="540" fill="#fff4cf"/><circle cx="480" cy="130" r="340" fill="url(#holy)"/>`;
-  if (o.stars) s += [[60, 60], [140, 130], [230, 50], [320, 110], [400, 40], [90, 220], [280, 200], [420, 170], [180, 280]].map(([x, y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.4).toFixed(2)}s" cx="${o.split ? x : x * 2}" cy="${y}" r="2.6" fill="#fff" opacity="${o.split ? .9 : 0}"/>`).join('');
+  if (o.stars) s += [[60, 60], [140, 130], [230, 50], [320, 110], [400, 40], [90, 220], [280, 200], [420, 170], [180, 280]].map(([x, y], i) => `<g data-egg="star" style="cursor:pointer"><circle class="twinkle" style="animation-delay:${(i * 0.4).toFixed(2)}s" cx="${o.split ? x : x * 2}" cy="${y}" r="2.6" fill="#fff" opacity="${o.split ? .9 : 0}"/><circle cx="${o.split ? x : x * 2}" cy="${y}" r="14" fill="transparent"/></g>`).join('');
   if (o.moon) s += o.split ? `<circle cx="240" cy="120" r="34" fill="#f4f1de"/><circle cx="254" cy="110" r="30" fill="#18284f"/>` : `<circle cx="160" cy="90" r="22" fill="#fff" opacity=".55"/>`;
   if (o.sun) s += `<circle class="pulse" cx="${o.split ? 760 : 820}" cy="${o.dusk ? 300 : 100}" r="66" fill="#ffe08a" opacity=".3"/><circle cx="${o.split ? 760 : 820}" cy="${o.dusk ? 300 : 100}" r="44" fill="#ffd86a"/>`;
   if (o.sky && !o.split) s += `<g class="cloud"><ellipse cx="300" cy="120" rx="70" ry="18" fill="#fff" opacity=".8"/><ellipse cx="340" cy="106" rx="36" ry="16" fill="#fff" opacity=".8"/></g>`;
   if (o.birds) s += [[260, 170], [300, 150], [340, 180], [620, 120], [660, 140], [700, 110]].map(([x, y], i) => `<path class="bob" style="animation-delay:${i * .3}s" d="M${x - 14} ${y} q7 -9 14 0 q7 -9 14 0" stroke="${i % 2 ? '#3a3a44' : '#7a4a2a'}" stroke-width="3" fill="none"/>`).join('') + `<use href="#dove" transform="translate(480 210) scale(1.2)"/>`;
   s += `<rect y="${o.sky ? 330 : 300}" width="960" height="240" fill="url(#sea)"/>` + B.waves(o.sky ? 340 : 310, 'rgba(110,170,210,.6)', 'rgba(70,130,180,.5)');
-  if (o.great) s += `<g class="swim"><path d="M60 450 Q140 400 260 430 L310 400 Q300 440 312 470 L262 450 Q150 490 60 450Z" fill="#3e6273"/><circle cx="92" cy="446" r="4" fill="#fff"/></g>`;
+  if (o.great) s += `<g class="swim" data-egg="fish" style="cursor:pointer"><path d="M60 450 Q140 400 260 430 L310 400 Q300 440 312 470 L262 450 Q150 490 60 450Z" fill="#3e6273"/><circle cx="92" cy="446" r="4" fill="#fff"/></g>`;
   if (o.fish) s += [[120, 390, '#f29a3f'], [200, 410, '#f6d84a'], [300, 380, '#e5534b'], [380, 420, '#4ab0a8'], [460, 395, '#f29a3f'], [240, 480, '#e5534b']].map(([x, y, c], i) =>
-    `<g class="swim" style="animation-delay:${i * .4}s"><ellipse cx="${x}" cy="${y}" rx="16" ry="9" fill="${c}"/><path d="M${x + 14} ${y} l12 -8 v16z" fill="${c}"/><circle cx="${x - 8}" cy="${y - 2}" r="2" fill="#222"/></g>`).join('');
+    `<g class="swim" data-egg="fish" style="cursor:pointer;animation-delay:${i * .4}s"><ellipse cx="${x}" cy="${y}" rx="16" ry="9" fill="${c}"/><path d="M${x + 14} ${y} l12 -8 v16z" fill="${c}"/><circle cx="${x - 8}" cy="${y - 2}" r="2" fill="#222"/></g>`).join('');
   if (o.land) {
     s += `<path d="M330 540 Q350 360 520 336 Q720 300 960 318 V540Z" fill="${o.plants ? '#8fae4c' : '#b58a55'}"/><path d="M420 540 Q460 420 600 400 Q780 380 960 400 V540Z" fill="${o.plants ? '#7d9c3e' : '#a57a48'}"/>`;
   }
   if (o.plants) {
     s += [[560, 340, 1], [650, 326, 1.2], [760, 318, 1], [880, 322, 1.3], [940, 330, .9]].map(([x, y, k]) =>
-      `<path d="M${x} ${y} v-${50 * k}" stroke="#6b4423" stroke-width="${8 * k}"/><circle cx="${x}" cy="${y - 62 * k}" r="${30 * k}" fill="#5f8f3a"/><circle cx="${x - 14 * k}" cy="${y - 70 * k}" r="${18 * k}" fill="#78a84a"/>${k > 1 ? `<circle cx="${x + 10}" cy="${y - 60 * k}" r="4" fill="#d9483b"/><circle cx="${x - 12}" cy="${y - 50 * k}" r="4" fill="#d9483b"/>` : ''}`).join('');
+      `<g data-egg="palm" style="cursor:pointer"><path d="M${x} ${y} v-${50 * k}" stroke="#6b4423" stroke-width="${8 * k}"/><circle cx="${x}" cy="${y - 62 * k}" r="${30 * k}" fill="#5f8f3a"/><circle cx="${x - 14 * k}" cy="${y - 70 * k}" r="${18 * k}" fill="#78a84a"/>${k > 1 ? `<circle cx="${x + 10}" cy="${y - 60 * k}" r="4" fill="#d9483b"/><circle cx="${x - 12}" cy="${y - 50 * k}" r="4" fill="#d9483b"/>` : ''}</g>`).join('');
     s += [[480, 470], [560, 450], [700, 460], [820, 480], [900, 455]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="5" fill="${['#f6d84a', '#e5534b', '#fff', '#f29a3f', '#e5534b'][i]}"/><path d="M${x} ${y + 4} v12" stroke="#4d7426" stroke-width="2"/>`).join('');
   }
   if (o.cattle) s += `<use href="#sheep" x="600" y="440"/><use href="#sheep" x="650" y="452"/><use href="#sheep" x="700" y="444"/><use href="#camel" x="880" y="452"/>`;

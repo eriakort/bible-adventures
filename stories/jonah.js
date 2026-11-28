@@ -14,7 +14,7 @@ function ship(x, y, o = {}) {
   <path d="M${x - 160} ${y - 22} H${x + 158}" stroke="#5e3f25" stroke-width="2"/>
   ${o.sleeper ? `<rect x="${x + 40}" y="${y - 34}" width="70" height="30" rx="6" fill="#2a1d12"/><ellipse cx="${x + 78}" cy="${y - 13}" rx="22" ry="7" fill="#6d8fb0"/><circle cx="${x + 54}" cy="${y - 16}" r="7" fill="#c98b5b"/><path d="M${x + 60} ${y - 30} q6 -4 10 0 M${x + 66} ${y - 38} q5 -3 8 0" stroke="#fff" stroke-width="1.5" fill="none"/>` : ''}`;
 }
-const BIGFISH = `<g id="bigfish">
+const BIGFISH = `<g id="bigfish" data-egg="fish" style="cursor:pointer">
 <path d="M-230 0 Q-180 -95 0 -100 Q140 -98 200 -30 L290 -105 Q268 0 290 105 L200 30 Q140 98 0 100 Q-180 95 -230 0Z" fill="#5b7f93"/>
 <path d="M-220 10 Q-150 80 0 88 Q120 86 190 30 Q100 50 0 52 Q-140 50 -220 10Z" fill="#c9d6c9"/>
 <path d="M-40 -97 Q20 -170 90 -91Z" fill="#46697c"/><path d="M-60 30 Q-20 85 34 40Z" fill="#46697c"/>
