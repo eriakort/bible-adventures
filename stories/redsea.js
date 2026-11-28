@@ -14,7 +14,7 @@ function crowd(x, y, cols, rows, s = .55, gap = 26) {
   return out;
 }
 const cloudPillar = (x, y, h = 300) => `<g class="pulse"><path d="M${x - 40} ${y} Q${x - 60} ${y - h / 2} ${x - 30} ${y - h} Q${x} ${y - h - 40} ${x + 30} ${y - h} Q${x + 60} ${y - h / 2} ${x + 40} ${y}Z" fill="#f2f2ee" opacity=".92"/>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${x + (i % 2 ? 26 : -26)}" cy="${y - 40 - i * h / 5}" r="34" fill="#fff" opacity=".85"/>`).join('')}</g>`;
-const firePillar = (x, y, h = 300) => `<circle cx="${x}" cy="${y - h / 2}" r="${h * .7}" fill="url(#holy)" opacity=".6"/><g class="pulse"><path d="M${x - 38} ${y} Q${x - 58} ${y - h / 2} ${x - 22} ${y - h} Q${x} ${y - h - 50} ${x + 22} ${y - h} Q${x + 58} ${y - h / 2} ${x + 38} ${y}Z" fill="#f29a3f"/><path d="M${x - 20} ${y} Q${x - 30} ${y - h / 2} ${x} ${y - h + 20} Q${x + 30} ${y - h / 2} ${x + 20} ${y}Z" fill="#f6d84a"/></g>`;
+const firePillar = (x, y, h = 300) => `<circle cx="${x}" cy="${y - h / 2}" r="${h * .7}" fill="url(#holy)" opacity=".6"/><g class="flicker"><path d="M${x - 38} ${y} Q${x - 58} ${y - h / 2} ${x - 22} ${y - h} Q${x} ${y - h - 50} ${x + 22} ${y - h} Q${x + 58} ${y - h / 2} ${x + 38} ${y}Z" fill="#f29a3f"/><path d="M${x - 20} ${y} Q${x - 30} ${y - h / 2} ${x} ${y - h + 20} Q${x + 30} ${y - h / 2} ${x + 20} ${y}Z" fill="#f6d84a"/></g>`;
 const chariot = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 -40 q-30 -20 -60 -6 l-8 -16 q-10 4 -6 14 l-6 30 h14 l4 -20 h40 l6 20 h12z" fill="#7a4a2a"/><ellipse cx="-56" cy="-46" rx="34" ry="14" fill="#8a5a3a"/><path d="M-84 -50 q-10 -10 -4 -24 q8 4 10 16" fill="#8a5a3a"/><path d="M-72 -34 v34 M-44 -34 v34" stroke="#6a3a1a" stroke-width="5"/>
 <path d="M-10 -44 h50 v-24 h-50z" fill="#c9a23a" stroke="#8a6a1a" stroke-width="2"/><circle cx="12" cy="-14" r="16" fill="none" stroke="#5a3d22" stroke-width="4"/><path d="M12 -30 v32 M-4 -14 h32 M1 -25 l22 22 M23 -25 l-22 22" stroke="#5a3d22" stroke-width="2"/>
 <circle cx="20" cy="-78" r="8" fill="#b57a4c"/><path d="M14 -70 h12 v20 h-12z" fill="#f4f1e6"/><path d="M12 -84 h16 l-2 -6 h-12z" fill="#2f5d9a"/></g>`;
@@ -86,6 +86,7 @@ B.register({
           `<g class="shim" stroke="#cfe0ee" stroke-width="3" opacity=".6" stroke-linecap="round"><path d="M960 120 h-120 M940 160 h-180 M980 200 h-140 M900 240 h-160"/></g>` +
           `<path d="M0 470 Q160 440 320 470 V540 H0Z" fill="#6a5a48"/>` + moses(150, 486, 1.3, { reach: 1, armR: 'M12 -66 L60 -92' }); },
       act: (el, a) => { if (a.st.done || el.dataset.act !== 'wind') return; a.st.k = (a.st.k || 0) + 1; a.$('#sea').innerHTML = sea(a.st.k, { night: 1 });
+        a.sfx('wind'); a.fx('splash', 480, 390);
         if (a.st.k >= 3) a.done({ en: 'The waters were divided!', it: 'Le acque si divisero!' }); else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="wind">${a.T({ en: 'Blow, east wind!', it: 'Soffia, vento d’oriente!' })}</button><span class="slots">${[0,1,2].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What did the LORD use to drive the sea back?', it: 'Che cosa usò il Signore per far ritirare il mare?' }, o: [{ en: 'A strong east wind', it: 'Un forte vento orientale' }, { en: 'A big earthquake', it: 'Un grande terremoto' }, { en: 'A great fire', it: 'Un grande fuoco' }], a: 0 } },
@@ -96,10 +97,11 @@ B.register({
            it: 'Arrivò il mattino e la via attraverso il mare era aperta. Tocca ogni gruppo di persone per guidarlo dall’altra parte.' },
       art: (d, a) => { const n = d ? 4 : 0;
         return B.SKY({ sky: 'dawn', far: false, sunX: 480, sunY: 230 }) + FAR() + sea(3) + `<path d="M0 470 Q480 430 960 470 V540 H0Z" fill="#c9a56a"/>` + moses(470, 300, .4) +
-          (d ? '' : GROUPS.map(([x, y], i) => `<g class="tap" data-act="grp" tabindex="0" role="button" aria-label="group" style="--dx:${480 - x - 50}px;--dy:${300 - y}px"><rect x="${x - 20}" y="${y - 70}" width="140" height="90" fill="transparent"/>${crowd(x, y - 20, 4, 2, .62, 28)}</g>`).join('')); },
+          (d ? '' : GROUPS.map(([x, y], i) => `<g class="tap" data-act="grp" data-drag="1" data-drop-x="480" data-drop-y="320" data-drop-r="220" tabindex="0" role="button" aria-label="group" style="--dx:${480 - x - 50}px;--dy:${300 - y}px"><rect x="${x - 20}" y="${y - 70}" width="140" height="90" fill="transparent"/>${crowd(x, y - 20, 4, 2, .62, 28)}</g>`).join('')); },
       act: (el, a) => { if (a.st.done || el.classList.contains('board')) return; el.classList.add('board'); a.st.k = (a.st.k || 0) + 1;
+        a.sfx('step'); a.fx('dust', 480, 400);
         if (a.st.k >= 4) a.done({ en: 'Everyone crossed on dry ground!', it: 'Tutti passarono all’asciutto!' }); else a.renderTask(); },
-      taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Groups across', it: 'Gruppi passati' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
+      taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap or drag groups across', it: 'Tocca o trascina i gruppi' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What was on their right and on their left as they crossed?', it: 'Che cosa c’era alla loro destra e alla loro sinistra mentre passavano?' }, o: [{ en: 'High mountains', it: 'Alte montagne' }, { en: 'A wall of water', it: 'Un muro d’acqua' }, { en: 'Tall trees', it: 'Alberi alti' }], a: 1 } },
 
     { key: 'song', v: ['x31'],

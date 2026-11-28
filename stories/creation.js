@@ -12,9 +12,9 @@ function W(o) {
   if (o.split) s += `<rect width="480" height="540" fill="url(#night)"/><rect x="480" width="480" height="540" fill="url(#sky)"/>`;
   else if (o.sky) s += `<rect width="960" height="540" fill="url(#${o.dusk ? 'dusk' : 'sky'})"/>`;
   else s += `<rect width="960" height="540" fill="#fff4cf"/><circle cx="480" cy="130" r="340" fill="url(#holy)"/>`;
-  if (o.stars) s += [[60, 60], [140, 130], [230, 50], [320, 110], [400, 40], [90, 220], [280, 200], [420, 170], [180, 280]].map(([x, y]) => `<circle cx="${o.split ? x : x * 2}" cy="${y}" r="2.4" fill="#fff" opacity="${o.split ? .9 : 0}"/>`).join('');
+  if (o.stars) s += [[60, 60], [140, 130], [230, 50], [320, 110], [400, 40], [90, 220], [280, 200], [420, 170], [180, 280]].map(([x, y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.4).toFixed(2)}s" cx="${o.split ? x : x * 2}" cy="${y}" r="2.6" fill="#fff" opacity="${o.split ? .9 : 0}"/>`).join('');
   if (o.moon) s += o.split ? `<circle cx="240" cy="120" r="34" fill="#f4f1de"/><circle cx="254" cy="110" r="30" fill="#18284f"/>` : `<circle cx="160" cy="90" r="22" fill="#fff" opacity=".55"/>`;
-  if (o.sun) s += `<circle cx="${o.split ? 760 : 820}" cy="${o.dusk ? 300 : 100}" r="66" fill="#ffe08a" opacity=".3"/><circle cx="${o.split ? 760 : 820}" cy="${o.dusk ? 300 : 100}" r="44" fill="#ffd86a"/>`;
+  if (o.sun) s += `<circle class="pulse" cx="${o.split ? 760 : 820}" cy="${o.dusk ? 300 : 100}" r="66" fill="#ffe08a" opacity=".3"/><circle cx="${o.split ? 760 : 820}" cy="${o.dusk ? 300 : 100}" r="44" fill="#ffd86a"/>`;
   if (o.sky && !o.split) s += `<g class="cloud"><ellipse cx="300" cy="120" rx="70" ry="18" fill="#fff" opacity=".8"/><ellipse cx="340" cy="106" rx="36" ry="16" fill="#fff" opacity=".8"/></g>`;
   if (o.birds) s += [[260, 170], [300, 150], [340, 180], [620, 120], [660, 140], [700, 110]].map(([x, y], i) => `<path class="bob" style="animation-delay:${i * .3}s" d="M${x - 14} ${y} q7 -9 14 0 q7 -9 14 0" stroke="${i % 2 ? '#3a3a44' : '#7a4a2a'}" stroke-width="3" fill="none"/>`).join('') + `<use href="#dove" transform="translate(480 210) scale(1.2)"/>`;
   s += `<rect y="${o.sky ? 330 : 300}" width="960" height="240" fill="url(#sea)"/>` + B.waves(o.sky ? 340 : 310, 'rgba(110,170,210,.6)', 'rgba(70,130,180,.5)');
@@ -49,7 +49,7 @@ function buildScene(o) {
     task: 1, redrawOnDone: 0,
     art: (d, a) => { const k = d ? o.steps.length : (a.st.k || 0); return `<g id="w">${W(stage(o.base, o.steps, k))}</g>`; },
     act: (el, a) => { if (a.st.done || el.dataset.act !== 'make') return; a.st.k = (a.st.k || 0) + 1; const step = o.steps[a.st.k - 1];
-      a.$('#w').innerHTML = W(stage(o.base, o.steps, a.st.k));
+      a.$('#w').innerHTML = W(stage(o.base, o.steps, a.st.k)); a.sfx('sparkle'); a.fx('sparkle', 480, 240);
       if (a.st.k >= o.steps.length) a.done(step.msg); else { a.toast(a.T(step.msg), 1); a.renderTask(); } },
     taskHTML: (a) => { if (a.st.done) return ''; const step = o.steps[a.st.k || 0]; return `<button class="big" data-act="make">${a.T(step.btn)}</button><span class="slots">${o.steps.map((_, i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`; }
   };

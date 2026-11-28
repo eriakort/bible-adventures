@@ -59,7 +59,7 @@ B.register({
           [0, 1].map((i) => `<g ${i < k ? '' : `data-act="flax" data-i="${i}" tabindex="0" role="button" aria-label="flax"`} style="opacity:${i < k ? 1 : .55}">${i < k ? '' : `<circle class="ring" cx="${200 + i * 300}" cy="285" r="60" fill="none" stroke="#fff" stroke-width="4"/><rect x="${125 + i * 300}" y="225" width="150" height="110" fill="transparent"/>`}${i < k ? Array.from({ length: 9 }, (_, j) => `<path d="M${244 + i * 300} ${292 + j * 3.5} q60 ${j % 2 ? -6 : 6} 126 ${j % 3 ? 2 : -3}" stroke="${j % 2 ? '#c9b26a' : '#b89f58'}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')
             : Array.from({ length: 14 }, (_, j) => `<path d="M${140 + i * 300 + j * 9} 320 q${j % 2 ? 4 : -4} -40 ${j % 3 ? 10 : -6} -70" stroke="#c9b26a" stroke-width="5" fill="none"/>`).join('')}</g>`).join('') +
           rahab(760, 322, 1.2, { armL: 'M-12 -66 Q-26 -66 -34 -60' }); },
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'flax' || +el.dataset.i < (a.st.k || 0)) return; a.st.k = (a.st.k || 0) + 1; a.redraw();
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'flax' || +el.dataset.i < (a.st.k || 0)) return; a.st.k = (a.st.k || 0) + 1; a.sfx('step'); a.fx('dust', el); a.redraw();
         if (a.st.k >= 2) a.done({ en: 'Both spies are hidden!', it: 'Entrambi gli esploratori sono nascosti!' }); else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Spies hidden', it: 'Esploratori nascosti' })}</span><span class="slots">${[0,1].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'Where did Rahab hide the two spies?', it: 'Dove nascose Raab i due esploratori?' }, o: [{ en: 'In a deep well', it: 'In un pozzo profondo' }, { en: 'Under flax on her roof', it: 'Sotto il lino sul tetto' }, { en: 'In a cave', it: 'In una grotta' }], a: 1 } },
@@ -77,8 +77,9 @@ B.register({
       t: { en: 'Six quiet days', it: 'Sei giorni in silenzio' },
       n: { en: 'Each day the whole army marched once around the city, with the priests blowing the trumpets in front of the ark. But the people had to stay completely silent. Tap “March” for each day.',
            it: 'Ogni giorno tutto l’esercito faceva una volta il giro della città, con i sacerdoti che suonavano le trombe davanti all’arca. Ma il popolo doveva restare in assoluto silenzio. Tocca «Marcia» per ogni giorno.' },
-      art: () => B.SKY() + jericho() + `<path d="M0 420 Q480 400 960 420 V540 H0Z" fill="url(#fl)"/><g id="proc">${procession()}</g>`,
+      art: () => B.SKY() + jericho() + `<path d="M0 420 Q480 400 960 420 V540 H0Z" fill="url(#fl)"/><g id="proc"><g class="bob">${procession()}</g></g>`,
       act: (el, a) => { if (a.st.done || el.dataset.act !== 'march' || a.data.busy) return; a.data.busy = true; a.st.k = (a.st.k || 0) + 1;
+        a.sfx('horn');
         const p = a.$('#proc'); p.classList.remove('march'); void p.getBBox(); p.classList.add('march'); a.renderTask();
         setTimeout(() => { if (!a.still()) return; a.data.busy = false; if (a.st.k >= 6) a.done({ en: 'Six days, six marches, not one word!', it: 'Sei giorni, sei giri, nemmeno una parola!' }); else a.renderTask(); }, 2300); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="march" ${a.data.busy ? 'disabled' : ''}>${a.T({ en: 'March', it: 'Marcia' })}</button><span>${a.T({ en: `Day ${a.st.k || 0} of 6`, it: `Giorno ${a.st.k || 0} di 6` })}</span><span class="slots">${[0,1,2,3,4,5].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
@@ -88,8 +89,9 @@ B.register({
       t: { en: 'The seventh day', it: 'Il settimo giorno' },
       n: { en: 'On the seventh day they got up at daybreak and marched around the city in the same way, but this time seven times (Joshua 6:15). Tap “March” seven times!',
            it: 'Il settimo giorno si alzarono all’alba e fecero il giro della città nello stesso modo, ma questa volta sette volte (Giosuè 6:15). Tocca «Marcia» sette volte!' },
-      art: () => B.SKY({ sky: 'dawn', sunX: 120, sunY: 200 }) + jericho() + `<path d="M0 420 Q480 400 960 420 V540 H0Z" fill="url(#fl)"/><g id="proc">${procession()}</g>`,
+      art: () => B.SKY({ sky: 'dawn', sunX: 120, sunY: 200 }) + jericho() + `<path d="M0 420 Q480 400 960 420 V540 H0Z" fill="url(#fl)"/><g id="proc"><g class="bob">${procession()}</g></g>`,
       act: (el, a) => { if (a.st.done || el.dataset.act !== 'march' || a.data.busy) return; a.data.busy = true; a.st.k = (a.st.k || 0) + 1;
+        a.sfx('horn');
         const p = a.$('#proc'); p.classList.remove('march', 'marchf'); void p.getBBox(); p.classList.add('marchf'); a.renderTask();
         setTimeout(() => { if (!a.still()) return; a.data.busy = false; if (a.st.k >= 7) a.done({ en: 'Seven times around!', it: 'Sette giri!' }); else a.renderTask(); }, 1100); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="march" ${a.data.busy ? 'disabled' : ''}>${a.T({ en: 'March', it: 'Marcia' })}</button><span class="slots">${[0,1,2,3,4,5,6].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
@@ -102,7 +104,9 @@ B.register({
       art: (d) => B.SKY({ sky: 'dawn', sunX: 120, sunY: 200 }) + `<g id="city">${jericho({ fallen: d, cord: 1 })}</g>` + `<path d="M0 420 Q480 400 960 420 V540 H0Z" fill="url(#fl)"/>` +
         [0, 1, 2, 3, 4, 5, 6].map((i) => priest(120 + i * 42, 506, .85)).join('') + ARK(450, 456, .9) + priest(430, 506, .85) + priest(472, 506, .85) + joshua(560, 508, 1.15, { armL: 'M-12 -66 Q-26 -80 -28 -100' }) +
         [0, 1, 2, 3, 4, 5].map((i) => soldier(640 + i * 50, 512, .9, ['#5b7fa6', '#3f6f8a', '#6a7a3a', '#8a5a3a', '#a35b3a', '#c9774a'][i])).join(''),
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'shout') return; a.$('#city').innerHTML = jericho({ falling: 1, cord: 1 }); a.toast(a.T({ en: 'The wall collapsed!', it: 'Le mura crollarono!' }), 1); setTimeout(() => { if (a.still()) a.done(); }, 1500); },
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'shout') return; a.sfx('horn'); a.$('#city').innerHTML = jericho({ falling: 1, cord: 1 });
+        setTimeout(() => { if (!a.still()) return; a.sfx('crumble'); a.fx('shake'); a.fx('dust', 260, 330); a.fx('dust', 480, 340); a.fx('dust', 700, 330); }, 250);
+        a.toast(a.T({ en: 'The wall collapsed!', it: 'Le mura crollarono!' }), 1); setTimeout(() => { if (a.still()) a.done(); }, 1500); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="shout">${a.T({ en: 'Shout!', it: 'Gridate!' })}</button>`,
       quiz: { q: { en: 'What happened when the people gave a loud shout?', it: 'Che cosa accadde quando il popolo lanciò un gran grido?' }, o: [{ en: 'The gates opened', it: 'Le porte si aprirono' }, { en: 'The wall collapsed', it: 'Le mura crollarono' }, { en: 'The king surrendered', it: 'Il re si arrese' }], a: 1 } },
 

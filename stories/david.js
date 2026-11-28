@@ -61,6 +61,7 @@ B.register({
         `<g id="dw" style="transition:transform .7s ease;transform:translateX(${a.data.walk * 140}px)"><g data-act="walk" tabindex="0" role="button" aria-label="David">${d ? '' : '<circle class="ring" cx="130" cy="420" r="70" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="80" y="320" width="110" height="180" fill="transparent"/>` +
         david(130, 490, 1.3, { armL: 'M-12 -66 Q-18 -54 -8 -46', armR: 'M12 -66 Q18 -54 8 -46', over: '<ellipse cy="-44" rx="17" ry="7" fill="#a86d2e"/><circle cx="-8" cy="-50" r="5" fill="#e0a75a"/><circle cx="1" cy="-52" r="5" fill="#e6b066"/><circle cx="9" cy="-50" r="5" fill="#e0a75a"/>' }) + `</g></g>`; },
       act: (el, a) => { if (a.st.done) return; a.data.walk++; a.$('#dw').style.transform = `translateX(${a.data.walk * 140}px)`; el.querySelector('.ring')?.remove();
+        a.sfx('step'); a.fx('dust', 130 + a.data.walk * 140, 488);
         if (a.data.walk >= 4) a.done({ en: 'David reached the camp!', it: 'Davide è arrivato all’accampamento!' }); else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap David to take a step', it: 'Tocca Davide per fare un passo' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < a.data.walk ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'Who sent David to the camp?', it: 'Chi mandò Davide all’accampamento?' }, o: [{ en: 'King Saul', it: 'Il re Saul' }, { en: 'His father Jesse', it: 'Suo padre Isai' }, { en: 'The prophet Samuel', it: 'Il profeta Samuele' }], a: 1 } },
@@ -77,6 +78,7 @@ B.register({
         piece('sword', '<path d="M18 -50 L32 -6" stroke="#4b3a2a" stroke-width="7" stroke-linecap="round"/><path d="M12 -55 L24 -45" stroke="#d4ad45" stroke-width="5" stroke-linecap="round"/><rect x="0" y="-60" width="50" height="60" fill="transparent"/>') +
         piece('helmet', '<path d="M-16 -88 Q-16 -110 0 -110 Q16 -110 16 -88Z" fill="#b8792b" stroke="#7a4c15" stroke-width="1.5"/><path d="M-16 -88 h32" stroke="#7a4c15" stroke-width="3"/>')); },
       act: (el, a) => { if (a.st.done || el.dataset.act !== 'piece') return; el.classList.add('off'); el.blur(); a.data.armor++;
+        a.sfx('whoosh'); a.fx('sparkle', 340, 390);
         if (a.data.armor >= 3) a.done({ en: 'David is ready: no armor, just his staff, his sling and his trust in God.', it: 'Davide è pronto: niente armatura, solo il bastone, la fionda e la fiducia in Dio.' }); else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Armor taken off', it: 'Pezzi di armatura tolti' })}</span><span class="slots">${[0,1,2].map((i) => `<i class="${i < a.data.armor ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'Which animals had David fought to protect his sheep?', it: 'Quali animali aveva affrontato Davide per proteggere le pecore?' }, o: [{ en: 'A wolf and a fox', it: 'Un lupo e una volpe' }, { en: 'A camel and a snake', it: 'Un cammello e un serpente' }, { en: 'A lion and a bear', it: 'Un leone e un orso' }], a: 2 } },
@@ -93,8 +95,8 @@ B.register({
         `<g class="stone" data-act="stone" data-k="1" tabindex="0" role="button" aria-label="smooth stone"><ellipse cx="${x}" cy="${y}" rx="22" ry="13" fill="#a8a296" stroke="#6f6a61" stroke-width="2"/><ellipse cx="${x-6}" cy="${y-4}" rx="7" ry="3" fill="#fff" opacity=".5"/></g>` :
         `<g class="stone" data-act="stone" data-k="0" tabindex="0" role="button" aria-label="rough stone"><path d="M${x-22} ${y+7} L${x-14} ${y-11} L${x-4} ${y-5} L${x+5} ${y-15} L${x+20} ${y-5} L${x+15} ${y+10} L${x-7} ${y+13}Z" fill="#877b6a" stroke="#5a5045" stroke-width="2"/></g>`).join('')); },
       act: (el, a) => { if (a.st.done || el.classList.contains('taken')) return;
-        if (el.dataset.k === '1') { el.classList.add('taken'); a.data.stones++; if (a.data.stones >= 5) a.done({ en: 'Five smooth stones, just like the Bible says!', it: 'Cinque pietre lisce, proprio come dice la Bibbia!' }); else a.renderTask(); }
-        else { el.classList.remove('no'); void el.getBBox(); el.classList.add('no'); a.toast(a.T({ en: 'That one is rough. David chose smooth stones!', it: 'Questa è ruvida. Davide scelse pietre lisce!' })); } },
+        if (el.dataset.k === '1') { el.classList.add('taken'); a.data.stones++; a.sfx('splash'); a.fx('splash', el); if (a.data.stones >= 5) a.done({ en: 'Five smooth stones, just like the Bible says!', it: 'Cinque pietre lisce, proprio come dice la Bibbia!' }); else a.renderTask(); }
+        else { el.classList.remove('no'); void el.getBBox(); el.classList.add('no'); a.sfx('oops'); a.toast(a.T({ en: 'That one is rough. David chose smooth stones!', it: 'Questa è ruvida. Davide scelse pietre lisce!' })); } },
       taskHTML: (a) => `<span>${a.T({ en: 'Smooth stones in the bag', it: 'Pietre lisce nella sacchetta' })}</span><span class="slots">${[0,1,2,3,4].map((i) => `<i class="${i < a.data.stones ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'How many stones did David choose?', it: 'Quante pietre scelse Davide?' }, o: [{ en: 'Three', it: 'Tre' }, { en: 'Five', it: 'Cinque' }, { en: 'Seven', it: 'Sette' }], a: 1 } },
 
@@ -121,7 +123,7 @@ B.register({
       },
       act: (el, a) => {
         const sl = a.data.sl; if (el.dataset.act !== 'let' || !sl || sl.fly || a.st.done) return;
-        const hit = inWin(sl, sl.a), r = sl.a * Math.PI / 180; sl.fly = true;
+        const hit = inWin(sl, sl.a), r = sl.a * Math.PI / 180; sl.fly = true; a.sfx('whoosh');
         const p0 = [DX + DS * (12 + 52 * Math.cos(r)), DY + DS * (-66 + 52 * Math.sin(r))], p1 = hit ? FORE : [840 + Math.random() * 80, 110];
         a.$('#slS').setAttribute('opacity', '0');
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -131,9 +133,11 @@ B.register({
           c.setAttribute('cx', p0[0] + (p1[0] - p0[0]) * k); c.setAttribute('cy', p0[1] + (p1[1] - p0[1]) * k - 70 * Math.sin(Math.PI * k));
           if (k < 1) return requestAnimationFrame(fly);
           c.remove();
-          if (hit) { a.$('#gol').classList.add('fall'); a.$('#bea').classList.add('flee'); a.$('#phil').classList.add('flee'); a.toast(a.T({ en: 'The stone hit Goliath on the forehead!', it: 'La pietra ha colpito Goliat in fronte!' }), 1);
+          if (hit) { a.$('#gol').classList.add('fall'); a.$('#bea').classList.add('flee'); a.$('#phil').classList.add('flee');
+            a.sfx('crumble'); a.fx('sparkle', FORE[0], FORE[1]); a.fx('shake'); setTimeout(() => { if (a.still()) a.fx('dust', 740, 480); }, 700);
+            a.toast(a.T({ en: 'The stone hit Goliath on the forehead!', it: 'La pietra ha colpito Goliat in fronte!' }), 1);
             setTimeout(() => { if (a.still()) a.done(); }, 1600); }
-          else { sl.fly = false; a.$('#slS').setAttribute('opacity', '1'); sl.lo = Math.max(185, sl.lo - 25); sl.speed = Math.max(170, sl.speed - 20); a.toast(a.T({ en: 'Missed! Wait for the glow and try again.', it: 'Mancato! Aspetta che si illumini e riprova.' })); } };
+          else { sl.fly = false; a.sfx('oops'); a.$('#slS').setAttribute('opacity', '1'); sl.lo = Math.max(185, sl.lo - 25); sl.speed = Math.max(170, sl.speed - 20); a.toast(a.T({ en: 'Missed! Wait for the glow and try again.', it: 'Mancato! Aspetta che si illumini e riprova.' })); } };
         requestAnimationFrame(fly);
       },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="let">${a.T({ en: 'Let go!', it: 'Lancia!' })}</button><span>${a.T({ en: 'Watch the stone. When it glows, tap “Let go!”', it: 'Guarda la pietra. Quando si illumina, tocca «Lancia!»' })}</span>`,

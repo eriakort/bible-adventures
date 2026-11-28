@@ -95,6 +95,7 @@ B.register({
           P({ x: 830, y: 480, s: 1.05, tunic: '#5b7fa6', beard: 1 }) + P({ x: 880, y: 488, s: 1.05, tunic: '#a35b3a', hair: '#2a1a0c', beard: 1 }) +
           (d ? '' : `<g data-act="build" tabindex="0" role="button" aria-label="ark">${a.data.stage ? '' : '<circle class="ring" cx="480" cy="410" r="80" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="${ARKX - 10}" y="${ARKY - 120}" width="620" height="140" fill="transparent"/></g>`); },
       act: (el, a) => { if (a.st.done) return; a.data.stage++; a.$('#arkg').innerHTML = ark(ARKX, ARKY, a.data.stage); el.querySelector('.ring')?.remove();
+        a.sfx('step'); a.fx('dust', 480, 410);
         const m = BUILD[a.data.stage - 1]; if (a.data.stage >= 4) { el.remove(); a.done(m); } else { a.toast(a.T(m), 1); a.renderTask(); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the ark to build', it: 'Tocca l’arca per costruirla' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < a.data.stage ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What did God tell Noah to coat the ark with?', it: 'Con che cosa Dio disse a Noè di spalmare l’arca?' }, o: [{ en: 'Gold', it: 'Oro' }, { en: 'Paint', it: 'Vernice' }, { en: 'Pitch', it: 'Pece' }], a: 2 } },
@@ -104,7 +105,7 @@ B.register({
       n: { en: 'Noah was 600 years old when the flood came (7:6). Noah, his wife, his sons and their wives went into the ark, and the animals came to Noah, male and female (7:7–9). Look closely at the verses: for clean animals and birds, God asked for seven pairs! Tap each group of animals to lead them into the ark.',
            it: 'Noè aveva seicento anni quando venne il diluvio (7:6). Noè, sua moglie, i suoi figli e le loro mogli entrarono nell’arca, e gli animali vennero da Noè, maschio e femmina (7:7-9). Leggi bene i versetti: per gli animali puri e per gli uccelli Dio chiese sette paia! Tocca ogni gruppo di animali per farlo entrare nell’arca.' },
       art: (d, a) => { a.data.in = d ? 4 : 0; const door = [550, 382];
-        const grp = (i, inner) => { const g = GROUPS[i]; return d ? '' : `<g class="tap" data-act="grp" data-g="${i}" tabindex="0" role="button" aria-label="${a.T(g.name)}" style="--dx:${door[0] - g.cx}px;--dy:${door[1] - g.cy}px">${inner}</g>`; };
+        const grp = (i, inner) => { const g = GROUPS[i]; return d ? '' : `<g class="tap" data-act="grp" data-drag="1" data-drop-x="${door[0]}" data-drop-y="${door[1]}" data-drop-r="220" data-g="${i}" tabindex="0" role="button" aria-label="${a.T(g.name)}" style="--dx:${door[0] - g.cx}px;--dy:${door[1] - g.cy}px">${inner}</g>`; };
         const sheep = Array.from({ length: 14 }, (_, i) => `<use href="#sheep" transform="translate(${650 + (i % 7) * 40 + (i > 6 ? 18 : 0)} ${478 + (i > 6 ? 34 : 0)}) scale(.75)"/>`).join('');
         const doves = Array.from({ length: 14 }, (_, i) => `<use href="#dove" transform="translate(${650 + (i % 7) * 34} ${180 + (i > 6 ? 36 : 0) + (i % 2) * 10}) scale(.9)"/>`).join('');
         return B.SKY() + ground + B.bush(910, 420, 36) + `<g>${ark(150, 420, 4)}</g><path d="M538 414 L600 460 L640 460 L566 414Z" fill="#8a5a2b"/>` +
@@ -114,8 +115,9 @@ B.register({
           grp(2, `<rect x="110" y="430" width="120" height="100" fill="transparent"/><use href="#camel" x="130" y="525"/><use href="#camel" x="190" y="520"/>`) +
           grp(3, `<rect x="630" y="150" width="270" height="100" fill="transparent"/>${doves}`); },
       act: (el, a) => { if (a.st.done || el.classList.contains('board')) return; el.classList.add('board'); el.blur(); a.data.in++;
+        const kinds = ['sheep', 'lion', 'camel', 'dove']; a.sfx('animal', kinds[+el.dataset.g]); a.fx('sparkle', 550, 382);
         if (a.data.in >= 4) a.done({ en: 'Everyone is inside the ark!', it: 'Sono tutti dentro l’arca!' }); else a.renderTask(); },
-      taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Animal groups inside', it: 'Gruppi di animali dentro' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < a.data.in ? 'on' : ''}"></i>`).join('')}</span>`,
+      taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap or drag animals into the ark', it: 'Tocca o trascina gli animali nell’arca' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < a.data.in ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'How many pairs of each kind of clean animal did God tell Noah to take?', it: 'Quante paia di ogni specie di animali puri Dio disse a Noè di prendere?' }, o: [{ en: 'One pair', it: 'Un paio' }, { en: 'Seven pairs', it: 'Sette paia' }, { en: 'Ten pairs', it: 'Dieci paia' }], a: 1 } },
 
     { key: 'flood', task: 1, v: ['v12', 'v16'],
@@ -129,6 +131,7 @@ B.register({
           `<g id="rise" style="transition:transform 1.2s ease;transform:translateY(-${up}px)"><g class="float">${ark(180, 418, 4)}</g>${B.waves(400, '#3f6f8f', '#2c5674')}</g>` +
           (d ? '' : `<g id="rainG">${B.rain(80)}</g>`); },
       act: (el, a) => { if (a.st.done || el.dataset.act !== 'days') return; a.data.days += 10; a.$('#rise').style.transform = `translateY(-${a.data.days * 3.5}px)`;
+        a.sfx('thunder'); a.fx('flash'); a.fx('splash', 480, 390);
         if (a.data.days >= 40) { a.$('#rainG')?.remove(); a.done({ en: '40 days and 40 nights. The rain stopped.', it: '40 giorni e 40 notti. La pioggia smise.' }); } else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="days">${a.T({ en: '+10 days', it: '+10 giorni' })}</button><span>${a.T({ en: `Day ${a.data.days} of rain`, it: `Giorno ${a.data.days} di pioggia` })}</span>`,
       quiz: { q: { en: 'How long did it rain?', it: 'Quanto tempo piovve?' }, o: [{ en: 'Seven days', it: 'Sette giorni' }, { en: 'Forty days and forty nights', it: 'Quaranta giorni e quaranta notti' }, { en: 'One whole year', it: 'Un anno intero' }], a: 1 } },
@@ -142,10 +145,10 @@ B.register({
           `<g transform="translate(330 304) scale(.55)">${ark(0, 0, 4)}</g>` + P({ x: 495, y: 300, s: .32, tunic: '#c9b48a', hair: '#eeeae2', beard: 2 }) +
           B.waves(440, '#4a86ad', '#3a6f93') + `<g id="birds"></g>` + (d ? `<g transform="translate(500 262)"><use href="#dove"/>${LEAF}</g>` : ''); },
       act: (el, a) => { if (a.st.done || a.data.busy || el.dataset.act !== 'bird') return;
-        const b = BIRDS[a.data.n]; a.data.busy = true;
+        const b = BIRDS[a.data.n]; a.data.busy = true; a.sfx('whoosh');
         a.$('#birds').insertAdjacentHTML('beforeend', `<g transform="translate(500 262)"><g class="${b.cls}"><use href="#${b.use}"/>${b.leaf ? LEAF : ''}</g></g>`);
         a.data.n++; a.renderTask();
-        setTimeout(() => { if (!a.still()) return; a.data.busy = false; a.toast(a.T(b.msg), 1); if (a.data.n >= 4) a.done(); else a.renderTask(); }, b.cls === 'flyBack' ? 4100 : 2600); },
+        setTimeout(() => { if (!a.still()) return; a.data.busy = false; a.sfx('animal', 'dove'); if (b.leaf) a.fx('sparkle', 500, 262); a.toast(a.T(b.msg), 1); if (a.data.n >= 4) a.done(); else a.renderTask(); }, b.cls === 'flyBack' ? 4100 : 2600); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="bird" ${a.data.busy ? 'disabled' : ''}>${a.T(a.data.n ? { en: 'Send the dove', it: 'Manda la colomba' } : { en: 'Send the raven', it: 'Manda il corvo' })}</button><span>${a.T({ en: 'Birds sent', it: 'Uccelli mandati' })}</span><span class="slots">${[0,1,2,3].map((i) => `<i class="${i < a.data.n ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What did the dove bring back in its beak?', it: 'Che cosa riportò la colomba nel becco?' }, o: [{ en: 'A flower', it: 'Un fiore' }, { en: 'An olive leaf', it: 'Una foglia d’ulivo' }, { en: 'A little fish', it: 'Un pesciolino' }], a: 1 } },
 
@@ -155,7 +158,7 @@ B.register({
            it: 'Noè, la sua famiglia e tutti gli animali uscirono dall’arca (8:18-19). Noè costruì un altare e adorò il Signore (8:20). Dio fece un patto, una promessa solenne: mai più un diluvio avrebbe distrutto ogni vita sulla terra (9:11). L’«arco nella nuvola» è l’arcobaleno, il segno di quella promessa.' },
       art: () => B.SKY({ sunX: 860, sunY: 80 }) + `<g class="fadein" opacity=".8"><path d="M100 470 A380 380 0 0 1 860 470 L800 470 A320 320 0 0 0 160 470Z" fill="url(#bow)"/></g>` +
         `<path d="M560 420 Q760 300 960 380 V540 H560Z" fill="url(#hB)"/><g transform="translate(640 372) scale(.45)">${ark(0, 0, 4)}</g>` + ground +
-        `<g><path d="M140 470 h70 l-8 -26 h-54z" fill="#9a8f80" stroke="#6b6155"/><path d="M160 444 q15 -30 30 0" fill="#f29a3f"/><path d="M168 444 q8 -18 16 0" fill="#f6d84a"/></g>` +
+        `<g><path d="M140 470 h70 l-8 -26 h-54z" fill="#9a8f80" stroke="#6b6155"/><g class="flicker"><path d="M160 444 q15 -30 30 0" fill="#f29a3f"/><path d="M168 444 q8 -18 16 0" fill="#f6d84a"/></g></g>` +
         `<g class="bob">${family(260, 490, 1, 44)}</g><use href="#sheep" x="700" y="500"/><use href="#sheep" x="760" y="512"/><use href="#lion" x="840" y="505"/><use href="#camel" x="620" y="520"/>`,
       quiz: { memory: 1, q: { en: '“I have set my ____ in the clouds, and it will be the sign of the covenant between me and the earth.”', it: '«Io pongo il mio ____ nella nuvola e servirà di segno del patto fra me e la terra».' }, o: [{ en: 'sun', it: 'sole' }, { en: 'star', it: 'stella' }, { en: 'rainbow', it: 'arco' }], a: 2 } }
   ],

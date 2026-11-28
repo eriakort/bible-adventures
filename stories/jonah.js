@@ -9,7 +9,7 @@ function ship(x, y, o = {}) {
   <path d="M${x - 6} ${y - 220} L${x - 110} ${y - 70} L${x - 6} ${y - 70}Z" fill="#efe6d2" stroke="#c9b892" stroke-width="2"/>
   <path d="M${x + 6} ${y - 200} L${x + 100} ${y - 70} L${x + 6} ${y - 70}Z" fill="#e6dcc4" stroke="#c9b892" stroke-width="2"/>
   ${(o.sailors || []).map(([dx, c]) => P({ x: x + dx, y: y - 38, s: .6, tunic: c, hair: '#2a1a0c', beard: 1 })).join('')}
-  ${crates.map(([dx, i]) => `<g class="tap" data-act="crate" tabindex="0" role="button" aria-label="cargo" style="--dx:${dx > 0 ? 160 : -160}px"><rect x="${x + dx - 18}" y="${y - 74}" width="36" height="34" rx="3" fill="#a8743d" stroke="#6b4423" stroke-width="3"/><path d="M${x + dx - 18} ${y - 57} h36 M${x + dx} ${y - 74} v34" stroke="#6b4423" stroke-width="2"/></g>`).join('')}
+  ${crates.map(([dx, i]) => `<g class="tap" data-act="crate" data-drag="1" data-drop-x="${x + (dx > 0 ? 220 : -220)}" data-drop-y="${y + 80}" data-drop-r="200" tabindex="0" role="button" aria-label="cargo" style="--dx:${dx > 0 ? 160 : -160}px"><rect x="${x + dx - 18}" y="${y - 74}" width="36" height="34" rx="3" fill="#a8743d" stroke="#6b4423" stroke-width="3"/><path d="M${x + dx - 18} ${y - 57} h36 M${x + dx} ${y - 74} v34" stroke="#6b4423" stroke-width="2"/></g>`).join('')}
   <path d="M${x - 170} ${y - 42} L${x + 170} ${y - 42} Q${x + 150} ${y} ${x + 105} ${y + 12} L${x - 115} ${y + 12} Q${x - 160} ${y} ${x - 170} ${y - 42}Z" fill="#7a5230" stroke="#4b3220" stroke-width="3"/>
   <path d="M${x - 160} ${y - 22} H${x + 158}" stroke="#5e3f25" stroke-width="2"/>
   ${o.sleeper ? `<rect x="${x + 40}" y="${y - 34}" width="70" height="30" rx="6" fill="#2a1d12"/><ellipse cx="${x + 78}" cy="${y - 13}" rx="22" ry="7" fill="#6d8fb0"/><circle cx="${x + 54}" cy="${y - 16}" r="7" fill="#c98b5b"/><path d="M${x + 60} ${y - 30} q6 -4 10 0 M${x + 66} ${y - 38} q5 -3 8 0" stroke="#fff" stroke-width="1.5" fill="none"/>` : ''}`;
@@ -73,8 +73,9 @@ B.register({
           `<g class="${d ? 'float' : 'rock'}">${ship(480, 400, { sleeper: 1, sailors: [[-120, '#9b3b2a'], [-40, '#3d6fa0'], [110, '#c9774a']], crates: d ? [] : [[-80, 0], [30, 1], [70, 2]] })}</g>` +
           B.waves(400, '#2f5a73', '#244a60'); },
       act: (el, a) => { if (a.st.done || el.classList.contains('overboard')) return; el.classList.add('overboard'); el.blur(); a.data.c++;
+        a.sfx('splash'); a.fx('splash', el);
         if (a.data.c >= 3) setTimeout(() => { if (a.still()) a.done({ en: 'The cargo is gone, but the storm is still raging!', it: 'Il carico è in mare, ma la tempesta infuria ancora!' }); }, 700); else a.renderTask(); },
-      taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Cargo thrown overboard', it: 'Carico gettato in mare' })}</span><span class="slots">${[0,1,2].map((i) => `<i class="${i < a.data.c ? 'on' : ''}"></i>`).join('')}</span>`,
+      taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap or drag cargo into the sea', it: 'Tocca o trascina il carico in mare' })}</span><span class="slots">${[0,1,2].map((i) => `<i class="${i < a.data.c ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What was Jonah doing during the storm?', it: 'Che cosa faceva Giona durante la tempesta?' }, o: [{ en: 'Steering the ship', it: 'Guidava la nave' }, { en: 'Sleeping below deck', it: 'Dormiva nel fondo della nave' }, { en: 'Fishing', it: 'Pescava' }], a: 1 } },
 
     { key: 'fish', v: ['fish'],
@@ -97,8 +98,8 @@ B.register({
           B.waves(318, 'rgba(90,150,190,.55)', 'rgba(60,120,170,.45)') +
           `<path d="M660 540 Q720 340 960 310 V540Z" fill="#e8cf98"/><path d="M740 540 Q790 390 960 360 V540Z" fill="#ddbf80"/>` + B.bush(910, 335, 30) +
           (d ? jonah(830, 440, 1.1, { armR: 'M12 -66 Q26 -80 28 -100', armL: 'M-12 -66 Q-26 -80 -28 -100' }) : ''); },
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'day') return; a.data.n++;
-        if (a.data.n >= 3) a.done({ en: 'Three days and three nights!', it: 'Tre giorni e tre notti!' }); else a.renderTask(); },
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'day') return; a.data.n++; a.sfx('tap');
+        if (a.data.n >= 3) { a.sfx('splash'); a.done({ en: 'Three days and three nights!', it: 'Tre giorni e tre notti!' }); } else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="day">${a.T({ en: '+1 day and night', it: '+1 giorno e notte' })}</button><span class="slots">${[0,1,2].map((i) => `<i class="${i < a.data.n ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'How long was Jonah inside the fish?', it: 'Quanto tempo rimase Giona nel ventre del pesce?' }, o: [{ en: 'One hour', it: 'Un’ora' }, { en: 'Three days and three nights', it: 'Tre giorni e tre notti' }, { en: 'Forty days', it: 'Quaranta giorni' }], a: 1 } },
 
@@ -110,7 +111,7 @@ B.register({
         return B.SKY() + CITY(30, 400, 1) + `<path d="M0 400 H960 V540 H0Z" fill="url(#fl)"/>` + jonah(80, 470, 1.15, { armR: 'M12 -66 Q26 -76 30 -92' }) +
           PEOPLE.map((p, i) => `<g data-act="pp" data-i="${i}" tabindex="0" role="button" aria-label="person"><rect x="${p.x - 30}" y="330" width="60" height="150" fill="transparent"/>${person(p, d)}</g>`).join(''); },
       act: (el, a) => { if (a.st.done || el.dataset.act !== 'pp' || el.dataset.sack) return; el.dataset.sack = 1; const p = PEOPLE[+el.dataset.i];
-        el.innerHTML = `<rect x="${p.x - 30}" y="330" width="60" height="150" fill="transparent"/>${person(p, 1)}`; a.data.n++;
+        el.innerHTML = `<rect x="${p.x - 30}" y="330" width="60" height="150" fill="transparent"/>${person(p, 1)}`; a.data.n++; a.sfx('step'); a.fx('sparkle', p.x, 420);
         if (a.data.n >= 6) a.done({ en: 'From the greatest to the least, they all turned to God!', it: 'Dal più grande al più piccolo, tutti si rivolsero a Dio!' }); else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'People in sackcloth', it: 'Persone vestite di sacco' })}</span><span class="slots">${[0,1,2,3,4,5].map((i) => `<i class="${i < a.data.n ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What did the people of Nineveh do when they heard God’s warning?', it: 'Che cosa fecero gli abitanti di Ninive quando sentirono l’avvertimento di Dio?' }, o: [{ en: 'They laughed at Jonah', it: 'Risero di Giona' }, { en: 'They sailed away to Tarshish', it: 'Fuggirono a Tarsis' }, { en: 'They believed God, fasted and put on sackcloth', it: 'Credettero a Dio, digiunarono e si vestirono di sacco' }], a: 2 } },

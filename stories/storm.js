@@ -35,12 +35,12 @@ B.register({
       art: (d) => LAKE(0) + `<path d="M0 420 Q150 380 300 420 V540 H0Z" fill="#c9a56a"/>` + (d ? '' : B.crowd(20, 430, 8, 4, .55, 30)) +
         `<g data-act="sail" tabindex="0" role="button" aria-label="boat" style="transition:transform 2s ease;transform:translateX(${d ? 260 : 0}px)"><g class="float">${boat(420, 440, { zz: 0 })}</g>${d ? '' : '<circle class="ring" cx="420" cy="400" r="90" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="240" y="230" width="360" height="230" fill="transparent"/></g>` +
         `<g opacity=".7"><g transform="translate(760 360) scale(.4)">${boat(0, 0)}</g><g transform="translate(860 380) scale(.35)">${boat(0, 0)}</g></g>` + B.waves(470, 'rgba(110,170,210,.4)', 'rgba(70,130,180,.35)'),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'sail') a.done({ en: 'Off across the lake!', it: 'Si parte attraverso il lago!' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'sail') { a.sfx('splash'); a.fx('splash', 420, 440); a.done({ en: 'Off across the lake!', it: 'Si parte attraverso il lago!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the boat', it: 'Tocca la barca' })}</span>`,
       quiz: { q: { en: 'When did Jesus and the disciples set off across the lake?', it: 'Quando partirono Gesù e i discepoli per attraversare il lago?' }, o: [{ en: 'In the evening', it: 'Di sera' }, { en: 'At sunrise', it: 'All’alba' }, { en: 'At midday', it: 'A mezzogiorno' }], a: 0 } },
 
-    { key: 'squall', ...B.steps({ act: 'bail', n: 4, btn: { en: 'Bail out the water', it: 'Butta fuori l’acqua' }, done: { en: 'The water keeps coming in!', it: 'L’acqua continua a entrare!' },
-        update: (a, k) => { a.$('#b').innerHTML = boat(480, 430, { water: 3 + (k % 2), scared: 1, zz: 1 }); } }),
+    { key: 'squall', ...B.steps({ act: 'bail', n: 4, sfx: 'splash', btn: { en: 'Bail out the water', it: 'Butta fuori l’acqua' }, done: { en: 'The water keeps coming in!', it: 'L’acqua continua a entrare!' },
+        update: (a, k) => { a.$('#b').innerHTML = boat(480, 430, { water: 3 + (k % 2), scared: 1, zz: 1 }); a.fx('splash', 480, 410); if (k % 2 === 1) { a.sfx('thunder'); a.fx('flash'); a.fx('shake'); } } }),
       t: { en: 'A furious squall', it: 'Una gran bufera' },
       n: { en: 'A furious squall came up, and the waves broke over the boat, so that it was nearly swamped (Mark 4:37). The disciples were fishermen, but even they were afraid. Tap the button to bail out the water!',
            it: 'Si sollevò una gran bufera di vento che gettava le onde nella barca, tanto che questa già si riempiva (Marco 4:37). I discepoli erano pescatori, ma anche loro ebbero paura. Tocca il pulsante per buttare fuori l’acqua!' },
@@ -62,7 +62,7 @@ B.register({
            it: 'Gesù si alzò nella barca. Tocca Gesù per sentire che cosa disse al vento e al mare.' },
       art: (d) => d ? B.SKY({ sky: 'dawn', far: false, sunX: 800, sunY: 260 }) + `<rect y="310" width="960" height="230" fill="url(#sea)"/><g class="float">${boat(480, 430, { standing: 1 })}</g>` + `<path class="shim" d="M120 470 h60 M300 500 h80 M700 480 h70" stroke="#d6efff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`
         : LAKE(1) + B.rain(90) + `<g class="rock">${boat(480, 430, { water: 3, scared: 1, standing: 1 })}</g><g data-act="calm" tabindex="0" role="button" aria-label="Jesus"><circle class="ring" cx="630" cy="350" r="60" fill="none" stroke="#fff" stroke-width="4"/><rect x="570" y="280" width="120" height="120" fill="transparent"/></g>` + B.waves(420, '#2f5a73', '#244a60'),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'calm') a.done({ en: 'It was completely calm!', it: 'Si fece gran bonaccia!' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'calm') { a.sfx('win'); a.fx('sparkle', 630, 340); a.done({ en: 'It was completely calm!', it: 'Si fece gran bonaccia!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap Jesus', it: 'Tocca Gesù' })}</span>`,
       quiz: { q: { en: 'What happened when Jesus spoke to the wind and the waves?', it: 'Che cosa accadde quando Gesù parlò al vento e al mare?' }, o: [{ en: 'The storm got worse', it: 'La tempesta peggiorò' }, { en: 'It began to snow', it: 'Cominciò a nevicare' }, { en: 'The wind died down and it was completely calm', it: 'Il vento cessò e si fece gran bonaccia' }], a: 2 } },
 

@@ -40,7 +40,7 @@ B.register({
         JESUS(220, 470, 1.3, { armR: 'M12 -66 Q26 -66 34 -60' }) + P({ x: 330, y: 476, s: 1.2, tunic: '#5b7fa6', hair: '#3b2414', beard: 1, armL: 'M-12 -66 Q-24 -78 -26 -90', armR: 'M12 -66 Q24 -78 26 -90' }),
       quiz: { q: { en: 'Which disciple did Jesus ask where to buy bread?', it: 'A quale discepolo chiese Gesù dove comprare il pane?' }, o: [{ en: 'Peter', it: 'Pietro' }, { en: 'Philip', it: 'Filippo' }, { en: 'Judas', it: 'Giuda' }], a: 1 } },
 
-    { key: 'boy', ...B.steps({ act: 'food', n: 7, label: { en: 'Count the food: tap each loaf and fish', it: 'Conta il cibo: tocca ogni pane e pesce' }, guard: (el) => !el.dataset.c,
+    { key: 'boy', ...B.steps({ act: 'food', n: 7, sfx: 'sparkle', label: { en: 'Count the food: tap each loaf and fish', it: 'Conta il cibo: tocca ogni pane e pesce' }, guard: (el) => !el.dataset.c,
         update: (a, k, el) => { el.dataset.c = 1; el.setAttribute('opacity', '.45'); }, done: { en: 'Five loaves and two fish. That’s all!', it: 'Cinque pani e due pesci. Tutto qui!' } }),
       v: ['f9'],
       t: { en: 'A boy’s lunch', it: 'La merenda di un ragazzo' },
@@ -52,7 +52,7 @@ B.register({
         [0, 1].map((i) => `<g data-act="food" tabindex="0" role="button" aria-label="fish"${d ? ' opacity=".45"' : ''}>${FISH(470 + i * 70, 425)}<rect x="${450 + i * 70}" y="410" width="60" height="30" fill="transparent"/></g>`).join('') + JESUS(760, 470, 1.25),
       quiz: { q: { en: 'What food did the boy have?', it: 'Che cibo aveva il ragazzo?' }, o: [{ en: 'Seven loaves and three fish', it: 'Sette pani e tre pesci' }, { en: 'Five barley loaves and two small fish', it: 'Cinque pani d’orzo e due pesci' }, { en: 'Some figs and honey', it: 'Fichi e miele' }], a: 1 } },
 
-    { key: 'sit', ...B.steps({ act: 'sit', n: 4, label: { en: 'Tap each group to sit down', it: 'Tocca ogni gruppo per farlo sedere' }, guard: (el) => !el.dataset.s,
+    { key: 'sit', ...B.steps({ act: 'sit', n: 4, sfx: 'step', label: { en: 'Tap each group to sit down', it: 'Tocca ogni gruppo per farlo sedere' }, guard: (el) => !el.dataset.s,
         update: (a, k, el) => { el.dataset.s = 1; const [x, y] = GROUPS[+el.dataset.i]; el.innerHTML = group(x, y, 1); }, done: { en: 'Everyone is sitting on the green grass!', it: 'Tutti sono seduti sull’erba verde!' } }),
       t: { en: 'Sit down on the green grass', it: 'Sedetevi sull’erba verde' },
       n: { en: 'Jesus told the disciples to have all the people sit down in groups on the green grass. They sat in groups of hundreds and fifties (Mark 6:39–40). There were about five thousand men there (John 6:10), as well as women and children (Matthew 14:21).',
@@ -60,8 +60,8 @@ B.register({
       art: (d) => HILL + GROUPS.map(([x, y], i) => `<g data-act="sit" data-i="${i}" tabindex="0" role="button" aria-label="group"${d ? ' data-s="1"' : ''}><rect x="${x - 20}" y="${y - 80}" width="200" height="120" fill="transparent"/>${group(x, y, d)}</g>`).join('') + JESUS(480, 360, .9),
       quiz: { q: { en: 'About how many men were there?', it: 'Circa quanti uomini c’erano?' }, o: [{ en: 'Five hundred', it: 'Cinquecento' }, { en: 'Five thousand', it: 'Cinquemila' }, { en: 'Fifty thousand', it: 'Cinquantamila' }], a: 1 } },
 
-    { key: 'thanks', ...B.steps({ act: 'share', n: 4, btn: { en: 'Share the food', it: 'Distribuisci il cibo' }, done: { en: 'Everyone ate as much as they wanted!', it: 'Tutti mangiarono quanto ne vollero!' },
-        update: (a, k) => { a.$('#bk' + (k - 1)).style.opacity = 1; } }),
+    { key: 'thanks', ...B.steps({ act: 'share', n: 4, sfx: 'sparkle', btn: { en: 'Share the food', it: 'Distribuisci il cibo' }, done: { en: 'Everyone ate as much as they wanted!', it: 'Tutti mangiarono quanto ne vollero!' },
+        update: (a, k) => { a.$('#bk' + (k - 1)).style.opacity = 1; const [gx, gy] = GROUPS[k - 1]; a.fx('sparkle', gx + 70, gy + 20); } }),
       v: ['f11'],
       t: { en: 'Jesus gave thanks', it: 'Gesù rese grazie' },
       n: { en: 'Jesus looked up to heaven, gave thanks and broke the loaves. Then he gave them to the disciples to share with the people (Mark 6:41). Tap the button to share the food with each group.',

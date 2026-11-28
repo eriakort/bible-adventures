@@ -66,10 +66,10 @@ B.register({
           <circle id="winSun" cx="${t.sun[0]}" cy="${t.sun[1]}" r="22" fill="#ffe08a" style="transition:cx 1s,cy 1s"/>
           <path d="M604 290 Q680 250 740 280 T826 270 V326 H604Z" fill="#b9915d"/><path d="M604 306 Q700 290 826 300 V326 H604Z" fill="#a37b4b"/>
           <path d="M604 124 L560 110 V350 L604 326Z" fill="#a8743d"/><path d="M826 124 L870 110 V350 L826 326Z" fill="#a8743d"/>
-          <rect x="120" y="360" width="110" height="80" fill="#8a5a2b"/><rect x="140" y="330" width="16" height="30" fill="#c99b62"/><path d="M148 330 q-6 -10 0 -18 q6 8 0 18" fill="#f6b84a"/>
+          <rect x="120" y="360" width="110" height="80" fill="#8a5a2b"/><rect x="140" y="330" width="16" height="30" fill="#c99b62"/><path class="flicker" d="M148 330 q-6 -10 0 -18 q6 8 0 18" fill="#f6b84a"/>
           <g data-act="pray" tabindex="0" role="button" aria-label="Daniel"><rect x="340" y="240" width="200" height="210" fill="transparent"/>${d ? '' : '<circle class="ring" cx="440" cy="360" r="90" fill="none" stroke="#fff" stroke-width="4"/>'}
           <circle id="halo" cx="450" cy="340" r="110" fill="url(#holy)" opacity="${d ? .8 : 0}" style="transition:opacity .6s"/>${B.kneel({ x: 450, y: 440, s: 2, tunic: '#2f5f7a', skin: '#c48654' })}</g>`; },
-      act: (el, a) => { if (a.st.done) return; el.querySelector('.ring')?.remove(); a.data.n++;
+      act: (el, a) => { if (a.st.done) return; el.querySelector('.ring')?.remove(); a.data.n++; a.sfx('sparkle'); a.fx('sparkle', 450, 340);
         const h = a.$('#halo'); h.setAttribute('opacity', '.85'); setTimeout(() => { if (a.still() && !a.st.done) h.setAttribute('opacity', '0'); }, 1200);
         if (a.data.n >= 3) a.done({ en: 'Three times a day, just as he had done before!', it: 'Tre volte al giorno, come faceva anche prima!' });
         else { const t = TIMES[a.data.n]; a.$('#winSky').setAttribute('fill', t.sky); a.$('#winSun').setAttribute('cx', t.sun[0]); a.$('#winSun').setAttribute('cy', t.sun[1]); a.renderTask(); } },
@@ -90,7 +90,7 @@ B.register({
       nDone: { en: 'The king was overjoyed. Daniel was lifted out of the den, and no wound was found on him, because he had trusted in his God (6:23).', it: 'Il re fu pieno di gioia. Daniele fu tirato fuori dalla fossa e non gli fu trovata nessuna ferita, perché aveva avuto fiducia nel suo Dio (6:23).' },
       art: (d) => B.SKY({ sky: 'dawn', far: false, sunX: 120, sunY: 250 }) + den({ stone: !d, dark: !d, light: d, arms: d }) +
         `<g data-act="call" tabindex="0" role="button" aria-label="king">${d ? '' : '<circle class="ring" cx="260" cy="240" r="70" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="200" y="160" width="120" height="150" fill="transparent"/>${king(260, 296, 1.05, d ? { armR: 'M12 -66 Q26 -80 28 -100', armL: 'M-12 -66 Q-26 -80 -28 -100' } : { armR: 'M12 -66 Q24 -70 18 -84' })}</g>`,
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'call') return; a.done({ en: 'The king called, “Daniel!” And Daniel answered…', it: 'Il re chiamò: «Daniele!» E Daniele rispose…' }); },
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'call') return; a.sfx('crumble'); a.fx('dust', 540, 296); a.done({ en: 'The king called, “Daniel!” And Daniel answered…', it: 'Il re chiamò: «Daniele!» E Daniele rispose…' }); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the king', it: 'Tocca il re' })}</span>`,
       quiz: { q: { en: 'Who shut the lions’ mouths?', it: 'Chi chiuse la bocca dei leoni?' }, o: [{ en: 'Daniel', it: 'Daniele' }, { en: 'God’s angel', it: 'L’angelo di Dio' }, { en: 'The king', it: 'Il re' }], a: 1 } },
 

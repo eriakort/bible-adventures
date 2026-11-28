@@ -34,12 +34,12 @@ B.register({
       art: (d) => ROOM + `<rect x="120" y="120" width="160" height="140" fill="#8fc6e8" stroke="#7a5230" stroke-width="8"/><path d="M120 230 Q200 200 280 226 V260 H120Z" fill="#c9a56a"/><rect x="700" y="360" width="140" height="80" fill="#8a5a2b"/><path d="M740 360 v-30 h16 v30" fill="#c99b62"/>` +
         mary(420, 470, 1.4, d ? { armR: 'M12 -66 Q20 -60 6 -54', armL: 'M-12 -66 Q-20 -60 -6 -54' } : {}) +
         `<g data-act="light" tabindex="0" role="button" aria-label="angel">${B.angel(640, 260, d ? 150 : 110)}${d ? '' : '<circle class="ring" cx="640" cy="260" r="90" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="540" y="160" width="200" height="200" fill="transparent"/></g>`,
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'light') a.done({ en: 'You will give birth to a son, and you are to call him Jesus.', it: 'Partorirai un figlio e gli porrai nome Gesù.' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'light') { a.fx('sparkle', 640, 260); a.done({ en: 'You will give birth to a son, and you are to call him Jesus.', it: 'Partorirai un figlio e gli porrai nome Gesù.' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the light', it: 'Tocca la luce' })}</span>`,
       quiz: { q: { en: 'What name did the angel say the baby should have?', it: 'Quale nome disse l’angelo di dare al bambino?' }, o: [{ en: 'John', it: 'Giovanni' }, { en: 'David', it: 'Davide' }, { en: 'Jesus', it: 'Gesù' }], a: 2 } },
 
-    { key: 'journey', ...B.steps({ act: 'walk', n: 4, label: { en: 'Tap Joseph and Mary to walk', it: 'Tocca Giuseppe e Maria per camminare' }, done: { en: 'They reached Bethlehem!', it: 'Sono arrivati a Betlemme!' },
-        update: (a, k) => { a.$('#jm').style.transform = `translateX(${k * 130}px)`; } }),
+    { key: 'journey', ...B.steps({ act: 'walk', n: 4, sfx: 'step', label: { en: 'Tap Joseph and Mary to walk', it: 'Tocca Giuseppe e Maria per camminare' }, done: { en: 'They reached Bethlehem!', it: 'Sono arrivati a Betlemme!' },
+        update: (a, k) => { a.$('#jm').style.transform = `translateX(${k * 130}px)`; a.fx('dust', 80 + k * 130, 486); } }),
       t: { en: 'The journey to Bethlehem', it: 'Il viaggio a Betlemme' },
       n: { en: 'Caesar Augustus ordered a census of the whole Roman world (Luke 2:1). So Joseph went up from Nazareth in Galilee to Bethlehem, the town of David, with Mary, who was expecting a child (2:4–5). It was a long walk, more than 100 km.',
            it: 'Cesare Augusto ordinò un censimento di tutto l’impero (Luca 2:1). Così Giuseppe salì da Nazaret, in Galilea, a Betlemme, la città di Davide, con Maria che era incinta (2:4-5). Era un lungo cammino, più di 100 km.' },
@@ -55,7 +55,7 @@ B.register({
       art: (d) => ROOM + `<path d="M600 440 V260 Q700 220 800 260 V440Z" fill="#8a6a44" opacity=".5"/><circle cx="160" cy="210" r="10" fill="#f6b84a"/><path d="M150 220 h20 v14 h-20z" fill="#9a8f80"/>` +
         josephF(320, 470, 1.35) + mary(440, 476, 1.3, d ? {} : { armL: 'M-12 -66 Q-4 -52 8 -50', armR: 'M12 -66 Q4 -52 -8 -50', over: `<g transform="translate(0 -52) scale(.7)"><ellipse rx="20" ry="9" fill="#f3ede1"/><circle cx="-18" cy="-2" r="7" fill="#c98b5b"/></g>` }) +
         `<g data-act="manger" tabindex="0" role="button" aria-label="manger">${MANGER(640, 470)}${d ? BABY(640, 428, 1.2) : '<circle class="ring" cx="640" cy="440" r="70" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="580" y="400" width="120" height="80" fill="transparent"/></g>`,
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'manger') a.done({ en: 'Wrapped in cloths and lying in a manger.', it: 'Fasciato e coricato in una mangiatoia.' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'manger') { a.sfx('win'); a.fx('sparkle', 640, 428); a.done({ en: 'Wrapped in cloths and lying in a manger.', it: 'Fasciato e coricato in una mangiatoia.' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the manger', it: 'Tocca la mangiatoia' })}</span>`,
       quiz: { q: { en: 'Where did Mary lay baby Jesus?', it: 'Dove coricò Maria il piccolo Gesù?' }, o: [{ en: 'In a manger', it: 'In una mangiatoia' }, { en: 'In a palace bed', it: 'In un letto del palazzo' }, { en: 'In a basket on the river', it: 'In un cesto sul fiume' }], a: 0 } },
 
@@ -68,11 +68,11 @@ B.register({
         [[420, 470], [470, 486], [520, 462], [580, 482], [640, 470]].map(([x, y]) => `<use href="#sheep" x="${x}" y="${y}"/>`).join('') +
         P({ x: 160, y: 486, s: 1.2, tunic: '#8a5a3a', hair: '#2a1a0c', beard: 1, under: '<path d="M-24 -112 L-23 2" stroke="#7a5230" stroke-width="4"/>' }) + P({ x: 240, y: 490, s: 1.1, tunic: '#6a7a3a', hair: '#3b2414', beard: 1 }) + P({ x: 310, y: 494, s: .9, tunic: '#c9774a', hair: '#3b2414' }) +
         `<g data-act="sky" tabindex="0" role="button" aria-label="sky"><rect width="960" height="300" fill="transparent"/>${B.angel(520, 190, 130)}${d ? [[150, 90], [300, 60], [700, 70], [850, 110], [420, 50], [600, 40], [240, 150], [780, 170]].map(([x, y]) => B.angel(x, y, 50)).join('') : '<circle class="ring" cx="520" cy="190" r="100" fill="none" stroke="#fff" stroke-width="4"/>'}</g>`,
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'sky') a.done({ en: '“Glory to God in the highest heaven!” (2:14)', it: '«Gloria a Dio nei luoghi altissimi!» (2:14)' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'sky') { a.fx('sparkle', 520, 190); a.done({ en: '“Glory to God in the highest heaven!” (2:14)', it: '«Gloria a Dio nei luoghi altissimi!» (2:14)' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the sky', it: 'Tocca il cielo' })}</span>`,
       quiz: { q: { en: 'What did the angel say the baby is?', it: 'Che cosa disse l’angelo del bambino?' }, o: [{ en: 'A Saviour, the Messiah, the LORD', it: 'Un Salvatore, Cristo, il Signore' }, { en: 'A new Roman emperor', it: 'Un nuovo imperatore romano' }, { en: 'A shepherd boy', it: 'Un piccolo pastore' }], a: 0 } },
 
-    { key: 'magi', ...B.steps({ act: 'star', n: 3, label: { en: 'Tap the star to follow it', it: 'Tocca la stella per seguirla' }, done: { en: 'The star stopped over the place where the child was!', it: 'La stella si fermò sopra il luogo dov’era il bambino!' },
+    { key: 'magi', ...B.steps({ act: 'star', n: 3, sfx: 'sparkle', label: { en: 'Tap the star to follow it', it: 'Tocca la stella per seguirla' }, done: { en: 'The star stopped over the place where the child was!', it: 'La stella si fermò sopra il luogo dov’era il bambino!' },
         update: (a, k) => { a.$('#star').setAttribute('transform', `translate(${k * 170} ${k * 20})`); a.$('#caravan').style.transform = `translateX(${k * 150}px)`; } }),
       v: ['m22'],
       t: { en: 'Magi from the east', it: 'I magi dall’Oriente' },
@@ -80,12 +80,12 @@ B.register({
            it: 'Dopo la nascita di Gesù, dei magi d’Oriente arrivarono a Gerusalemme chiedendo dove fosse il re dei Giudei che era nato (Matteo 2:1-2). La Bibbia non dice quanti fossero i magi. La stella che avevano visto andava davanti a loro finché si fermò sopra il luogo dov’era il bambino (2:9).' },
       art: (d, a) => { const k = B.k(d, a, 3);
         return B.SKY({ sky: 'night', far: false, moonX: 120 }) + `<path d="M0 400 Q480 360 960 400 V540 H0Z" fill="#4a4560"/><g transform="translate(800 400)"><path d="M0 0 v-40 h60 v40z M70 0 v-30 h50 v30z M30 -40 v-24 h40 v24z" fill="#6b6a80"/></g>` +
-          `<g id="star" data-act="star" tabindex="0" role="button" aria-label="star" transform="translate(${k * 170} ${k * 20})"><circle cx="300" cy="120" r="60" fill="url(#holy)"/><path d="M300 92 l7 20 21 1 -17 12 6 20 -17 -12 -17 12 6 -20 -17 -12 21 -1z" fill="#fff6c8"/>${d ? '' : '<circle class="ring" cx="300" cy="120" r="50" fill="none" stroke="#fff" stroke-width="3"/>'}<rect x="240" y="60" width="120" height="120" fill="transparent"/></g>` +
+          `<g id="star" data-act="star" tabindex="0" role="button" aria-label="star" transform="translate(${k * 170} ${k * 20})"><circle cx="300" cy="120" r="60" fill="url(#holy)"/><path class="twinkle" d="M300 92 l7 20 21 1 -17 12 6 20 -17 -12 -17 12 6 -20 -17 -12 21 -1z" fill="#fff6c8"/>${d ? '' : '<circle class="ring" cx="300" cy="120" r="50" fill="none" stroke="#fff" stroke-width="3"/>'}<rect x="240" y="60" width="120" height="120" fill="transparent"/></g>` +
           `<g id="caravan" style="transition:transform 1s ease;transform:translateX(${k * 150}px)">${[0, 1, 2, 3].map((i) => `<use href="#camel" transform="translate(${60 + i * 70} ${480 + (i % 2) * 8}) scale(.9)"/>${magus(40 + i * 70, 470 + (i % 2) * 8, .75, MAGI_C[i])}`).join('')}</g>`; },
       quiz: { q: { en: 'How many Magi does the Bible say there were?', it: 'Quanti magi erano secondo la Bibbia?' }, o: [{ en: 'Three', it: 'Tre' }, { en: 'Twelve', it: 'Dodici' }, { en: 'It doesn’t say', it: 'Non lo dice' }], a: 2,
         hint: { en: 'Read Matthew 2 carefully: it mentions three gifts, but never says how many Magi came.', it: 'Leggi bene Matteo 2: parla di tre doni, ma non dice mai quanti magi vennero.' } } },
 
-    { key: 'gifts', ...B.steps({ act: 'gift', n: 3, label: { en: 'Tap each gift', it: 'Tocca ogni dono' }, guard: (el) => !el.classList.contains('given'),
+    { key: 'gifts', ...B.steps({ act: 'gift', n: 3, sfx: 'sparkle', label: { en: 'Tap each gift', it: 'Tocca ogni dono' }, guard: (el) => !el.classList.contains('given'),
         update: (a, k, el) => { el.classList.add('given'); el.setAttribute('transform', `translate(${(520 - +el.dataset.x) * .6} -40)`); },
         msgs: GIFTS.map((g) => g.name), done: { en: 'Gold, frankincense and myrrh!', it: 'Oro, incenso e mirra!' } }),
       v: ['m211'],
@@ -96,7 +96,7 @@ B.register({
         P({ x: 520, y: 470, s: .62, tunic: '#efe6d2', hair: '#3b2414', skin: '#c98b5b' }) + josephF(660, 470, 1.3) +
         [0, 1, 2].map((i) => B.kneel({ x: 160 + i * 110, y: 478, s: 1.15, tunic: MAGI_C[i], hair: '#1e1408', skin: '#b57a4c' })).join('') +
         (d ? GIFTS.map((g, i) => `<rect x="${400 + i * 34}" y="440" width="26" height="26" rx="4" fill="${g.c}" stroke="#5a3d22" stroke-width="2"/>`).join('') :
-          GIFTS.map((g, i) => `<g data-act="gift" data-x="${190 + i * 110}" tabindex="0" role="button" aria-label="${a.T(g.name)}" style="transition:transform .8s ease"><rect x="${172 + i * 110}" y="410" width="34" height="30" rx="5" fill="${g.c}" stroke="#5a3d22" stroke-width="2"/><rect x="${168 + i * 110}" y="404" width="42" height="10" rx="3" fill="${g.c}" stroke="#5a3d22" stroke-width="2"/><rect x="${150 + i * 110}" y="380" width="80" height="80" fill="transparent"/></g>`).join('')),
+          GIFTS.map((g, i) => `<g data-act="gift" data-drag="1" data-drop-x="480" data-drop-y="430" data-drop-r="170" data-x="${190 + i * 110}" tabindex="0" role="button" aria-label="${a.T(g.name)}" style="transition:transform .8s ease"><rect x="${172 + i * 110}" y="410" width="34" height="30" rx="5" fill="${g.c}" stroke="#5a3d22" stroke-width="2"/><rect x="${168 + i * 110}" y="404" width="42" height="10" rx="3" fill="${g.c}" stroke="#5a3d22" stroke-width="2"/><rect x="${150 + i * 110}" y="380" width="80" height="80" fill="transparent"/></g>`).join('')),
       quiz: { memory: 1, q: { en: '“Today in the town of David a ____ has been born to you; he is the Messiah, the LORD.”', it: '«Oggi, nella città di Davide, è nato per voi un ____, che è Cristo, il Signore».' }, o: [{ en: 'king', it: 're' }, { en: 'Saviour', it: 'Salvatore' }, { en: 'shepherd', it: 'pastore' }], a: 1 } }
   ],
   notes: {

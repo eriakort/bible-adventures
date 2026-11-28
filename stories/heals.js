@@ -34,8 +34,8 @@ B.register({
     h52: { r: '10:52', en: '‘Go,’ said Jesus, ‘your faith has healed you.’ Immediately he received his sight and followed Jesus along the road.', it: '«Va’, la tua fede ti ha salvato». In quell’istante egli recuperò la vista e lo seguiva per la via.' }
   },
   scenes: [
-    { key: 'roof', ...B.steps({ act: 'roof', n: 4, btn: (k) => k < 3 ? { en: 'Dig through the roof', it: 'Scoperchia il tetto' } : { en: 'Lower the mat', it: 'Cala il lettuccio' },
-        update: (a, k) => { a.$('#hs').innerHTML = house(k); if (k >= 4) a.$('#man').setAttribute('transform', 'translate(0 270)'); },
+    { key: 'roof', ...B.steps({ act: 'roof', n: 4, sfx: 'step', btn: (k) => k < 3 ? { en: 'Dig through the roof', it: 'Scoperchia il tetto' } : { en: 'Lower the mat', it: 'Cala il lettuccio' },
+        update: (a, k) => { a.$('#hs').innerHTML = house(k); a.fx('dust', 480, 195); if (k >= 4) { a.sfx('sparkle'); a.$('#man').setAttribute('transform', 'translate(0 270)'); } },
         msgs: [null, null, { en: 'There’s a hole big enough now!', it: 'Ora l’apertura è abbastanza grande!' }], done: { en: '“Get up, take your mat and go home.” (2:11)', it: '«Àlzati, prendi il tuo lettuccio e vattene a casa tua». (2:11)' } }),
       v: ['h25'], vDone: ['h212'],
       t: { en: 'Through the roof', it: 'Attraverso il tetto' },
@@ -54,7 +54,7 @@ B.register({
       art: (d) => B.SKY() + `<path d="M0 380 H960 V540 H0Z" fill="url(#fl)"/><rect x="0" y="250" width="960" height="130" fill="#d9bf90"/>` + B.crowd(60, 400, 9, 3, .75, 40) + B.crowd(600, 400, 8, 3, .75, 40) +
         J(480, 490, 1.35, { armL: d ? 'M-12 -66 Q-26 -60 -34 -52' : undefined }) + `<g data-act="cloak" tabindex="0" role="button" aria-label="cloak">${d ? '' : '<circle class="ring" cx="460" cy="470" r="40" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="420" y="440" width="70" height="60" fill="transparent"/></g>` +
         (d ? P({ x: 380, y: 496, s: 1.2, tunic: '#c9774a', veil: '#5b7fa6', robe: 1 }) : B.kneel({ x: 380, y: 496, s: 1.3, tunic: '#c9774a', hair: '#5b7fa6', skin: '#c48654', beard: 0 })),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'cloak') a.done({ en: 'She was healed at once!', it: 'Fu guarita all’istante!' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'cloak') { a.fx('sparkle', 460, 470); a.done({ en: 'She was healed at once!', it: 'Fu guarita all’istante!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the edge of the cloak', it: 'Tocca il lembo del mantello' })}</span>`,
       quiz: { q: { en: 'How long had the woman been ill?', it: 'Da quanto tempo era malata la donna?' }, o: [{ en: 'Twelve years', it: 'Dodici anni' }, { en: 'Two weeks', it: 'Due settimane' }, { en: 'Forty years', it: 'Quarant’anni' }], a: 0 } },
 
@@ -68,12 +68,12 @@ B.register({
         [0, 1, 2].map((i) => P({ x: 700 + i * 70, y: 476, s: 1.1, tunic: B.PALETTE[i], hair: '#2a1a0c', beard: 1 })).join('') + J(380, 470, 1.3, { armR: 'M12 -66 Q30 -50 44 -40' }) +
         (d ? P({ x: 480, y: 470, s: .95, tunic: '#efe2b8', hair: '#4a2a14', skin: '#c98b5b', armL: 'M-12 -66 Q-30 -54 -46 -46' }) :
           `${MAT(500, 440, 140)}<g data-act="hand" tabindex="0" role="button" aria-label="hand"><circle class="ring" cx="440" cy="420" r="40" fill="none" stroke="#fff" stroke-width="4"/><rect x="400" y="390" width="80" height="60" fill="transparent"/></g>${lying(510, 438, '#efe2b8', '#c98b5b', '#4a2a14')}`),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'hand') a.done({ en: 'She stood up and walked!', it: 'Si alzò e camminava!' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'hand') { a.fx('sparkle', 440, 420); a.done({ en: 'She stood up and walked!', it: 'Si alzò e camminava!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the girl’s hand', it: 'Tocca la mano della ragazza' })}</span>`,
       quiz: { q: { en: 'How old was Jairus’s daughter?', it: 'Quanti anni aveva la figlia di Iairo?' }, o: [{ en: 'Five', it: 'Cinque' }, { en: 'Twelve', it: 'Dodici' }, { en: 'Twenty', it: 'Venti' }], a: 1 } },
 
-    { key: 'ten', ...B.steps({ act: 'ten', n: 2, btn: (k) => k ? { en: 'Who comes back?', it: 'Chi torna indietro?' } : { en: '“Go, show yourselves to the priests”', it: '«Andate a mostrarvi ai sacerdoti»' },
-        update: (a, k) => { a.$('#lep').innerHTML = LEPERS(1, k >= 2) + (k >= 2 ? B.kneel({ x: 290, y: 486, s: 1.1, tunic: B.PALETTE[1], hair: '#3b2414', skin: '#c48654' }).replace('scale(1.1)', 'scale(-1.1 1.1)') : ''); },
+    { key: 'ten', ...B.steps({ act: 'ten', n: 2, sfx: 'sparkle', btn: (k) => k ? { en: 'Who comes back?', it: 'Chi torna indietro?' } : { en: '“Go, show yourselves to the priests”', it: '«Andate a mostrarvi ai sacerdoti»' },
+        update: (a, k) => { a.$('#lep').innerHTML = LEPERS(1, k >= 2) + (k >= 2 ? B.kneel({ x: 290, y: 486, s: 1.1, tunic: B.PALETTE[1], hair: '#3b2414', skin: '#c48654' }).replace('scale(1.1)', 'scale(-1.1 1.1)') : ''); a.fx('sparkle', k === 1 ? 580 : 290, 440); },
         msgs: [{ en: 'As they went, they were healed (17:14)!', it: 'Mentre andavano, furono purificati (17:14)!' }], done: { en: 'Only one came back to say thank you.', it: 'Solo uno tornò a ringraziare.' } }),
       v: ['h15', 'h16'],
       t: { en: 'Ten men, one thank you', it: 'Dieci uomini, un solo grazie' },
@@ -92,7 +92,7 @@ B.register({
         B.crowd(560, 420, 8, 3, .7, 40) + J(470, 490, 1.3) +
         (d ? P({ x: 300, y: 494, s: 1.25, tunic: '#a35b3a', hair: '#5a3418', beard: 1, armR: 'M12 -66 Q26 -80 28 -100', armL: 'M-12 -66 Q-26 -80 -28 -100' }) + `<path d="M120 500 q30 -16 60 0 q-20 10 -60 0z" fill="#6a5a3a"/>`
            : `<g data-act="bart" tabindex="0" role="button" aria-label="Bartimaeus"><circle class="ring" cx="220" cy="440" r="70" fill="none" stroke="#fff" stroke-width="4"/><rect x="150" y="370" width="140" height="140" fill="transparent"/>${B.kneel({ x: 220, y: 496, s: 1.3, tunic: '#a35b3a', hair: '#5a3418', skin: '#c48654' })}<path d="M160 500 q40 -30 90 -10 v12 h-90z" fill="#6a5a3a"/></g>`),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'bart') a.done({ en: 'He could see!', it: 'Ci vedeva!' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'bart') { a.fx('sparkle', 260, 440); a.done({ en: 'He could see!', it: 'Ci vedeva!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap Bartimaeus', it: 'Tocca Bartimeo' })}</span>`,
       quiz: { q: { en: 'What did Bartimaeus do after he received his sight?', it: 'Che cosa fece Bartimeo dopo aver recuperato la vista?' }, o: [{ en: 'He went back to begging', it: 'Tornò a mendicare' }, { en: 'He followed Jesus along the road', it: 'Seguiva Gesù per la via' }, { en: 'He ran home to Jericho', it: 'Tornò di corsa a Gerico' }], a: 1 } },
 

@@ -41,8 +41,8 @@ B.register({
       nDone: { en: 'When his brothers saw that their father loved Joseph more than any of them, they hated him and could not say a kind word to him (37:4).', it: 'I suoi fratelli, vedendo che il padre lo amava più di tutti loro, lo odiavano e non potevano parlargli amichevolmente (37:4).' },
       art: (d) => B.SKY() + B.HILLS + B.FLOOR + B.tent(820, 410, '#d9c79f') + `<use href="#sheep" x="560" y="440"/><use href="#sheep" x="610" y="452"/>` +
         jacob(250, 480, 1.3, { armR: 'M12 -66 Q26 -60 32 -54' }) + joseph(380, 486, 1.25, { robe: d ? 1 : 0, robe2: d }) + brothers(560, 494, 4, 1.15, 52, { armL: 'M-12 -66 Q-4 -56 6 -52', armR: 'M12 -66 Q4 -56 -6 -52' }) +
-        (d ? '' : `<g data-act="robe" tabindex="0" role="button" aria-label="robe"><circle class="ring" cx="310" cy="360" r="60" fill="none" stroke="#fff" stroke-width="4"/><g transform="translate(310 408) scale(1.1)">${ROBE}</g></g>`),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'robe') a.done({ en: 'An ornate robe for Joseph!', it: 'Una veste con le maniche per Giuseppe!' }); },
+        (d ? '' : `<g data-act="robe" data-drag="1" data-drop-x="380" data-drop-y="430" data-drop-r="150" tabindex="0" role="button" aria-label="robe"><circle class="ring" cx="310" cy="360" r="60" fill="none" stroke="#fff" stroke-width="4"/><g transform="translate(310 408) scale(1.1)">${ROBE}</g></g>`),
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'robe') { a.fx('sparkle', 380, 420); a.done({ en: 'An ornate robe for Joseph!', it: 'Una veste con le maniche per Giuseppe!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the robe', it: 'Tocca la veste' })}</span>`,
       quiz: { q: { en: 'Who made the ornate robe for Joseph?', it: 'Chi fece a Giuseppe la veste con le maniche?' }, o: [{ en: 'His father Israel (Jacob)', it: 'Suo padre Israele (Giacobbe)' }, { en: 'Pharaoh', it: 'Il faraone' }, { en: 'His brothers', it: 'I suoi fratelli' }], a: 0 } },
 
@@ -55,7 +55,7 @@ B.register({
         return B.SKY({ sky: 'night', far: false }) + `<path d="M0 420 Q480 380 960 420 V540 H0Z" fill="#3a3f5a"/>` + B.tent(160, 430, '#6b6a80') +
           `<g transform="translate(300 470)"><ellipse cx="40" cy="-8" rx="60" ry="12" fill="#5a4a3a"/><ellipse cx="44" cy="-18" rx="44" ry="12" fill="#efe0b8"/><circle cx="-6" cy="-24" r="12" fill="#c98b5b"/><path d="M-18 -26 Q-10 -40 4 -32" fill="#4a2a14"/></g>` +
           `<g opacity=".9"><circle cx="330" cy="400" r="8" fill="#fff"/><circle cx="360" cy="360" r="14" fill="#fff"/><ellipse cx="640" cy="200" rx="290" ry="150" fill="#f6f1e2"/></g><g id="dream">${dream(k)}</g>`; },
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'dream') return; a.st.k = (a.st.k || 0) + 1; a.$('#dream').innerHTML = dream(a.st.k);
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'dream') return; a.st.k = (a.st.k || 0) + 1; a.$('#dream').innerHTML = dream(a.st.k); a.sfx('sparkle'); a.fx('sparkle', 640, 200);
         const m = a.st.k === 1 ? { en: 'Dream 1: his brothers’ sheaves of grain bowed down to his sheaf (37:7).', it: 'Sogno 1: i covoni dei fratelli si inchinavano davanti al suo covone (37:7).' } : { en: 'Dream 2: the sun, the moon and eleven stars bowed down to him!', it: 'Sogno 2: il sole, la luna e undici stelle si inchinavano davanti a lui!' };
         if (a.st.k >= 2) a.done(m); else { a.toast(a.T(m), 1); a.renderTask(); } },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="dream">${a.T((a.st.k || 0) ? { en: 'Dream 2', it: 'Sogno 2' } : { en: 'Dream 1', it: 'Sogno 1' })}</button>`,
@@ -78,7 +78,7 @@ B.register({
       art: (d, a) => { const k = d ? 2 : (a.st.k || 0);
         return EGYPT + pharaoh(170, 470, 1.3) + egJoseph(270, 476, 1.25, { armR: 'M12 -66 Q24 -76 28 -88' }) +
           `<g id="cows">${cows(k)}</g>`; },
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'cows') return; a.st.k = (a.st.k || 0) + 1; a.$('#cows').innerHTML = cows(a.st.k);
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'cows') return; a.st.k = (a.st.k || 0) + 1; a.$('#cows').innerHTML = cows(a.st.k); a.sfx('sparkle'); a.fx('sparkle', 600, 380);
         const m = a.st.k === 1 ? { en: 'Seven sleek, fat cows came up out of the Nile.', it: 'Sette vacche belle e grasse salirono dal Nilo.' } : { en: 'Then seven ugly, thin cows came up and ate the fat cows (41:2–4)!', it: 'Poi salirono sette vacche brutte e magre e mangiarono le vacche grasse (41:2-4)!' };
         if (a.st.k >= 2) a.done(m); else { a.toast(a.T(m), 1); a.renderTask(); } },
       taskHTML: (a) => a.st.done ? '' : `<button class="big" data-act="cows">${a.T((a.st.k || 0) ? { en: 'Seven thin cows', it: 'Sette vacche magre' } : { en: 'Seven fat cows', it: 'Sette vacche grasse' })}</button>`,
@@ -92,7 +92,7 @@ B.register({
         return EGYPT + `<g data-act="store" tabindex="0" role="button" aria-label="storehouse"><rect x="430" y="250" width="320" height="220" fill="#d6b27a" stroke="#a87a45" stroke-width="4"/><rect x="450" y="270" width="280" height="190" fill="#5a3d22"/><rect id="fill" x="450" y="${460 - k * 38}" width="280" height="${k * 38}" fill="#e6c25a" style="transition:all .5s"/>${[490, 560, 630, 700].map((x) => `<path d="M${x} 270 V460" stroke="#a87a45" stroke-width="3"/>`).join('')}${d ? '' : '<circle class="ring" cx="590" cy="360" r="100" fill="none" stroke="#fff" stroke-width="4"/>'}</g>` +
           egJoseph(300, 478, 1.35, { armR: 'M12 -66 Q26 -66 32 -60', over: '<circle cx="32" cy="-60" r="3" fill="#e0b23c"/>' }) + P({ x: 820, y: 486, s: 1.1, tunic: '#f4f1e6', robe: 1, skin: '#b57a4c', armL: 'M-12 -66 Q-24 -76 -20 -90', over: '<ellipse cx="-20" cy="-96" rx="16" ry="10" fill="#e6c25a"/>' });
       },
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'store') return; a.st.k = (a.st.k || 0) + 1; const f = a.$('#fill'); f.setAttribute('y', 460 - a.st.k * 38); f.setAttribute('height', a.st.k * 38); el.querySelector('.ring')?.remove();
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'store') return; a.st.k = (a.st.k || 0) + 1; a.sfx('step'); a.fx('dust', 590, 360); const f = a.$('#fill'); f.setAttribute('y', 460 - a.st.k * 38); f.setAttribute('height', a.st.k * 38); el.querySelector('.ring')?.remove();
         if (a.st.k >= 5) a.done({ en: 'The storehouse is full, ready for the famine!', it: 'Il magazzino è pieno, pronto per la carestia!' }); else a.renderTask(); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Grain stored', it: 'Grano ammassato' })}</span><span class="slots">${[0,1,2,3,4].map((i) => `<i class="${i < (a.st.k || 0) ? 'on' : ''}"></i>`).join('')}</span>`,
       quiz: { q: { en: 'What did Joseph do during the seven good years?', it: 'Che cosa fece Giuseppe nei sette anni buoni?' }, o: [{ en: 'He stored up grain', it: 'Ammassò il grano' }, { en: 'He built a ship', it: 'Costruì una nave' }, { en: 'He went home to his father', it: 'Tornò da suo padre' }], a: 0 } },
@@ -105,7 +105,7 @@ B.register({
       art: (d) => EGYPT + (d ? egJoseph(440, 480, 1.3, { armR: 'M12 -66 Q30 -66 40 -60', armL: 'M-12 -66 Q-30 -66 -40 -60' }) + brothers(530, 486, 6, 1.15, 46) + brothers(250, 486, 4, 1.15, 46)
         : `<g data-act="reveal" tabindex="0" role="button" aria-label="Joseph"><circle class="ring" cx="200" cy="410" r="70" fill="none" stroke="#fff" stroke-width="4"/><rect x="150" y="320" width="100" height="170" fill="transparent"/>${egJoseph(200, 480, 1.35)}</g>` +
           [0, 1, 2, 3, 4, 5].map((i) => B.kneel({ x: 360 + i * 90, y: 488, s: 1.1, tunic: BRO[i], hair: '#2a1a0c', skin: '#c98b5b', beard: 1 }).replace('scale(1.1)', 'scale(-1.1 1.1)')).join('')),
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'reveal') a.done({ en: '“I am your brother Joseph!”', it: '«Io sono Giuseppe, vostro fratello!»' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'reveal') { a.sfx('win'); a.fx('sparkle', 440, 410); a.done({ en: '“I am your brother Joseph!”', it: '«Io sono Giuseppe, vostro fratello!»' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap Joseph', it: 'Tocca Giuseppe' })}</span>`,
       quiz: { memory: 1, q: { en: '“You intended to harm me, but God intended it for ____.”', it: '«Voi avevate pensato del male contro di me, ma Dio ha pensato di convertirlo in ____».' }, o: [{ en: 'gold', it: 'oro' }, { en: 'good', it: 'bene' }, { en: 'fun', it: 'gioco' }], a: 1 } }
   ],

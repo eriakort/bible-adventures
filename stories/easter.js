@@ -29,7 +29,7 @@ B.register({
     e1125: { b: JN, r: '11:25a', en: 'Jesus said to her, ‘I am the resurrection and the life. The one who believes in me will live, even though they die;', it: 'Gesù le disse: «Io sono la risurrezione e la vita; chi crede in me, anche se muore, vivrà,' }
   },
   scenes: [
-    { key: 'hosanna', ...B.steps({ act: 'wave', n: 5, label: { en: 'Tap the people to wave branches', it: 'Tocca le persone per agitare i rami' }, guard: (el) => !el.dataset.w,
+    { key: 'hosanna', ...B.steps({ act: 'wave', n: 5, sfx: 'step', label: { en: 'Tap the people to wave branches', it: 'Tocca le persone per agitare i rami' }, guard: (el) => !el.dataset.w,
         update: (a, k, el) => { el.dataset.w = 1; el.innerHTML = waver(+el.dataset.i, 1); }, done: { en: '“Hosanna!”', it: '«Osanna!»' } }),
       v: ['e119'],
       t: { en: 'Hosanna!', it: 'Osanna!' },
@@ -45,11 +45,11 @@ B.register({
       t: { en: 'The Last Supper', it: 'L’ultima cena' },
       n: { en: 'On the night before he died, Jesus ate the Passover meal with his twelve disciples in a large upstairs room (Luke 22:7–14). He took bread, gave thanks, broke it and gave it to them (22:19). Tap the bread.',
            it: 'La sera prima di morire, Gesù mangiò la cena di Pasqua con i dodici discepoli in una grande sala al piano di sopra (Luca 22:7-14). Prese del pane, rese grazie, lo spezzò e lo diede loro (22:19). Tocca il pane.' },
-      art: (d) => `<rect width="960" height="540" fill="#3a2c22"/><rect y="400" width="960" height="140" fill="#5a4030"/><circle cx="480" cy="130" r="120" fill="#f6b84a" opacity=".12"/><path d="M470 150 h20 v12 h-20z" fill="#9a8f80"/><path d="M480 150 q-6 -12 0 -20 q6 8 0 20" fill="#f6b84a"/>` +
+      art: (d) => `<rect width="960" height="540" fill="#3a2c22"/><rect y="400" width="960" height="140" fill="#5a4030"/><circle cx="480" cy="130" r="120" fill="#f6b84a" opacity=".12"/><path d="M470 150 h20 v12 h-20z" fill="#9a8f80"/><path class="flicker" d="M480 150 q-6 -12 0 -20 q6 8 0 20" fill="#f6b84a"/>` +
         Array.from({ length: 12 }, (_, i) => { const x = 120 + i * 66 + (i > 5 ? 80 : 0); return B.kneel({ x, y: 420, s: .9, tunic: B.PALETTE[i % 8], hair: '#2a1a0c', skin: '#c48654' }).replace('scale(0.9)', i > 5 ? 'scale(-0.9 0.9)' : 'scale(0.9)'); }).join('') +
         `<rect x="80" y="420" width="800" height="26" rx="6" fill="#7a5230"/>` + B.kneel({ x: 520, y: 420, s: 1, tunic: '#ece2cc', hair: '#3b2414', skin: '#b98256' }) +
         `<g data-act="bread" tabindex="0" role="button" aria-label="bread">${d ? `<ellipse cx="470" cy="412" rx="16" ry="9" fill="#d9a55e"/><ellipse cx="506" cy="412" rx="16" ry="9" fill="#d9a55e"/>` : `<ellipse cx="490" cy="410" rx="30" ry="12" fill="#d9a55e" stroke="#9a6a2a" stroke-width="2"/><circle class="ring" cx="490" cy="405" r="44" fill="none" stroke="#fff" stroke-width="4"/>`}<rect x="440" y="380" width="100" height="50" fill="transparent"/></g><path d="M600 420 v-24 h20 v24" fill="#8a3a3a"/>`,
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'bread') a.done({ en: 'He broke the bread and gave it to them.', it: 'Spezzò il pane e lo diede loro.' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'bread') { a.fx('sparkle', 490, 405); a.done({ en: 'He broke the bread and gave it to them.', it: 'Spezzò il pane e lo diede loro.' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the bread', it: 'Tocca il pane' })}</span>`,
       quiz: { q: { en: 'What did Jesus ask his disciples to do?', it: 'Che cosa chiese Gesù ai suoi discepoli?' }, o: [{ en: 'Do this in remembrance of me', it: 'Fate questo in memoria di me' }, { en: 'Go home and sleep', it: 'Andate a casa a dormire' }, { en: 'Bake more bread', it: 'Cuocete altro pane' }], a: 0 } },
 
@@ -76,7 +76,7 @@ B.register({
       nDone: { en: 'The tomb was empty! Only the strips of linen were lying there (John 20:5–7).', it: 'La tomba era vuota! C’erano soltanto le fasce di lino per terra (Giovanni 20:5-7).' },
       art: (d) => GARDEN({ sky: 'dawn', far: false, sunX: 130, sunY: 300 }) + TOMB(1) + B.angel(820, 330, 90) + WOMEN(330, 486) +
         `<g data-act="look" tabindex="0" role="button" aria-label="tomb">${d ? `<path d="M648 470 V396 Q680 362 712 396 V470Z" fill="#3a332a"/><path d="M656 462 h44 l-4 -8 h-36z" fill="#efe9df"/><path d="M664 446 h28" stroke="#efe9df" stroke-width="5"/>` : '<circle class="ring" cx="680" cy="420" r="60" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="630" y="370" width="100" height="100" fill="transparent"/></g>`,
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'look') a.done({ en: 'He is not here!', it: 'Egli non è qui!' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'look') { a.sfx('win'); a.fx('sparkle', 680, 420); a.done({ en: 'He is not here!', it: 'Egli non è qui!' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the tomb', it: 'Tocca la tomba' })}</span>`,
       quiz: { q: { en: 'What did the angel tell the women?', it: 'Che cosa disse l’angelo alle donne?' }, o: [{ en: 'He is sleeping inside', it: 'Sta dormendo lì dentro' }, { en: 'He is not here; he has risen', it: 'Non è qui, è risuscitato' }, { en: 'Come back tomorrow', it: 'Tornate domani' }], a: 1 } },
 
@@ -87,7 +87,7 @@ B.register({
       nDone: { en: 'Mary ran to tell the disciples, “I have seen the Lord!” (20:18). Later Jesus appeared to his disciples, and to more than five hundred people at once (1 Corinthians 15:6). Jesus had once said to Mary’s friend Martha:', it: 'Maria corse ad annunciare ai discepoli che aveva visto il Signore (20:18). Più tardi Gesù apparve ai discepoli e a più di cinquecento persone in una volta (1 Corinzi 15:6). Un giorno Gesù aveva detto a Marta:' },
       art: (d) => GARDEN({ sky: 'dawn', far: false, sunX: 840, sunY: 200 }) + TOMB(1) + P({ x: 330, y: 490, s: 1.25, tunic: '#c9774a', veil: '#5b7fa6', robe: 1, armL: d ? 'M-12 -66 Q-24 -80 -26 -96' : undefined, armR: d ? 'M12 -66 Q24 -80 26 -96' : undefined }) +
         `<g data-act="gardener" tabindex="0" role="button" aria-label="Jesus">${J(170, 486, 1.3, d ? { armR: 'M12 -66 Q28 -66 36 -60' } : {})}${d ? '' : '<circle class="ring" cx="170" cy="420" r="70" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="120" y="340" width="100" height="160" fill="transparent"/></g>`,
-      act: (el, a) => { if (!a.st.done && el.dataset.act === 'gardener') a.done({ en: '“Mary!” “Rabboni!”', it: '«Maria!» «Rabbunì!»' }); },
+      act: (el, a) => { if (!a.st.done && el.dataset.act === 'gardener') { a.sfx('win'); a.fx('sparkle', 250, 430); a.done({ en: '“Mary!” “Rabboni!”', it: '«Maria!» «Rabbunì!»' }); } },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the man in the garden', it: 'Tocca l’uomo nel giardino' })}</span>`,
       quiz: { memory: 1, q: { en: '“I am the resurrection and the ____.”', it: '«Io sono la risurrezione e la ____».' }, o: [{ en: 'light', it: 'luce' }, { en: 'life', it: 'vita' }, { en: 'way', it: 'via' }], a: 1 } }
   ],
