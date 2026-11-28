@@ -1,0 +1,15 @@
+{
+  "name": "bible-adventures",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An animated Bible game for children aged 5-12, in English and Italian.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check js/art.js && node --check js/engine.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
