@@ -2,12 +2,15 @@
 
 _Last updated: 28 November 2026_
 
+## Stories so far
+David and Goliath (1 Samuel 17), Noah’s Ark (Genesis 6–9), Jonah (Jonah 1–4), Daniel in the Lions’ Den (Daniel 6). Each story file has its own “Notes for parents” explaining accuracy choices.
+
 ## Audience and languages
 - Children aged 5–12; currently for the family, possibly a church later.
 - English and Italian, switchable at any time. The art contains no words, so both languages share the same animations.
 
 ## Bible translations
-- English: NIV.
+- English: NIV (Anglicised edition, as hosted on Bibleserver.com, where the verse text was taken from).
 - Italian: Nuova Riveduta 2006. I couldn't find an Italian NIV, and this is the closest match in wording, so the questions work the same in both languages.
 - Alternatives considered: La Parola è Vita (Biblica; simpler but looser wording) and CEI (the official Catholic version).
 
@@ -26,3 +29,8 @@ _Last updated: 28 November 2026_
 - Stars are awarded for first-try answers. The story ends with a memory verse.
 - The sling mini-game gets easier after each miss, so 5-year-olds can still succeed.
 - Read-aloud uses the browser's built-in speech (en-US / it-IT voices).
+
+## Accuracy notes for the new stories
+- **Noah:** the ark is drawn box-shaped with its length 10× its height (Genesis 6:15). Seven pairs of clean animals and birds (7:2–3). Raven first, then the dove three times (8:7–12). “Gopher wood” is uncertain: NIV “cypress”, Nuova Riveduta “gofer”.
+- **Jonah:** “a huge fish”, not a whale (1:17). The quiz teaches this. Verse numbers differ: English 1:17 = Italian 2:1, and English 2:1–10 = Italian 2:2–11. The game shows each language’s own numbers.
+- **Daniel:** the angel is shown only as light (the text doesn’t describe it). Daniel is drawn old. Daniel 6:24 (the accusers and their families thrown to the lions) is left out and flagged for parents.

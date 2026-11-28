@@ -3,27 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David and Goliath</title>
+<title>Bible Adventures</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm storybook wonder for ages 5–12, but faithful to the text of 1 Samuel 17
-   IDEA: an illustrated picture-book page you play through, one scene per turn
-   PICTURE: the Valley of Elah — two armies, the giant, the brook, the sling — animated SVG
+/* VOICE: warm storybook wonder for ages 5–12, faithful to the Bible text
+   IDEA: an illustrated picture-book shelf; each story is a book you play through
+   PICTURE: animated SVG scenes drawn from the details in each passage
    COLOUR and TYPE: desert sand, deep sky blue, bronze accent; Baloo 2 titles, Nunito body
-   LAYOUT: language picker top, stage, then story panel (verse, task, question, next) */
+   LAYOUT: story shelf → stage on top, story panel below (verse, task, question, next) */
 :root{color-scheme:light dark;--bg:light-dark(#fbf3e2,#1b160f);--ink:light-dark(#2b2414,#f3e8d2);--soft:light-dark(#6b5b3d,#c9b791);--card:light-dark(#fffaf0,#262017);--parch:light-dark(#fff3d6,#2e2617);--line:light-dark(#e6d3ad,#4a3d28);--blue:light-dark(#1f4f7a,#8cc4ea);--blueInk:light-dark(#fff,#0f2133);--bronze:#b8792b;--ok:light-dark(#2f7a3a,#7fd08a);--bad:light-dark(#b4442c,#ff9a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
 .wrap{max-width:1040px;margin:0 auto;padding:16px max(3vw,12px) 40px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+h1 button{all:unset;cursor:pointer}
 .sub{margin:2px 0 0;color:var(--soft);font-weight:700}
 .lang{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px}
 .lang button{border:0;background:none;color:var(--ink);font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--blue);color:var(--blueInk)}
+/* menu */
+.shelf-title{font-size:clamp(24px,3vw,30px);margin:6px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.cardb{all:unset;cursor:pointer;display:grid;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cardb:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,40,10,.18)}
+.cardb:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+.cardb svg{display:block;width:100%;height:auto;background:#7fc3ea}
+.cardb .meta{padding:12px 16px 16px;display:grid;gap:2px}
+.cardb b{font:800 23px "Baloo 2",Nunito,sans-serif;line-height:1.1}
+.cardb span{color:var(--soft);font-weight:700;font-size:15px}
+.cardb .best{color:var(--bronze);font-weight:800}
+/* game */
+.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gbar h2{font-size:clamp(22px,3vw,28px)}
 .dots{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 10px}
 .dots li{height:8px;flex:1;border-radius:9px;background:var(--line)}
 .dots li.fin{background:var(--bronze)}.dots li.cur{background:var(--blue)}
@@ -33,7 +49,7 @@ h1{font-size:clamp(28px,4vw,40px);font-weight:800}
 .toast.show{opacity:1;transform:translate(-50%,0)}.toast.good{background:#e4f6df;color:#1d4d23}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:14px;display:grid;gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+.panel h3{font:800 clamp(26px,3.4vw,34px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0}
 #narr{margin:0;font-size:18px;max-width:70ch}
 .verse{margin:0;background:var(--parch);border:2px solid var(--bronze);border-radius:18px;padding:16px 18px}
 .verse p{margin:0 0 6px;font-size:19px;line-height:1.5}
@@ -42,15 +58,15 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
 .ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:none;color:var(--ink);font:800 15px Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer}
 .ghost svg{width:20px;height:20px}
 .task{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:800;color:var(--soft)}
-.slots{display:flex;gap:6px}.slots i{width:22px;height:16px;border-radius:50%;border:2px dashed var(--soft)}.slots i.on{background:#a39d92;border:2px solid #6f6a61}
-.big{border:0;background:var(--bronze);color:#fff;font:800 22px "Baloo 2",Nunito,sans-serif;min-height:60px;padding:0 34px;border-radius:16px;cursor:pointer;box-shadow:0 5px 0 #7a4c15}
+.slots{display:flex;gap:6px}.slots i{width:22px;height:16px;border-radius:50%;border:2px dashed var(--soft)}.slots i.on{background:var(--bronze);border:2px solid #7a4c15}
+.big{border:0;background:var(--bronze);color:#fff;font:800 22px "Baloo 2",Nunito,sans-serif;min-height:60px;padding:0 30px;border-radius:16px;cursor:pointer;box-shadow:0 5px 0 #7a4c15}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 #7a4c15}
 .quiz{display:grid;gap:10px}
-.quiz h3{margin:0;font:800 20px Nunito,sans-serif}
+.quiz h4{margin:0;font:800 20px Nunito,sans-serif}
 .quiz .lbl{font-size:14px;color:var(--soft);font-weight:800}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .opts button{min-height:56px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px Nunito,sans-serif;border-radius:14px;cursor:pointer;padding:8px 14px;text-align:center}
-.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ink)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
 .opts button.wrong{border-color:var(--bad);animation:shake .4s}
 .opts button:disabled{cursor:default}
 .stars{font:800 22px "Baloo 2",Nunito,sans-serif;color:var(--bronze)}
@@ -61,25 +77,39 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
 .notes{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px}
 .notes summary{cursor:pointer;font-weight:800;min-height:32px}
 .notes p{max-width:75ch;font-size:16px}.copy{font-size:13px!important;color:var(--soft)}
+.foot{margin-top:22px;font-size:13px;color:var(--soft);max-width:80ch}
 /* scene motion */
+[data-act]{cursor:pointer}
 .cloud{animation:drift 38s linear infinite alternate}.c2{animation-duration:52s}
 @keyframes drift{to{transform:translateX(90px)}}
 .bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.float{animation:float 3.2s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(-1deg)}}
+.rock{transform-box:fill-box;transform-origin:50% 90%;animation:rock 1.6s ease-in-out infinite}@keyframes rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.wave{animation:wave 4s ease-in-out infinite}.wave.w2{animation-duration:5.5s;animation-direction:reverse}@keyframes wave{50%{transform:translateX(-40px)}}
+.rain{animation:rain .5s linear infinite}@keyframes rain{from{transform:translate(10px,-50px)}to{transform:translate(-10px,30px)}}
 .shim{animation:shim 3s ease-in-out infinite}@keyframes shim{50%{transform:translateX(24px)}}
+.swim{animation:swim 5s ease-in-out infinite}@keyframes swim{50%{transform:translate(-30px,10px)}}
+.bubble{animation:bubble 4s linear infinite}@keyframes bubble{from{transform:translateY(0);opacity:.8}to{transform:translateY(-300px);opacity:0}}
 .ring{transform-box:fill-box;transform-origin:center;animation:ring 1.4s ease-out infinite}@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(1.4);opacity:0}}
-[data-act]{cursor:pointer}
-.piece{transition:opacity .5s,transform .6s}.piece.off{opacity:0;transform:translate(90px,-70px) rotate(25deg);pointer-events:none}
-.stone{transform-box:fill-box;transform-origin:center;transition:opacity .4s,transform .4s}.stone.taken{opacity:0;transform:translate(-120px,-60px) scale(.4);pointer-events:none}
-.stone.no{animation:shake .4s}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08);opacity:.75}}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.piece{transition:opacity .5s,transform .6s}.piece.off{opacity:0;transform:translate(90px,-70px) rotate(25deg);pointer-events:none;outline:none}
+.tap{transition:opacity .5s,transform .9s ease-in}.gone{opacity:0;pointer-events:none;outline:none}
+.board{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0;pointer-events:none;outline:none}
+.overboard{transform:translate(var(--dx),260px) rotate(60deg);opacity:0;pointer-events:none;outline:none}
+.stone{transform-box:fill-box;transform-origin:center;transition:opacity .4s,transform .4s}.stone.taken{opacity:0;transform:translate(-120px,-60px) scale(.4);pointer-events:none;outline:none}
+.no{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.back{opacity:0}.fall .back{animation:back .2s .75s forwards}.fallen .back{opacity:1}@keyframes back{to{opacity:1}}
-.piece.off,.stone.taken{outline:none}
 .fall,.fallen{transform-box:fill-box;transform-origin:20% 100%}
 .fall{animation:fall 1.1s cubic-bezier(.55,0,.85,.4) forwards}.fallen{transform:rotate(-84deg)}
 @keyframes fall{to{transform:rotate(-84deg)}}
+.back{opacity:0}.fall .back{animation:show .2s .75s forwards}.fallen .back{opacity:1}
+@keyframes show{to{opacity:1}}
 .flee{animation:flee 2.4s ease-in .7s forwards}.fled{transform:translateX(480px);opacity:0}
 @keyframes flee{to{transform:translateX(480px);opacity:0}}
-.rays{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.fadein{animation:fadein 1s ease-out both}@keyframes fadein{from{opacity:0}}
+.flyAway{animation:flyAway 3s ease-in forwards}@keyframes flyAway{to{transform:translate(560px,-260px);opacity:0}}
+.flyBack{animation:flyBack 4s ease-in-out forwards}@keyframes flyBack{45%{transform:translate(420px,-200px)}55%{transform:translate(440px,-190px)}100%{transform:translate(0,0)}}
 @media(max-width:600px){body{font-size:16px}#narr{font-size:17px}.verse p{font-size:17px}.big{width:100%}.nav .primary{flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
@@ -87,294 +117,38 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
 <body>
 <div class="wrap">
   <header class="top">
-    <div><h1 id="appTitle"></h1><p class="sub" id="story"></p></div>
+    <div><h1><button id="home"></button></h1><p class="sub" id="tag"></p></div>
     <div class="lang" role="group" aria-label="Language / Lingua">
       <button data-l="en">English</button><button data-l="it">Italiano</button>
     </div>
   </header>
-  <ol class="dots" id="dots"></ol>
-  <div class="stage"><svg id="art" viewBox="0 0 960 540" role="img"></svg><div id="toast" class="toast" role="status" aria-live="polite"></div></div>
-  <section class="panel">
-    <div class="row"><h2 id="sTitle"></h2><button class="ghost" id="readN"></button></div>
-    <p id="narr"></p>
-    <figure class="verse" id="verse"><div id="vText"></div><figcaption><span id="vRef"></span><button class="ghost" id="readV"></button></figcaption></figure>
-    <div class="task" id="task"></div>
-    <div class="quiz" id="quiz"></div>
-    <nav class="nav"><button class="ghost" id="back"></button><button class="primary" id="next"></button></nav>
-  </section>
-  <details class="notes"><summary id="notesT"></summary><div id="notesB"></div></details>
+
+  <main id="menu" hidden>
+    <h2 class="shelf-title" id="choose"></h2>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <main id="game" hidden>
+    <div class="gbar"><button class="ghost" id="toMenu"></button><h2 id="storyName"></h2></div>
+    <ol class="dots" id="dots"></ol>
+    <div class="stage"><svg id="art" viewBox="0 0 960 540" role="img"></svg><div id="toast" class="toast" role="status" aria-live="polite"></div></div>
+    <section class="panel">
+      <div class="row"><h3 id="sTitle"></h3><button class="ghost" id="readN"></button></div>
+      <p id="narr"></p>
+      <figure class="verse" id="verse"><div id="vText"></div><figcaption><span id="vRef"></span><button class="ghost" id="readV"></button></figcaption></figure>
+      <div class="task" id="task"></div>
+      <div class="quiz" id="quiz"></div>
+      <nav class="nav"><button class="ghost" id="back"></button><button class="primary" id="next"></button></nav>
+    </section>
+    <details class="notes"><summary id="notesT"></summary><div id="notesB"></div></details>
+  </main>
+  <p class="foot" id="foot"></p>
 </div>
-<script>
-{
-const $=s=>document.querySelector(s);
-const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-let lang='en';try{lang=localStorage.getItem('bg-lang')||'en'}catch(e){}
-
-/* Verse text: NIV (English) and Nuova Riveduta 2006 (Italian) */
-const V={
- v4:{r:'17:4',en:'A champion named Goliath, who was from Gath, came out of the Philistine camp. His height was six cubits and a span.',it:'Dall’accampamento dei Filistei uscì un campione di nome Goliat, di Gat, alto sei cubiti e un palmo.'},
- v37:{r:'17:37',en:'“The LORD who rescued me from the paw of the lion and the paw of the bear will rescue me from the hand of this Philistine.” Saul said to David, “Go, and the LORD be with you.”',it:'«Il Signore, che mi liberò dalla zampa del leone e dalla zampa dell’orso, mi libererà anche dalla mano di questo Filisteo». Saul disse a Davide: «Va’, e il Signore sia con te».'},
- v40:{r:'17:40',en:'Then he took his staff in his hand, chose five smooth stones from the stream, put them in the pouch of his shepherd’s bag and, with his sling in his hand, approached the Philistine.',it:'Poi prese in mano il suo bastone, si scelse nel torrente cinque pietre ben lisce, le pose nella sacchetta da pastore che gli serviva da bisaccia, e con la fionda in mano si diresse verso il Filisteo.'},
- v45:{r:'17:45',en:'David said to the Philistine, “You come against me with sword and spear and javelin, but I come against you in the name of the LORD Almighty, the God of the armies of Israel, whom you have defied.”',it:'Allora Davide rispose al Filisteo: «Tu vieni verso di me con la spada, con la lancia e con il giavellotto; ma io vengo verso di te nel nome del Signore degli eserciti, del Dio delle schiere d’Israele che tu hai insultate».'},
- v49:{r:'17:49',en:'Reaching into his bag and taking out a stone, he slung it and struck the Philistine on the forehead. The stone sank into his forehead, and he fell face down on the ground.',it:'Mise la mano nella sacchetta, prese una pietra, la lanciò con la fionda e colpì il Filisteo in fronte; la pietra gli si conficcò nella fronte ed egli cadde con la faccia a terra.'},
- v50:{r:'17:50',en:'So David triumphed over the Philistine with a sling and a stone; without a sword in his hand he struck down the Philistine and killed him.',it:'Così Davide, con una fionda e una pietra, vinse il Filisteo; lo colpì e lo uccise, senza avere spada in mano.'}
-};
-const BOOK={en:'1 Samuel ',it:'1 Samuele '};
-
-const UI={
- en:{title:'Bible Adventures',story:'David and Goliath · 1 Samuel 17',next:'Next',back:'Back',again:'Play again',read:'Read aloud',q:'Question',right:['Well done!','Great reading!','That’s right!','Excellent!'],wrong:'Not quite. Read the verse again and try once more!',tapDavid:'Tap David to take a step',arrived:'David reached the camp!',armor:'Armor taken off',armorDone:'David is ready: no armor, just his staff, his sling and his trust in God.',stones:'Smooth stones in the bag',rough:'That one is rough. David chose smooth stones!',stonesDone:'Five smooth stones, just like the Bible says!',let:'Let go!',slingHint:'Watch the stone. When it glows, tap “Let go!”',miss:'Missed! Wait for the glow and try again.',hit:'The stone hit Goliath on the forehead!',fled:' When the Philistines saw that their hero was dead, they turned and ran (1 Samuel 17:51).',stars:n=>`You earned ${n} of 7 stars!`,memory:'Memory verse: pick the missing word',noVoice:'Read-aloud isn’t available on this device.',notes:'Notes for parents'},
- it:{title:'Avventure nella Bibbia',story:'Davide e Goliat · 1 Samuele 17',next:'Avanti',back:'Indietro',again:'Gioca ancora',read:'Leggi ad alta voce',q:'Domanda',right:['Bravo!','Ottima lettura!','Esatto!','Eccellente!'],wrong:'Non proprio. Rileggi il versetto e riprova!',tapDavid:'Tocca Davide per fare un passo',arrived:'Davide è arrivato all’accampamento!',armor:'Pezzi di armatura tolti',armorDone:'Davide è pronto: niente armatura, solo il bastone, la fionda e la fiducia in Dio.',stones:'Pietre lisce nella sacchetta',rough:'Questa è ruvida. Davide scelse pietre lisce!',stonesDone:'Cinque pietre lisce, proprio come dice la Bibbia!',let:'Lancia!',slingHint:'Guarda la pietra. Quando si illumina, tocca «Lancia!»',miss:'Mancato! Aspetta che si illumini e riprova.',hit:'La pietra ha colpito Goliat in fronte!',fled:' Quando i Filistei videro che il loro campione era morto, fuggirono (1 Samuele 17:51).',stars:n=>`Hai guadagnato ${n} stelle su 7!`,memory:'Versetto da ricordare: scegli la parola mancante',noVoice:'La lettura ad alta voce non è disponibile su questo dispositivo.',notes:'Note per i genitori'}
-};
-
-const SC=[
- {key:'valley',task:0,v:['v4'],
-  t:{en:'The giant in the valley',it:'Il gigante nella valle'},
-  n:{en:'The Israelites camped on one hill and the Philistines on another, with the Valley of Elah between them (1 Samuel 17:1–3). For forty days, morning and evening, a giant came out to shout at Israel (17:16). He wore a bronze helmet, a coat of bronze scale armor and bronze guards on his legs, and a man walked ahead of him carrying his shield (17:5–7). Six cubits and a span is about 3 metres: nearly twice as tall as a grown-up!',
-     it:'Gli Israeliti erano accampati su un monte e i Filistei su un altro, con la valle di Ela in mezzo (1 Samuele 17:1-3). Per quaranta giorni, mattina e sera, un gigante usciva a sfidare Israele (17:16). Aveva un elmo di bronzo, una corazza a scaglie di bronzo e gambiere di bronzo, e un uomo camminava davanti a lui portando il suo scudo (17:5-7). Sei cubiti e un palmo sono circa 3 metri: quasi il doppio di un adulto!'},
-  quiz:{q:{en:'Where was Goliath from?',it:'Da dove veniva Goliat?'},o:[{en:'Gath',it:'Gat'},{en:'Jerusalem',it:'Gerusalemme'},{en:'Egypt',it:'Egitto'}],a:0}},
- {key:'bread',task:1,v:[],
-  t:{en:'Bread for the brothers',it:'Pane per i fratelli'},
-  n:{en:'David was the youngest of Jesse’s eight sons, and he looked after his father’s sheep in Bethlehem (17:12–15). One day Jesse sent him to the camp with roasted grain and ten loaves of bread for his brothers (17:17). David left the sheep with someone to look after them and set off early in the morning (17:20).',
-     it:'Davide era il più giovane degli otto figli di Isai e pascolava le pecore di suo padre a Betlemme (17:12-15). Un giorno Isai lo mandò all’accampamento con del grano arrostito e dieci pani per i suoi fratelli (17:17). Davide lasciò le pecore a un guardiano e partì di buon mattino (17:20).'},
-  quiz:{q:{en:'Who sent David to the camp?',it:'Chi mandò Davide all’accampamento?'},o:[{en:'King Saul',it:'Il re Saul'},{en:'His father Jesse',it:'Suo padre Isai'},{en:'The prophet Samuel',it:'Il profeta Samuele'}],a:1}},
- {key:'saul',task:1,v:['v37'],
-  t:{en:'Saul’s armor',it:'L’armatura di Saul'},
-  n:{en:'Everyone was afraid of Goliath, but David told King Saul he would fight him. While guarding his sheep, God had already rescued him from a lion and a bear (17:32–36). Saul dressed David in his own armor, but David wasn’t used to it, so he took it off (17:38–39). Tap each piece of armor to take it off!',
-     it:'Tutti avevano paura di Goliat, ma Davide disse al re Saul che lo avrebbe affrontato. Mentre custodiva le pecore, Dio lo aveva già liberato da un leone e da un orso (17:32-36). Saul gli fece indossare la sua armatura, ma Davide non ci era abituato e se la tolse (17:38-39). Tocca ogni pezzo dell’armatura per toglierlo!'},
-  quiz:{q:{en:'Which animals had David fought to protect his sheep?',it:'Quali animali aveva affrontato Davide per proteggere le pecore?'},o:[{en:'A wolf and a fox',it:'Un lupo e una volpe'},{en:'A camel and a snake',it:'Un cammello e un serpente'},{en:'A lion and a bear',it:'Un leone e un orso'}],a:2}},
- {key:'brook',task:1,v:['v40'],
-  t:{en:'Five smooth stones',it:'Cinque pietre lisce'},
-  n:{en:'David took his shepherd’s staff and went down to the stream. Tap five smooth stones to put in his shepherd’s bag. Leave the rough ones!',
-     it:'Davide prese il suo bastone da pastore e scese al torrente. Tocca cinque pietre lisce da mettere nella sacchetta. Lascia stare quelle ruvide!'},
-  quiz:{q:{en:'How many stones did David choose?',it:'Quante pietre scelse Davide?'},o:[{en:'Three',it:'Tre'},{en:'Five',it:'Cinque'},{en:'Seven',it:'Sette'}],a:1}},
- {key:'face',task:0,v:['v45'],
-  t:{en:'In the name of the Lord',it:'Nel nome del Signore'},
-  n:{en:'Goliath came closer, with his shield bearer in front of him. When he saw that David was only a young man, he looked down on him and cursed him (17:41–44). Read what David answered:',
-     it:'Goliat si avvicinò, con il suo scudiero davanti. Quando vide che Davide era solo un ragazzo, lo disprezzò e lo maledisse (17:41-44). Leggi che cosa rispose Davide:'},
-  quiz:{q:{en:'In whose name did David go to fight?',it:'Nel nome di chi andò a combattere Davide?'},o:[{en:'His own name',it:'Nel suo nome'},{en:'The name of the LORD Almighty',it:'Nel nome del Signore degli eserciti'},{en:'King Saul’s name',it:'Nel nome del re Saul'}],a:1}},
- {key:'sling',task:1,v:['v49'],
-  t:{en:'A sling and a stone',it:'Una fionda e una pietra'},
-  n:{en:'As Goliath moved closer, David ran quickly toward the battle line to meet him (17:48).',
-     it:'Mentre Goliat si avvicinava, Davide corse rapidamente verso la linea di battaglia incontro al Filisteo (17:48).'},
-  quiz:{q:{en:'Where did the stone hit Goliath?',it:'Dove colpì Goliat la pietra?'},o:[{en:'On his shield',it:'Sullo scudo'},{en:'On his foot',it:'Sul piede'},{en:'On his forehead',it:'In fronte'}],a:2}},
- {key:'end',task:0,v:['v45'],
-  t:{en:'You did it!',it:'Ce l’hai fatta!'},
-  n:{en:'God gave David the victory! David didn’t win because of armor or a sword. He trusted the LORD (1 Samuel 17:45–47).',
-     it:'Dio diede la vittoria a Davide! Non vinse grazie a un’armatura o a una spada, ma perché si fidava del Signore (1 Samuele 17:45-47).'},
-  quiz:{memory:1,q:{en:'“…but I come against you in the name of the ____ Almighty.”',it:'«…ma io vengo verso di te nel nome del ____ degli eserciti».'},o:[{en:'King',it:'re'},{en:'LORD',it:'Signore'},{en:'army',it:'popolo'}],a:1}}
-];
-
-const NOTES={
- en:`<p><b>Bible text.</b> English verses are from the NIV; Italian verses are from the Nuova Riveduta 2006. The narration between verses is our own simple retelling, with verse references so you can read the whole of 1 Samuel 17 together.</p>
-<p><b>Goliath’s height.</b> The Hebrew text the NIV follows says six cubits and a span, roughly 2.9 m (about 9 ft 9 in). Cubits varied, so this is approximate. Some ancient manuscripts, including the Dead Sea Scrolls and the Greek Septuagint, say four cubits and a span, roughly 2 m. The game follows the NIV main text.</p>
-<p><b>What the game doesn’t show.</b> 1 Samuel 17:51 says David took Goliath’s sword and cut off his head. The game shows Goliath falling face down (17:49) and the Philistines running away, and leaves verse 51 for you to read with older children if you choose.</p>
-<p><b>Details kept from the text.</b> Five smooth stones, the shepherd’s bag and staff (17:40); Saul’s helmet, coat of armor and sword taken off (17:38–39); Goliath’s bronze helmet, scale armor, bronze leg guards, the javelin on his back and the shield bearer walking ahead of him (17:5–7, 41); David’s ruddy, healthy look (17:42).</p>
-<p><b>Read aloud</b> uses your device’s built-in voice, so how it sounds depends on the device.</p>
-<p class="copy">Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide. · La Sacra Bibbia Nuova Riveduta 2006 © Società Biblica di Ginevra. For personal family use.</p>`,
- it:`<p><b>Testo biblico.</b> I versetti in inglese sono della NIV; quelli in italiano della Nuova Riveduta 2006. Il racconto tra un versetto e l’altro è una nostra semplice narrazione, con i riferimenti per leggere insieme tutto 1 Samuele 17.</p>
-<p><b>L’altezza di Goliat.</b> Il testo ebraico seguito dalla NIV e dalla Nuova Riveduta dice sei cubiti e un palmo, circa 2,9 m. Il cubito variava, quindi è un valore approssimativo. Alcuni manoscritti antichi, tra cui i Rotoli del Mar Morto e la Settanta greca, dicono quattro cubiti e un palmo, circa 2 m. Il gioco segue il testo principale.</p>
-<p><b>Cosa il gioco non mostra.</b> 1 Samuele 17:51 dice che Davide prese la spada di Goliat e gli tagliò la testa. Il gioco mostra Goliat che cade con la faccia a terra (17:49) e i Filistei che fuggono, e lascia a voi la scelta di leggere il versetto 51 con i bambini più grandi.</p>
-<p><b>Dettagli fedeli al testo.</b> Cinque pietre lisce, la sacchetta e il bastone (17:40); l’elmo, la corazza e la spada di Saul tolti (17:38-39); l’elmo di bronzo di Goliat, la corazza a scaglie, le gambiere di bronzo, il giavellotto sulle spalle e lo scudiero davanti a lui (17:5-7, 41); l’aspetto fulvo e sano di Davide (17:42).</p>
-<p><b>Leggi ad alta voce</b> usa la voce integrata del dispositivo, quindi il suono dipende dal dispositivo.</p>
-<p class="copy">Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide. · La Sacra Bibbia Nuova Riveduta 2006 © Società Biblica di Ginevra. Per uso personale in famiglia.</p>`
-};
-
-const fresh=()=>SC.map(s=>({done:!s.task,ok:false,first:true}));
-let st=fresh(),idx=0,raf=0,walk=0,armor=0,stones=0,sl=null;
-const T=o=>o[lang],U=k=>UI[lang][k];
-const sc=s=>s.replace(/LORD/g,'<span class="sc">Lord</span>');
-
-/* ---------- drawing ---------- */
-const DEFS=`<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3ea"/><stop offset=".78" stop-color="#f7e2b6"/></linearGradient>
-<linearGradient id="hA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a55e"/><stop offset="1" stop-color="#b07a3b"/></linearGradient>
-<linearGradient id="hB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9a55"/><stop offset="1" stop-color="#a26d36"/></linearGradient>
-<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6bd7c"/><stop offset="1" stop-color="#c9955a"/></linearGradient>
-<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7de"/><stop offset="1" stop-color="#3f88b8"/></linearGradient>
-<pattern id="scales" width="7" height="6" patternUnits="userSpaceOnUse"><rect width="7" height="6" fill="#9c6424"/><path d="M0 0Q3.5 7 7 0" fill="#cf9442" stroke="#6e4413" stroke-width=".7"/></pattern>
-<pattern id="mail" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#8e959c"/><circle cx="3" cy="3" r="2" fill="none" stroke="#5f666d"/></pattern>
-<filter id="glow" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<g id="sold"><path d="M6 -46 L6 2" stroke="#5a3a1e" stroke-width="2"/><path d="M5 -50 l1 -6 l1 6z" fill="#777"/><path d="M-6 -2 L-5 -26 L5 -26 L6 -2Z" fill="currentColor"/><circle cy="-31" r="5.5" fill="#c48a5a"/><path d="M-5.6 -32 Q0 -41 5.6 -32Z" fill="#6f4a22"/></g>
-<g id="sheep"><ellipse cy="-15" rx="19" ry="11" fill="#f3ede1"/><circle cx="-10" cy="-21" r="7" fill="#fffdf7"/><circle cx="2" cy="-24" r="8" fill="#fffdf7"/><circle cx="12" cy="-19" r="7" fill="#fffdf7"/><ellipse cx="21" cy="-17" rx="6" ry="5" fill="#3a2d22"/><path d="M-10 -5v8M9 -5v8" stroke="#3a2d22" stroke-width="3" stroke-linecap="round"/></g>
-</defs>`;
-
-function person(o){
- const {x,y,s=1,skin='#c98b5b',tunic='#d9c38f',hair='#3b2414',beard=0,armL='M-12 -66 Q-22 -52 -22 -38',armR='M12 -66 Q22 -52 22 -38',under='',over=''}=o;
- return `<g transform="translate(${x} ${y}) scale(${s})">${under}
- <path d="M-8 -3 L-7 -34 M8 -3 L7 -34" stroke="${skin}" stroke-width="7" stroke-linecap="round"/>
- <ellipse cx="-9" cy="0" rx="7" ry="3" fill="#5a3a1e"/><ellipse cx="9" cy="0" rx="7" ry="3" fill="#5a3a1e"/>
- <path d="M-17 -28 Q-21 -58 -12 -72 L12 -72 Q21 -58 17 -28 Z" fill="${tunic}"/>
- <path d="M-17 -28 Q0 -24 17 -28" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/>
- <rect x="-17" y="-52" width="34" height="5" rx="2" fill="#6b4423"/>
- <path d="${armL}" stroke="${skin}" stroke-width="6" stroke-linecap="round" fill="none"/>
- <path d="${armR}" stroke="${skin}" stroke-width="6" stroke-linecap="round" fill="none"/>
- <rect x="-4" y="-78" width="8" height="8" fill="${skin}"/>
- <circle cy="-86" r="13" fill="${skin}"/>
- <path d="M-13.5 -87 Q-13 -103 0 -102 Q13 -103 13.5 -87 Q9 -95 0 -95 Q-9 -95 -13.5 -87Z" fill="${hair}"/>
- ${beard?`<path d="M-12 -84 Q0 -64 12 -84 Q7 -77 0 -77 Q-7 -77 -12 -84Z" fill="${hair}"/>`:''}
- <circle cx="-4.5" cy="-87" r="1.8" fill="#22170c"/><circle cx="4.5" cy="-87" r="1.8" fill="#22170c"/>
- <path d="M-4 -80 Q0 -77 4 -80" stroke="#22170c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
- ${over}</g>`;
-}
-const DSKIN='#d99c6c';
-const david=(x,y,s,o={})=>person({x,y,s,skin:DSKIN,tunic:'#efe2b8',hair:'#8a3f1f',
- under:o.noStaff?'':'<path d="M-24 -112 L-23 2" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/><path d="M-24 -112 q-10 -2 -9 -12" stroke="#7a5230" stroke-width="4" fill="none" stroke-linecap="round"/>',
- armL:o.armL,armR:o.armR,
- over:'<path d="M-12 -71 L17 -41" stroke="#6b4423" stroke-width="2.5"/><path d="M9 -45 h17 v12 q-8.5 7 -17 0z" fill="#8b5a2b"/>'+(o.over||'')});
-const goliath=(x,y,s)=>person({x,y,s,skin:'#b57a4c',tunic:'url(#scales)',hair:'#1e1408',beard:1,
- under:'<path d="M-28 -24 L22 -104" stroke="#b8792b" stroke-width="3.5" stroke-linecap="round"/>',
- armR:'M12 -66 Q24 -54 25 -40',
- over:`<circle class="back" cy="-86" r="13.6" fill="#1e1408"/><path d="M-15 -89 Q-15 -108 0 -108 Q15 -108 15 -89 Z" fill="#c08236"/><rect x="-16" y="-91" width="32" height="4" rx="1" fill="#8f5a1c"/><path d="M-1 -108 v-6" stroke="#8f5a1c" stroke-width="3"/>
- <rect x="-12" y="-31" width="9" height="25" rx="3" fill="#c08236"/><rect x="3" y="-31" width="9" height="25" rx="3" fill="#c08236"/>
- <path d="M26 -132 L26 4" stroke="#5e3d1d" stroke-width="5" stroke-linecap="round"/><path d="M26 -150 l-5 18 h10z" fill="#6f7378"/>`});
-const bearer=(x,y,s)=>person({x,y,s,tunic:'#9b3b2a',hair:'#2a1a0c',beard:1,
- over:'<rect x="-30" y="-82" width="30" height="64" rx="7" fill="#8f5a1c" stroke="#5e3a10" stroke-width="3"/><circle cx="-15" cy="-50" r="5" fill="#c08236"/>'});
-const tent=(x,y,c)=>`<path d="M${x-36} ${y} L${x} ${y-48} L${x+36} ${y}Z" fill="${c}"/><path d="M${x} ${y-48} L${x-9} ${y} L${x+9} ${y}Z" fill="#3a2a1a" opacity=".55"/>`;
-function army(p0,p1,p2,color,off,n=9){let s='';for(let i=0;i<n;i++){const t=(i+1+off)/(n+1),u=1-t,x=u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],y=u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1];s+=`<use href="#sold" x="${x.toFixed(1)}" y="${(y+4+off*16).toFixed(1)}" style="color:${color}"/>`}return s}
-const ISR=()=>army([0,320],[195,210],[400,330],'#2f5d9a',0)+army([0,320],[195,210],[400,330],'#3d6fb0',.5,8);
-const PHI=()=>army([560,330],[770,200],[960,300],'#a3402c',0)+army([560,330],[770,200],[960,300],'#b8533a',.5,8);
-const bush=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#7d8a3c"/><ellipse cx="${x-r*.4}" cy="${y-r*.25}" rx="${r*.5}" ry="${r*.4}" fill="#94a24a"/>`;
-const SKY=`<rect width="960" height="540" fill="url(#sky)"/><circle cx="830" cy="92" r="62" fill="#ffe08a" opacity=".3"/><circle cx="830" cy="92" r="42" fill="#ffe08a"/>
-<g class="cloud"><ellipse cx="200" cy="90" rx="62" ry="18" fill="#fff" opacity=".85"/><ellipse cx="236" cy="77" rx="34" ry="16" fill="#fff" opacity=".85"/></g>
-<g class="cloud c2"><ellipse cx="540" cy="58" rx="52" ry="14" fill="#fff" opacity=".7"/></g>
-<path d="M0 262 Q120 200 260 240 T540 230 T820 226 T960 240 L960 540 L0 540Z" fill="#e9c891" opacity=".85"/>`;
-const HILLS=`<path d="M0 320 Q195 210 400 330 L400 540 L0 540Z" fill="url(#hA)"/><path d="M560 330 Q770 200 960 300 L960 540 L560 540Z" fill="url(#hB)"/>`;
-const FLOOR=`<path d="M0 408 Q480 362 960 408 L960 540 L0 540Z" fill="url(#fl)"/>`+bush(70,520,34)+bush(900,515,40)+bush(470,530,22);
-
-const ART={
- valley:()=>SKY+HILLS+ISR()+PHI()+FLOOR+`<g class="bob">${bearer(520,458,1)}${goliath(585,462,1.55)}</g>`,
- bread:d=>SKY+`<path d="M0 360 Q480 300 960 350 L960 540 L0 540Z" fill="url(#hA)"/>`+tent(720,420,'#eadfc4')+tent(812,410,'#d9c79f')+tent(890,428,'#e6d6b2')+
-  `<use href="#sold" x="770" y="436" style="color:#2f5d9a"/><use href="#sold" x="850" y="440" style="color:#3d6fb0"/>`+FLOOR+
-  `<use href="#sheep" x="60" y="430"/><use href="#sheep" x="120" y="446"/><use href="#sheep" x="30" y="458"/>`+
-  `<g id="dw" style="transition:transform .7s ease;transform:translateX(${(d?4:walk)*140}px)"><g data-act="walk" tabindex="0" role="button" aria-label="David">${d?'':'<circle class="ring" cx="130" cy="420" r="70" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="80" y="320" width="110" height="180" fill="transparent"/>`+
-  david(130,490,1.3,{armL:'M-12 -66 Q-18 -54 -8 -46',armR:'M12 -66 Q18 -54 8 -46',over:'<ellipse cy="-44" rx="17" ry="7" fill="#a86d2e"/><circle cx="-8" cy="-50" r="5" fill="#e0a75a"/><circle cx="1" cy="-52" r="5" fill="#e6b066"/><circle cx="9" cy="-50" r="5" fill="#e0a75a"/>'})+`</g></g>`,
- saul:d=>SKY+`<path d="M0 370 Q480 320 960 370 L960 540 L0 540Z" fill="url(#hA)"/>`+`<path d="M520 470 L700 250 L880 470Z" fill="#e6d6b2"/><path d="M700 250 L660 470 L740 470Z" fill="#3a2a1a" opacity=".5"/>`+FLOOR+
-  person({x:660,y:486,s:1.55,tunic:'#7d2a2a',hair:'#2e1d10',beard:1,over:'<path d="M-11 -99 L-11 -109 L-5 -103 L0 -111 L5 -103 L11 -109 L11 -99Z" fill="#e0b23c"/><path d="M-20 -30 Q-24 -60 -14 -72 L-10 -72 Q-16 -50 -12 -30Z" fill="#5c1d1d"/>'})+
-  david(340,492,1.75,{noStaff:1})+(d?'':
-  `<g class="piece" data-act="piece" tabindex="0" role="button" aria-label="coat"><g transform="translate(340 492) scale(1.75)"><path d="M-19 -26 Q-24 -60 -13 -74 L13 -74 Q24 -60 19 -26Z" fill="url(#mail)" stroke="#5f666d" stroke-width="1.5"/></g></g>
-  <g class="piece" data-act="piece" tabindex="0" role="button" aria-label="sword"><g transform="translate(340 492) scale(1.75)"><path d="M18 -50 L32 -6" stroke="#4b3a2a" stroke-width="7" stroke-linecap="round"/><path d="M12 -55 L24 -45" stroke="#d4ad45" stroke-width="5" stroke-linecap="round"/><rect x="0" y="-60" width="50" height="60" fill="transparent"/></g></g>
-  <g class="piece" data-act="piece" tabindex="0" role="button" aria-label="helmet"><g transform="translate(340 492) scale(1.75)"><path d="M-16 -88 Q-16 -110 0 -110 Q16 -110 16 -88Z" fill="#b8792b" stroke="#7a4c15" stroke-width="1.5"/><path d="M-16 -88 h32" stroke="#7a4c15" stroke-width="3"/></g></g>`),
- brook:d=>SKY+`<path d="M0 300 Q300 250 560 290 T960 280 L960 540 L0 540Z" fill="url(#hB)" opacity=".9"/><path d="M0 380 Q480 340 960 380 L960 540 L0 540Z" fill="url(#fl)"/>`+bush(820,385,36)+bush(560,372,26)+
-  `<path d="M0 420 Q240 396 480 425 T960 420 L960 506 Q720 486 480 510 T0 500Z" fill="url(#wa)"/><path class="shim" d="M70 452 h60 M300 476 h80 M560 458 h70 M790 482 h60 M420 494 h40" stroke="#d6efff" stroke-width="3" stroke-linecap="round" opacity=".75"/>`+
-  `<path d="M0 506 Q480 500 960 506 L960 540 L0 540Z" fill="#c9955a"/>`+david(110,402,1.25)+(d?'':
-  [[250,452,1],[320,474,0],[392,446,1],[465,480,1],[540,452,0],[610,472,1],[682,447,1],[752,476,0],[822,452,1],[888,480,1],[300,496,0]].map(([x,y,k])=>k?
-  `<g class="stone" data-act="stone" data-k="1" tabindex="0" role="button" aria-label="smooth stone"><ellipse cx="${x}" cy="${y}" rx="22" ry="13" fill="#a8a296" stroke="#6f6a61" stroke-width="2"/><ellipse cx="${x-6}" cy="${y-4}" rx="7" ry="3" fill="#fff" opacity=".5"/></g>`:
-  `<g class="stone" data-act="stone" data-k="0" tabindex="0" role="button" aria-label="rough stone"><path d="M${x-22} ${y+7} L${x-14} ${y-11} L${x-4} ${y-5} L${x+5} ${y-15} L${x+20} ${y-5} L${x+15} ${y+10} L${x-7} ${y+13}Z" fill="#877b6a" stroke="#5a5045" stroke-width="2"/></g>`).join('')),
- face:()=>SKY+HILLS+ISR()+PHI()+FLOOR+david(250,488,1.3)+`<g class="bob">${bearer(610,484,1.25)}${goliath(730,488,2.2)}</g>`,
- sling:d=>SKY+HILLS+ISR()+`<g id="phil" class="${d?'fled':''}">${PHI()}</g>`+FLOOR+
-  david(230,480,1.3,{armR:'M0 0',over:`<g id="slg"><path d="M12 -66 L34 -66" stroke="${DSKIN}" stroke-width="6" stroke-linecap="round"/><path d="M34 -66 L62 -66" stroke="#6b4423" stroke-width="2"/><circle id="slS" cx="64" cy="-66" r="5.5" fill="#a8a296"${d?' opacity="0"':''}/></g>`})+
-  `<g id="bea" class="${d?'fled':''}">${bearer(650,484,1.25)}</g><g id="gol" class="${d?'fallen':''}">${goliath(760,488,2.2)}</g>`,
- end:()=>SKY+`<g class="rays" opacity=".45">${Array.from({length:12},(_,i)=>`<path d="M480 300 L${480+520*Math.cos(i*Math.PI/6-.12)} ${300+520*Math.sin(i*Math.PI/6-.12)} L${480+520*Math.cos(i*Math.PI/6+.12)} ${300+520*Math.sin(i*Math.PI/6+.12)}Z" fill="#fff1bf"/>`).join('')}</g>`+
-  `<path d="M0 400 Q480 340 960 400 L960 540 L0 540Z" fill="url(#fl)"/>`+bush(120,470,40)+bush(860,468,44)+
-  `<use href="#sheep" x="300" y="470"/><use href="#sheep" x="360" y="500"/><use href="#sheep" x="640" y="480"/><use href="#sheep" x="700" y="505"/><use href="#sheep" x="250" y="510"/>`+
-  `<g class="bob">${david(480,480,1.6,{armR:'M12 -66 Q24 -80 26 -100'})}</g>`
-};
-
-/* ---------- speech + toast ---------- */
-function say(text){
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,'').replace(/LORD/g,'Lord'));u.lang=lang==='it'?'it-IT':'en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){toast(U('noVoice'))}
-}
-function toast(m,good){const t=$('#toast');t.textContent=m;t.className='toast show'+(good?' good':'');clearTimeout(toast.h);toast.h=setTimeout(()=>{t.className='toast'},2600)}
-
-/* ---------- sling mini-game ---------- */
-const DX=230,DY=480,DS=1.3,FORE=[760,488-90*2.2];
-const inWin=a=>a>=sl.lo&&a<=sl.hi;
-function startSling(){
- sl={a:0,speed:230,lo:250,hi:345,fly:false};
- const g=$('#slg'),s=$('#slS');let last=performance.now();
- const step=n=>{const dt=Math.min((n-last)/1000,.05);last=n;
-  if(!sl.fly&&!st[idx].done){sl.a=(sl.a+dt*sl.speed)%360;g.setAttribute('transform',`rotate(${sl.a.toFixed(1)} 12 -66)`);
-   const on=inWin(sl.a);s.setAttribute('fill',on?'#ffd34d':'#a8a296');if(on)s.setAttribute('filter','url(#glow)');else s.removeAttribute('filter')}
-  raf=requestAnimationFrame(step)};
- raf=requestAnimationFrame(step);
-}
-function release(){
- if(!sl||sl.fly||st[idx].done)return;
- const hit=inWin(sl.a),r=sl.a*Math.PI/180;sl.fly=true;
- const p0=[DX+DS*(12+52*Math.cos(r)),DY+DS*(-66+52*Math.sin(r))],p1=hit?FORE:[840+Math.random()*80,110];
- $('#slS').setAttribute('opacity','0');
- const svg=$('#art'),c=document.createElementNS('http://www.w3.org/2000/svg','circle');
- c.setAttribute('r','7');c.setAttribute('fill','#a8a296');c.setAttribute('stroke','#6f6a61');c.setAttribute('stroke-width','2');svg.appendChild(c);
- const t0=performance.now(),dur=520,me=idx;
- const fly=n=>{if(idx!==me)return;const k=Math.min((n-t0)/dur,1);
-  c.setAttribute('cx',p0[0]+(p1[0]-p0[0])*k);c.setAttribute('cy',p0[1]+(p1[1]-p0[1])*k-70*Math.sin(Math.PI*k));
-  if(k<1)return requestAnimationFrame(fly);
-  if(hit){c.remove();$('#gol').classList.add('fall');$('#bea').classList.add('flee');$('#phil').classList.add('flee');toast(U('hit'),1);
-   setTimeout(()=>{if(idx!==me)return;st[me].done=true;renderText()},1600)}
-  else{c.remove();sl.fly=false;$('#slS').setAttribute('opacity','1');sl.lo=Math.max(185,sl.lo-25);sl.speed=Math.max(170,sl.speed-20);toast(U('miss'))}};
- requestAnimationFrame(fly);
-}
-
-/* ---------- interactions in the scene ---------- */
-function act(el){
- const a=el.dataset.act,s=st[idx];if(s.done&&a!=='stone')return;
- if(a==='walk'){walk++;$('#dw').style.transform=`translateX(${walk*140}px)`;el.querySelector('.ring')?.remove();
-  if(walk>=4){s.done=true;toast(U('arrived'),1);renderText()}else renderTask()}
- if(a==='piece'){el.classList.add('off');el.blur();armor++;if(armor>=3){s.done=true;toast(U('armorDone'),1);renderText()}else renderTask()}
- if(a==='stone'){if(s.done||el.classList.contains('taken'))return;
-  if(el.dataset.k==='1'){el.classList.add('taken');stones++;if(stones>=5){s.done=true;toast(U('stonesDone'),1);renderText()}else renderTask()}
-  else{el.classList.remove('no');void el.getBBox();el.classList.add('no');toast(U('rough'))}}
-}
-$('#art').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el)act(el)});
-$('#art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-act]');if(el){e.preventDefault();act(el)}}});
-
-/* ---------- rendering ---------- */
-function renderArt(){
- cancelAnimationFrame(raf);sl=null;
- const S=SC[idx],d=st[idx].done&&S.task;
- walk=0;armor=0;stones=d?5:0;
- $('#art').innerHTML=DEFS+ART[S.key](d);
- if(S.key==='sling')startSling();
-}
-function renderTask(){
- const S=SC[idx],s=st[idx],el=$('#task');let h='';
- if(S.key==='bread')h=s.done?`<span>${U('arrived')}</span>`:`<span>${U('tapDavid')}</span><span class="slots">${[0,1,2,3].map(i=>`<i class="${i<walk?'on':''}"></i>`).join('')}</span>`;
- if(S.key==='saul')h=s.done?`<span>${U('armorDone')}</span>`:`<span>${U('armor')}: ${armor} / 3</span>`;
- if(S.key==='brook')h=`<span>${U('stones')}</span><span class="slots">${[0,1,2,3,4].map(i=>`<i class="${i<stones?'on':''}"></i>`).join('')}</span>`;
- if(S.key==='sling')h=s.done?`<span>${U('hit')}</span>`:`<button class="big" id="let">${U('let')}</button><span>${U('slingHint')}</span>`;
- el.innerHTML=h;el.hidden=!h;
- $('#let')?.addEventListener('click',release);
-}
-function renderQuiz(){
- const S=SC[idx],s=st[idx],el=$('#quiz'),Q=S.quiz;
- if(!s.done){el.innerHTML='';return}
- const stars=st.filter(x=>x.ok&&x.first).length;
- el.innerHTML=`<span class="lbl">${Q.memory?U('memory'):U('q')}</span><h3>${sc(T(Q.q))}</h3><div class="opts">${Q.o.map((o,i)=>`<button data-i="${i}" class="${s.ok&&i===Q.a?'right':''}" ${s.ok?'disabled':''}>${sc(T(o))}</button>`).join('')}</div>`+
-  (S.key==='end'&&s.ok?`<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(7-stars)} ${U('stars')(stars)}</div>`:'');
- el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  if(s.ok)return;const i=+b.dataset.i;
-  if(i===Q.a){s.ok=true;const r=U('right');toast(r[Math.floor(Math.random()*r.length)],1);renderText()}
-  else{s.first=false;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');toast(U('wrong'))}
- }));
-}
-function verses(){const S=SC[idx];return S.v.concat(S.key==='sling'&&st[idx].done?['v50']:[])}
-function renderText(){
- const S=SC[idx],s=st[idx];
- document.documentElement.lang=lang;
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
- $('#appTitle').textContent=U('title');$('#story').textContent=U('story');
- $('#sTitle').textContent=T(S.t);
- $('#narr').innerHTML=sc(T(S.n)+(S.key==='sling'&&s.done?U('fled'):''));
- $('#art').setAttribute('aria-label',T(S.t));
- const vs=verses();$('#verse').hidden=!vs.length;
- $('#vText').innerHTML=vs.map(k=>`<p>${sc(V[k][lang])}</p>`).join('');
- $('#vRef').textContent=vs.length?BOOK[lang]+V[vs[0]].r+(vs.length>1?'–'+V[vs[vs.length-1]].r.split(':')[1]:'')+(lang==='en'?' (NIV)':' (Nuova Riveduta 2006)'):'';
- $('#readN').innerHTML=SPK+'<span>'+U('read')+'</span>';$('#readV').innerHTML=SPK+'<span>'+U('read')+'</span>';
- $('#back').textContent='← '+U('back');$('#back').disabled=idx===0;$('#back').style.visibility=idx?'visible':'hidden';
- $('#next').textContent=idx===SC.length-1?U('again'):U('next')+' →';$('#next').disabled=!s.ok;
- $('#dots').innerHTML=SC.map((_,i)=>`<li class="${i===idx?'cur':st[i].ok?'fin':''}"></li>`).join('');
- $('#notesT').textContent=U('notes');$('#notesB').innerHTML=NOTES[lang];
- renderTask();renderQuiz();
-}
-function go(i){idx=i;try{speechSynthesis.cancel()}catch(e){}renderArt();renderText();scrollTo({top:0,behavior:'smooth'})}
-
-$('#next').addEventListener('click',()=>{if(idx===SC.length-1){st=fresh();go(0)}else go(idx+1)});
-$('#back').addEventListener('click',()=>{if(idx>0)go(idx-1)});
-$('#readN').addEventListener('click',()=>say($('#narr').textContent));
-$('#readV').addEventListener('click',()=>say(verses().map(k=>V[k][lang]).join(' ')));
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('bg-lang',lang)}catch(e){}try{speechSynthesis.cancel()}catch(e){}renderText()}));
-go(0);
-}
-</script>
+<script src="js/art.js"></script>
+<script src="stories/david.js"></script>
+<script src="stories/noah.js"></script>
+<script src="stories/jonah.js"></script>
+<script src="stories/daniel.js"></script>
+<script src="js/engine.js"></script>
 </body>
 </html>

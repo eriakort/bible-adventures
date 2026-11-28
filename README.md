@@ -4,15 +4,20 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 
 ## Stories
 
-| # | Story | Passage | Status |
-|---|-------|---------|--------|
-| 1 | David and Goliath | 1 Samuel 17 | Playable |
+| Story | Passage | Scenes |
+|-------|---------|--------|
+| David and Goliath | 1 Samuel 17 | 7 |
+| Noah’s Ark | Genesis 6–9 | 6 |
+| Jonah and the Great Fish | Jonah 1–4 | 6 |
+| Daniel in the Lions’ Den | Daniel 6 | 6 |
 
-Planned: Creation, Noah, Joseph, the Red Sea, Jericho, Daniel, Jonah, the Birth of Jesus, Jesus Calms the Storm, Feeding the 5,000, the Resurrection.
+Planned: Creation, Joseph, the Red Sea, Jericho, the Birth of Jesus, Jesus Calms the Storm, Feeding the 5,000, the Resurrection.
 
 ## How to play
 
-Open `index.html` in any modern browser. There's nothing to install and no build step.
+Download or clone the repo and open `index.html` in any modern browser. Keep the `js/` and `stories/` folders next to it. There's nothing to install and no build step.
+
+- Choose a story from the menu. Your best star score for each story is remembered on that device.
 
 - Use **English / Italiano** at the top to switch language at any time.
 - Tap **Read aloud** to hear the story or the verse in your device's built-in voice.
@@ -28,7 +33,7 @@ See [docs/decisions.md](docs/decisions.md) for the design decisions.
 
 ## Bible text and copyright
 
-- English: *The Holy Bible, New International Version® NIV®*. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.
+- English: *Holy Bible, New International Version® Anglicised, NIV®*. Copyright © 1979, 1984, 2011 by Biblica, Inc.® Used with permission. All rights reserved worldwide.
 - Italian: *La Sacra Bibbia Nuova Riveduta 2006* © Società Biblica di Ginevra.
 
 This project is for personal family use. The NIV free-use guidelines have limits, including the number of verses quoted and the share of the work the verses make up. Before sharing the game more widely, for example with a church, ask the publishers for permission: Hodder & Stoughton (NIV, UK/EU), Biblica (NIV, elsewhere) and Società Biblica di Ginevra (Nuova Riveduta).
@@ -36,6 +41,13 @@ This project is for personal family use. The NIV free-use guidelines have limits
 ## Project structure
 
 ```
-index.html        The game: one self-contained page with its art, logic and text
-docs/decisions.md Design and accuracy decisions
+index.html          Page layout and styles
+js/art.js           Shared drawing helpers (people, skies, animals)
+js/engine.js        Story menu, scene flow, verses, questions, language switch
+stories/*.js        One file per story: verses, scenes, art, questions, parent notes
+docs/decisions.md   Design and accuracy decisions
 ```
+
+### Adding a story
+
+Copy an existing file in `stories/`, change its `id`, verses and scenes, and add a `<script>` line for it in `index.html` before `js/engine.js`. Each scene has a title and narration in both languages, verse keys, an `art()` function that returns SVG, an optional task (`act`, `taskHTML`), and a question.
