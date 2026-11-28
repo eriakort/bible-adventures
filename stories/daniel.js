@@ -90,7 +90,7 @@ B.register({
       nDone: { en: 'The king was overjoyed. Daniel was lifted out of the den, and no wound was found on him, because he had trusted in his God (6:23).', it: 'Il re fu pieno di gioia. Daniele fu tirato fuori dalla fossa e non gli fu trovata nessuna ferita, perché aveva avuto fiducia nel suo Dio (6:23).' },
       art: (d) => B.SKY({ sky: 'dawn', far: false, sunX: 120, sunY: 250 }) + den({ stone: !d, dark: !d, light: d, arms: d }) +
         `<g data-act="call" tabindex="0" role="button" aria-label="king">${d ? '' : '<circle class="ring" cx="260" cy="240" r="70" fill="none" stroke="#fff" stroke-width="4"/>'}<rect x="200" y="160" width="120" height="150" fill="transparent"/>${king(260, 296, 1.05, d ? { armR: 'M12 -66 Q26 -80 28 -100', armL: 'M-12 -66 Q-26 -80 -28 -100' } : { armR: 'M12 -66 Q24 -70 18 -84' })}</g>`,
-      act: (el, a) => { if (a.st.done || el.dataset.act !== 'call') return; a.done({ en: '“Daniel, servant of the living God!” And Daniel answered…', it: '«Daniele, servo del Dio vivente!» E Daniele rispose…' }); },
+      act: (el, a) => { if (a.st.done || el.dataset.act !== 'call') return; a.done({ en: 'The king called, “Daniel!” And Daniel answered…', it: 'Il re chiamò: «Daniele!» E Daniele rispose…' }); },
       taskHTML: (a) => a.st.done ? '' : `<span>${a.T({ en: 'Tap the king', it: 'Tocca il re' })}</span>`,
       quiz: { q: { en: 'Who shut the lions’ mouths?', it: 'Chi chiuse la bocca dei leoni?' }, o: [{ en: 'Daniel', it: 'Daniele' }, { en: 'God’s angel', it: 'L’angelo di Dio' }, { en: 'The king', it: 'Il re' }], a: 1 } },
 

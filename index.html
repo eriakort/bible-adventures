@@ -110,6 +110,11 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
 .fadein{animation:fadein 1s ease-out both}@keyframes fadein{from{opacity:0}}
 .flyAway{animation:flyAway 3s ease-in forwards}@keyframes flyAway{to{transform:translate(560px,-260px);opacity:0}}
 .flyBack{animation:flyBack 4s ease-in-out forwards}@keyframes flyBack{45%{transform:translate(420px,-200px)}55%{transform:translate(440px,-190px)}100%{transform:translate(0,0)}}
+.crumble,.crumbled{transform-box:fill-box;transform-origin:50% 100%}
+.crumble{animation:crumble 1.2s cubic-bezier(.5,0,.9,.5) forwards}.crumbled{transform:translateY(110px) rotate(var(--r));opacity:.9}
+@keyframes crumble{to{transform:translateY(110px) rotate(var(--r));opacity:.9}}
+#proc{transform:translateX(700px)}.march{animation:march 2.2s linear}.marchf{animation:march 1s linear}
+@keyframes march{from{transform:translateX(-100px)}to{transform:translateX(1700px)}}
 @media(max-width:600px){body{font-size:16px}#narr{font-size:17px}.verse p{font-size:17px}.big{width:100%}.nav .primary{flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
@@ -145,8 +150,12 @@ button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--bronze);ou
   <p class="foot" id="foot"></p>
 </div>
 <script src="js/art.js"></script>
-<script src="stories/david.js"></script>
+<script src="stories/creation.js"></script>
 <script src="stories/noah.js"></script>
+<script src="stories/joseph.js"></script>
+<script src="stories/redsea.js"></script>
+<script src="stories/jericho.js"></script>
+<script src="stories/david.js"></script>
 <script src="stories/jonah.js"></script>
 <script src="stories/daniel.js"></script>
 <script src="js/engine.js"></script>

@@ -62,7 +62,6 @@ B.register({
   ref: { en: 'Genesis 6–9', it: 'Genesi 6-9' },
   book: { en: 'Genesis ', it: 'Genesi ' },
   defs: `<defs>
-<g id="camel"><ellipse cy="-34" rx="26" ry="12" fill="#c99b62"/><ellipse cx="-4" cy="-46" rx="11" ry="9" fill="#c99b62"/><path d="M20 -36 Q32 -52 32 -64" stroke="#c99b62" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="37" cy="-66" rx="9" ry="5.5" fill="#c99b62"/><circle cx="39" cy="-68" r="1.4" fill="#222"/><path d="M-17 -26v26M-7 -26v26M9 -26v26M18 -26v26" stroke="#b5884f" stroke-width="4.5" stroke-linecap="round"/></g>
 <g id="raven"><path d="M-2 -2 q-8 -14 -18 -10 q8 4 12 10z" fill="#2b2b35"/><ellipse rx="11" ry="6" fill="#1d1d24"/><circle cx="9" cy="-4" r="4.5" fill="#1d1d24"/><path d="M13 -5 l6 2 -6 1.5z" fill="#3a3a44"/><circle cx="10" cy="-5" r="1" fill="#ddd"/><path d="M-10 1 l-9 3 9 2z" fill="#2b2b35"/></g>
 <linearGradient id="bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5534b"/><stop offset=".2" stop-color="#f29a3f"/><stop offset=".4" stop-color="#f6d84a"/><stop offset=".6" stop-color="#6cbf5a"/><stop offset=".8" stop-color="#4a8fd4"/><stop offset="1" stop-color="#7a5fb8"/></linearGradient></defs>`,
   V: {

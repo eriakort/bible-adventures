@@ -75,13 +75,10 @@ function renderTask() {
 }
 function verses() { const S = scene(); return (S.v || []).concat(st[idx].done && S.vDone ? S.vDone : []); }
 function refText(keys) {
-  const r = keys.map((k) => T(story.V[k].r)), ch = r.map((x) => x.split(':')[0]);
-  let out;
-  if (r.length > 1 && ch.every((c) => c === ch[0])) {
-    const vs = r.map((x) => x.split(':')[1]);
-    out = ch[0] + ':' + (vs.length === 2 && +vs[1] === +vs[0] + 1 ? vs.join('–') : vs.join(', '));
-  } else out = r.join('; ');
-  return T(story.book) + out + (lang === 'en' ? ' (NIV)' : ' (Nuova Riveduta 2006)');
+  const parts = [];
+  keys.forEach((k) => { const [c, v] = T(story.V[k].r).split(':'); const last = parts[parts.length - 1]; if (last && last.c === c) last.v.push(v); else parts.push({ c, v: [v] }); });
+  const fmt = (vs) => { const n = vs.map((x) => parseInt(x, 10)); return vs.length > 1 && n.every((x, i) => !i || x === n[i - 1] + 1) && vs.every((x) => /^\d+$/.test(x)) ? vs[0] + '–' + vs[vs.length - 1] : vs.join(', '); };
+  return T(story.book) + parts.map((p) => p.c + ':' + fmt(p.v)).join('; ') + (lang === 'en' ? ' (NIV)' : ' (Nuova Riveduta 2006)');
 }
 function renderQuiz() {
   const S = scene(), s = st[idx], el = $('#quiz'), Q = S.quiz;

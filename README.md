@@ -6,12 +6,16 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 
 | Story | Passage | Scenes |
 |-------|---------|--------|
-| David and Goliath | 1 Samuel 17 | 7 |
+| In the Beginning | Genesis 1–2 | 6 |
 | Noah’s Ark | Genesis 6–9 | 6 |
+| Joseph and His Brothers | Genesis 37–50 | 6 |
+| Crossing the Red Sea | Exodus 13–15 | 6 |
+| The Walls of Jericho | Joshua 2 and 6 | 6 |
+| David and Goliath | 1 Samuel 17 | 7 |
 | Jonah and the Great Fish | Jonah 1–4 | 6 |
 | Daniel in the Lions’ Den | Daniel 6 | 6 |
 
-Planned: Creation, Joseph, the Red Sea, Jericho, the Birth of Jesus, Jesus Calms the Storm, Feeding the 5,000, the Resurrection.
+Planned: the Birth of Jesus, Jesus Calms the Storm, Feeding the 5,000, the Resurrection.
 
 ## How to play
 

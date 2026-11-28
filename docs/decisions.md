@@ -3,7 +3,7 @@
 _Last updated: 28 November 2026_
 
 ## Stories so far
-David and Goliath (1 Samuel 17), Noah’s Ark (Genesis 6–9), Jonah (Jonah 1–4), Daniel in the Lions’ Den (Daniel 6). Each story file has its own “Notes for parents” explaining accuracy choices.
+Creation (Genesis 1–2), Noah’s Ark (Genesis 6–9), Joseph (Genesis 37–50), the Red Sea (Exodus 13–15), Jericho (Joshua 2, 6), David and Goliath (1 Samuel 17), Jonah (Jonah 1–4), Daniel in the Lions’ Den (Daniel 6). The menu lists them in Bible order. Each story file has its own “Notes for parents” explaining accuracy choices.
 
 ## Audience and languages
 - Children aged 5–12; currently for the family, possibly a church later.
@@ -34,3 +34,8 @@ David and Goliath (1 Samuel 17), Noah’s Ark (Genesis 6–9), Jonah (Jonah 1–
 - **Noah:** the ark is drawn box-shaped with its length 10× its height (Genesis 6:15). Seven pairs of clean animals and birds (7:2–3). Raven first, then the dove three times (8:7–12). “Gopher wood” is uncertain: NIV “cypress”, Nuova Riveduta “gofer”.
 - **Jonah:** “a huge fish”, not a whale (1:17). The quiz teaches this. Verse numbers differ: English 1:17 = Italian 2:1, and English 2:1–10 = Italian 2:2–11. The game shows each language’s own numbers.
 - **Daniel:** the angel is shown only as light (the text doesn’t describe it). Daniel is drawn old. Daniel 6:24 (the accusers and their families thrown to the lions) is left out and flagged for parents.
+- **Creation:** God is never drawn; only light. Light on day 1 comes before the sun on day 4, as in the text. Adam and Eve are shown behind plants (Genesis 2:25). The game takes no side on how to read the days.
+- **Joseph:** “ornate robe” (NIV) / “veste lunga con le maniche” (Nuova Riveduta), drawn as a long-sleeved, decorated robe rather than a “coat of many colours”. Twenty shekels, not thirty. In Egypt Joseph is clean-shaven (41:14).
+- **Red Sea:** the pillar of cloud and fire, 600 chariots, a strong east wind all night, and walls of water on both sides. The drowning of the army is told, not shown.
+- **Jericho:** Rahab’s scarlet cord; seven priests with rams’ horns in front of the ark; six silent days, then seven circuits. Joshua 6:21 is left out and flagged for parents. The text doesn’t say whether Rahab’s part of the wall stood.
+- **Scenes without a verse box:** for a few scenes (Creation days 2–5, Red Sea 14:19–20, Rahab in Joshua 2) the verse text couldn't be fetched, so they use narration with references only. Paraphrases are never presented as Bible quotations.
