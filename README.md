@@ -8,6 +8,7 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 |-------|---------|--------|
 | In the Beginning | Genesis 1–2 | 6 |
 | Noah’s Ark | Genesis 6–9 | 6 |
+| Abraham and the Starry Sky | Genesis 12–21 | 5 |
 | Joseph and His Brothers | Genesis 37–50 | 6 |
 | Moses and the Burning Bush | Exodus 3–4 | 6 |
 | Crossing the Red Sea | Exodus 13–15 | 6 |

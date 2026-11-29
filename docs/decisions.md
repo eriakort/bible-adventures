@@ -32,6 +32,7 @@ Creation (Genesis 1–2), Noah’s Ark (Genesis 6–9), Joseph (Genesis 37–50)
 
 ## Accuracy notes for the new stories
 - **Noah:** the ark is drawn box-shaped with its length 10× its height (Genesis 6:15). Seven pairs of clean animals and birds (7:2–3). Raven first, then the dove three times (8:7–12). “Gopher wood” is uncertain: NIV “cypress”, Nuova Riveduta “gofer”.
+- **Abraham:** uses Abram/Sarai in Genesis 12–15 and Abraham/Sarah from chapter 17 onward; shows the three visitors in Genesis 18 without drawing God directly.
 - **Jonah:** “a huge fish”, not a whale (1:17). The quiz teaches this. Verse numbers differ: English 1:17 = Italian 2:1, and English 2:1–10 = Italian 2:2–11. The game shows each language’s own numbers.
 - **Daniel:** the angel is shown only as light (the text doesn’t describe it). Daniel is drawn old. Daniel 6:24 (the accusers and their families thrown to the lions) is left out and flagged for parents.
 - **Creation:** God is never drawn; only light. Light on day 1 comes before the sun on day 4, as in the text. Adam and Eve are shown behind plants (Genesis 2:25). The game takes no side on how to read the days.
