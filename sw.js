@@ -1,5 +1,5 @@
 /* Offline service worker for Bible Adventures */
-const CACHE = 'ba-offline-v5';
+const CACHE = 'ba-offline-v6';
 const ASSETS = [
   '/',
   '/index.html',
@@ -15,8 +15,10 @@ const ASSETS = [
   '/stories/creation.js',
   '/stories/noah.js',
   '/stories/joseph.js',
+  '/stories/bush.js',
   '/stories/redsea.js',
   '/stories/jericho.js',
+  '/stories/samuel.js',
   '/stories/david.js',
   '/stories/jonah.js',
   '/stories/daniel.js',
@@ -24,8 +26,11 @@ const ASSETS = [
   '/stories/storm.js',
   '/stories/heals.js',
   '/stories/feeding.js',
+  '/stories/samaritan.js',
   '/stories/children.js',
-  '/stories/easter.js'
+  '/stories/zacchaeus.js',
+  '/stories/easter.js',
+  '/stories/paulsilas.js'
 ];
 
 self.addEventListener('install', (e) => {

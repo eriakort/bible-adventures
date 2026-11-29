@@ -42,7 +42,7 @@ let chMode = 'timeline', chState = null;
 let chRounds = { timeline: null, blitz: null };
 let isBooting = true;
 
-const TIMELINE_ORDER = ['creation', 'noah', 'joseph', 'redsea', 'jericho', 'david', 'jonah', 'daniel', 'birth', 'easter'];
+const TIMELINE_ORDER = ['creation', 'noah', 'joseph', 'bush', 'redsea', 'jericho', 'samuel', 'david', 'jonah', 'daniel', 'birth', 'samaritan', 'zacchaeus', 'easter', 'paulsilas'];
 
 const UI = {
   en: {

@@ -45,6 +45,11 @@ Creation (Genesis 1–2), Noah’s Ark (Genesis 6–9), Joseph (Genesis 37–50)
 - **Birth:** no donkey, innkeeper or animals (Luke mentions none). The Magi are not counted (Matthew doesn't say how many), and they visit a house, separate from the shepherds.
 - **Storm:** a Galilee fishing boat of about 8 m, not a large ship.
 - **Jesus Heals:** the paralysed man through the roof, the woman who touched his cloak, Jairus's daughter, the ten men with leprosy and Bartimaeus. The parent notes explain that the Greek word for "healed" also means "saved" (NIV "healed you" / Nuova Riveduta "ti ha salvato").
+- **Moses and the Burning Bush:** God is shown only as light and fire; includes the first sign (staff to snake and back, Exodus 4:2–4).
+- **God Calls Samuel:** Samuel serves at the tabernacle in Shiloh near the golden lampstand; verses 11–18’s warning about Eli’s sons is summarized gently.
+- **The Good Samaritan:** Luke 10:25–37; the robbery is told accurately while shown gently after the robbers leave.
 - **Jesus Blesses the Children:** follows Matthew 19:13–15 and Mark 10:13–16; children come to Jesus and receive his blessing without halos.
+- **Zacchaeus Climbs a Tree:** Luke 19:1–10; Palestinian sycamore-fig drawn with wide low branches.
 - **Easter:** the crucifixion is shown only as small dark shapes in the distance. Each scene takes its details from the Gospel it cites, without combining all four accounts.
+- **Paul and Silas in Prison:** Acts 16:22–34; the arrest and beating are noted in text without showing weapons or wounds.
 - **Verses from several books** in one story: a verse can carry its own book (`b`), and references are grouped by book and chapter.

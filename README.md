@@ -9,8 +9,10 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 | In the Beginning | Genesis 1–2 | 6 |
 | Noah’s Ark | Genesis 6–9 | 6 |
 | Joseph and His Brothers | Genesis 37–50 | 6 |
+| Moses and the Burning Bush | Exodus 3–4 | 6 |
 | Crossing the Red Sea | Exodus 13–15 | 6 |
 | The Walls of Jericho | Joshua 2 and 6 | 6 |
+| God Calls Samuel | 1 Samuel 3 | 5 |
 | David and Goliath | 1 Samuel 17 | 7 |
 | Jonah and the Great Fish | Jonah 1–4 | 6 |
 | Daniel in the Lions’ Den | Daniel 6 | 6 |
@@ -18,8 +20,11 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 | Jesus Calms the Storm | Mark 4 | 5 |
 | Jesus Heals | Mark 2, 5, 10; Luke 17 | 6 |
 | Feeding the Five Thousand | John 6; Mark 6 | 6 |
+| The Good Samaritan | Luke 10:25–37 | 6 |
 | Jesus Blesses the Children | Matthew 19:13–15; Mark 10 | 5 |
+| Zacchaeus Climbs a Tree | Luke 19:1–10 | 6 |
 | Jesus Is Risen | the four Gospels | 6 |
+| Paul and Silas in Prison | Acts 16:22–34 | 5 |
 
 ## How to play
 
