@@ -15,17 +15,32 @@ const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  getJSON(k) {
+    const raw = this.get(k);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  },
+  setJSON(k, v) {
+    try { this.set(k, JSON.stringify(v)); } catch (e) {}
+  }
 };
+
+const SESSION_KEY = 'ba-session-v1';
+const PROG_PREFIX = 'ba-prog-';
 
 let lang = store.get('bg-lang') || 'en';
 let age = store.get('ba-age') || '5-7';
 let autoRead = store.get('ba-autoread') === '1';
 let story = null, idx = 0, st = [], raf = 0, data = {}, dragState = null;
 let coloringMode = false;
+let notesOpen = false;
 let speechTokens = [], speechTimer = 0, speechFallbackTimer = 0, speechRestoreEl = null, speechOriginalHTML = '';
 let deferredPrompt = null, isInstalled = false, isIOS = false;
 let chMode = 'timeline', chState = null;
+let chRounds = { timeline: null, blitz: null };
+let isBooting = true;
 
 const TIMELINE_ORDER = ['creation', 'noah', 'joseph', 'redsea', 'jericho', 'david', 'jonah', 'daniel', 'birth', 'easter'];
 
@@ -398,8 +413,12 @@ function api() {
       if (msg) toast(T(msg), 1);
       if (scene().redrawOnDone) renderArt();
       renderText();
+      saveStoryProgress();
     },
-    renderTask,
+    renderTask() {
+      renderTask();
+      saveStoryProgress();
+    },
     redraw: renderArt,
     loop(step) {
       const me = idx, s0 = story;
@@ -435,7 +454,8 @@ function buildTargetWords(Q) {
 }
 
 function ensureVerseState(s, Q) {
-  if (!s.vTarget) {
+  if (!s.vTarget || (s.vLang && s.vLang !== lang && !s.ok)) {
+    s.vLang = lang;
     s.vTarget = buildTargetWords(Q);
     const indexed = s.vTarget.map((w, i) => ({ w, i }));
     for (let i = indexed.length - 1; i > 0; i--) {
@@ -447,6 +467,7 @@ function ensureVerseState(s, Q) {
     }
     s.vPool = indexed;
     s.vPicked = [];
+    saveStoryProgress();
   }
 }
 
@@ -484,8 +505,9 @@ function renderStickerStory(s) {
   $('#readStL')?.addEventListener('click', () => say('#stLivingText', 'sl'));
 }
 
-function openStickers() {
-  SFX.tap();
+function openStickers(opts) {
+  const silent = !!(opts && opts.silent);
+  if (!silent) SFX.tap();
   const dlg = $('#stickersDlg');
   $('#stTitle').textContent = U('stickersTitle');
   $('#stSub').textContent = U('stickersSub');
@@ -514,16 +536,161 @@ function openStickers() {
     b.classList.add('pop');
     const stObj = B.stories.find((x) => x.id === activeStickerId);
     renderStickerStory(stObj);
+    saveSession();
   }));
   const curObj = B.stories.find((x) => x.id === activeStickerId);
   renderStickerStory(curObj);
   dlg.hidden = false;
-  $('#closeStickers').focus();
+  saveSession();
+  if (!silent) $('#closeStickers').focus();
 }
 
 function closeStickers() {
   stopSpeech();
   $('#stickersDlg').hidden = true;
+  saveSession();
+}
+
+/* ---------- Session & Story Progress Persistence ---------- */
+function serializeChState(state) {
+  if (!state) return null;
+  if (state.mode === 'timeline') {
+    return {
+      mode: 'timeline',
+      target: state.target,
+      cards: state.cards,
+      slots: state.slots,
+      checked: !!state.checked,
+      won: !!state.won
+    };
+  }
+  if (state.mode === 'blitz' && Array.isArray(state.list)) {
+    return {
+      mode: 'blitz',
+      list: state.list.map((item) => ({
+        storyId: item.story ? item.story.id : item.storyId,
+        sceneKey: item.scene ? item.scene.key : item.sceneKey
+      })),
+      i: state.i || 0,
+      score: state.score || 0,
+      answered: !!state.answered,
+      chosen: typeof state.chosen === 'number' ? state.chosen : -1,
+      done: !!state.done
+    };
+  }
+  return null;
+}
+
+function hydrateChState(raw) {
+  if (!raw || !raw.mode) return null;
+  if (raw.mode === 'timeline') {
+    if (!Array.isArray(raw.target) || !Array.isArray(raw.cards) || !Array.isArray(raw.slots)) return null;
+    if (raw.target.length !== 5 || raw.cards.length !== 5 || raw.slots.length !== 5) return null;
+    const validCard = (id) => B.stories.some((s) => s.id === id);
+    const validSlot = (id) => id === null || validCard(id);
+    if (!raw.target.every(validCard) || !raw.cards.every(validCard) || !raw.slots.every(validSlot)) return null;
+    return {
+      mode: 'timeline',
+      target: raw.target.slice(),
+      cards: raw.cards.slice(),
+      slots: raw.slots.slice(),
+      checked: !!raw.checked,
+      won: !!raw.won
+    };
+  }
+  if (raw.mode === 'blitz') {
+    if (!Array.isArray(raw.list) || !raw.list.length) return null;
+    const list = [];
+    for (const ref of raw.list) {
+      const s = B.stories.find((x) => x.id === ref.storyId);
+      const scItem = s && s.scenes.find((x) => x.key === ref.sceneKey);
+      if (!s || !scItem || !scItem.quiz || scItem.quiz.memory) return null;
+      list.push({ story: s, scene: scItem, quiz: scItem.quiz });
+    }
+    return {
+      mode: 'blitz',
+      list,
+      i: Math.max(0, Math.min(list.length - 1, +raw.i || 0)),
+      score: Math.max(0, Math.min(list.length, +raw.score || 0)),
+      answered: !!raw.answered,
+      chosen: typeof raw.chosen === 'number' ? raw.chosen : -1,
+      done: !!raw.done
+    };
+  }
+  return null;
+}
+
+function saveStoryProgress() {
+  if (isBooting || !story || !Array.isArray(st) || st.length !== story.scenes.length) return;
+  const cleanSt = st.map((item) => {
+    const out = {
+      done: !!item.done,
+      ok: !!item.ok,
+      first: item.first !== false
+    };
+    if (item.hinted) out.hinted = true;
+    if (typeof item.k === 'number') out.k = item.k;
+    if (typeof item.vLang === 'string') out.vLang = item.vLang;
+    if (Array.isArray(item.vTarget)) out.vTarget = item.vTarget;
+    if (Array.isArray(item.vPool)) out.vPool = item.vPool;
+    if (Array.isArray(item.vPicked)) out.vPicked = item.vPicked;
+    return out;
+  });
+  store.setJSON(PROG_PREFIX + story.id, { idx, st: cleanSt });
+}
+
+function loadStoryProgress(s) {
+  const saved = store.getJSON(PROG_PREFIX + s.id);
+  if (!saved || !Array.isArray(saved.st) || saved.st.length !== s.scenes.length) return null;
+  const safeIdx = Math.max(0, Math.min(s.scenes.length - 1, Number.isInteger(saved.idx) ? saved.idx : 0));
+  const restoredSt = s.scenes.map((scItem, i) => {
+    const raw = saved.st[i] || {};
+    const item = {
+      done: !scItem.task ? true : !!raw.done,
+      ok: !!raw.ok,
+      first: raw.first !== false
+    };
+    if (raw.hinted) item.hinted = true;
+    if (typeof raw.k === 'number') item.k = raw.k;
+    if (typeof raw.vLang === 'string') item.vLang = raw.vLang;
+    if (Array.isArray(raw.vTarget) && Array.isArray(raw.vPool) && Array.isArray(raw.vPicked)) {
+      item.vTarget = raw.vTarget.slice();
+      item.vPool = raw.vPool.map((p) => ({ w: p.w, i: p.i }));
+      item.vPicked = raw.vPicked.slice();
+    }
+    return item;
+  });
+  return { idx: safeIdx, st: restoredSt };
+}
+
+function clearStoryProgress(storyId) {
+  if (storyId) store.del(PROG_PREFIX + storyId);
+}
+
+function saveSession() {
+  if (isBooting) return;
+  if (chState && (chState.mode === 'timeline' || chState.mode === 'blitz')) {
+    chRounds[chState.mode] = chState;
+  }
+  const chEl = $('#challenge');
+  const view = chEl && !chEl.hidden ? 'challenge' : story ? 'story' : 'menu';
+  const notesEl = $('.notes');
+  if (notesEl && view === 'story') notesOpen = !!notesEl.open;
+  const dlg = $('#stickersDlg');
+  store.setJSON(SESSION_KEY, {
+    view,
+    storyId: story ? story.id : null,
+    coloringMode: !!coloringMode,
+    notesOpen: !!notesOpen,
+    stickerOpen: !!(dlg && !dlg.hidden),
+    activeStickerId: activeStickerId || null,
+    chMode,
+    chRounds: {
+      timeline: serializeChState(chRounds.timeline),
+      blitz: serializeChState(chRounds.blitz)
+    },
+    scrollY: Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0))
+  });
 }
 
 /* ---------- Challenge Mode (Timeline Order & Quiz Blitz) ---------- */
@@ -542,6 +709,8 @@ function initTimelineRound() {
   const cards = shuffleArr(target);
   if (cards.every((id, i) => id === target[i])) [cards[0], cards[1]] = [cards[1], cards[0]];
   chState = { mode: 'timeline', target, cards, slots: Array(5).fill(null), checked: false, won: false };
+  chRounds.timeline = chState;
+  saveSession();
 }
 
 function initBlitzRound() {
@@ -555,20 +724,27 @@ function initBlitzRound() {
   });
   const picked = shuffleArr(questions).slice(0, 6);
   chState = { mode: 'blitz', list: picked, i: 0, score: 0, answered: false, chosen: -1, done: false };
+  chRounds.blitz = chState;
+  saveSession();
 }
 
-function openChallenge(mode) {
-  SFX.tap();
+function openChallenge(mode, opts = {}) {
+  const { fromRestore = false } = opts;
+  if (!fromRestore) SFX.tap();
   stopSpeech();
   cancelAnimationFrame(raf);
   story = null;
   if (mode) chMode = mode;
-  if (chMode === 'timeline') initTimelineRound();
-  else initBlitzRound();
+  chState = chRounds[chMode] || null;
+  if (!chState || (!fromRestore && ((chMode === 'timeline' && chState.won) || (chMode === 'blitz' && chState.done)))) {
+    if (chMode === 'timeline') initTimelineRound();
+    else initBlitzRound();
+  }
   $('#menu').hidden = true;
   $('#game').hidden = true;
   $('#challenge').hidden = false;
   renderChallenge();
+  saveSession();
 }
 
 function renderChallenge() {
@@ -619,6 +795,7 @@ function renderChallenge() {
       chState.slots[emptyIdx] = b.dataset.card;
       chState.checked = false;
       renderChallenge();
+      saveSession();
     }));
 
     body.querySelectorAll('[data-slot]').forEach((b) => b.addEventListener('click', () => {
@@ -629,6 +806,7 @@ function renderChallenge() {
       chState.slots[i] = null;
       chState.checked = false;
       renderChallenge();
+      saveSession();
     }));
 
     $('#tlNew')?.addEventListener('click', () => {
@@ -650,6 +828,7 @@ function renderChallenge() {
         toast(U('tlOops'));
       }
       renderChallenge();
+      saveSession();
     });
     return;
   }
@@ -700,6 +879,7 @@ function renderChallenge() {
       }
     }
     renderChallenge();
+    saveSession();
   }));
 
   $('#blNext')?.addEventListener('click', () => {
@@ -708,6 +888,7 @@ function renderChallenge() {
     chState.answered = false;
     chState.chosen = -1;
     renderChallenge();
+    saveSession();
   });
 }
 
@@ -735,32 +916,47 @@ function renderMenu() {
   }).join('');
   $('#cards').querySelectorAll('.cardb').forEach((b) => b.addEventListener('click', () => {
     SFX.tap();
-    location.hash = B.stories[+b.dataset.i].id;
+    const targetStory = B.stories[+b.dataset.i];
+    const prog = loadStoryProgress(targetStory);
+    if (prog && prog.idx === targetStory.scenes.length - 1 && prog.st[prog.idx]?.ok) {
+      clearStoryProgress(targetStory.id);
+    }
+    location.hash = targetStory.id;
   }));
+  saveSession();
 }
 
 /* ---------- game ---------- */
-function openStory(s) {
+function openStory(s, opts = {}) {
+  const { reset = false, fromRestore = false } = opts;
   story = s;
-  st = s.scenes.map((scItem) => ({ done: !scItem.task, ok: false, first: true }));
+  if (reset) clearStoryProgress(s.id);
+  const prog = reset ? null : loadStoryProgress(s);
+  st = prog ? prog.st : s.scenes.map((scItem) => ({ done: !scItem.task, ok: false, first: true }));
+  const startIdx = prog ? prog.idx : 0;
   $('#menu').hidden = true;
   $('#challenge').hidden = true;
   $('#game').hidden = false;
   $('#cards').innerHTML = '';
-  go(0);
+  const notesEl = $('.notes');
+  if (notesEl) notesEl.open = !!notesOpen;
+  go(startIdx, { scrollTop: !fromRestore, autoSpeak: !fromRestore });
 }
 
-function go(i) {
+function go(i, opts = {}) {
+  const { scrollTop = true, autoSpeak = true } = opts;
   idx = i;
   stopSpeech();
   renderArt(true);
   renderText();
-  if (autoRead) {
+  saveStoryProgress();
+  saveSession();
+  if (autoRead && autoSpeak) {
     setTimeout(() => {
       if (story && idx === i) say('#narr', 'n');
     }, 280);
   }
-  scrollTo({ top: 0, behavior: 'smooth' });
+  if (scrollTop) scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderArt(animateEnter = false) {
@@ -826,6 +1022,7 @@ function completeQuiz(s, last) {
     fx('sparkle', 480, 200);
   }
   renderText();
+  saveStoryProgress();
 }
 
 function renderQuiz() {
@@ -877,10 +1074,12 @@ function renderQuiz() {
       }
       renderQuiz();
     });
-    $('#replayStory')?.addEventListener('click', () => { SFX.tap(); openStory(story); });
+    $('#replayStory')?.addEventListener('click', () => { SFX.tap(); openStory(story, { reset: true }); });
     $('#nextStory')?.addEventListener('click', () => {
       SFX.tap();
+      const curId = story?.id;
       const nextIdx = B.stories.indexOf(story) + 1;
+      if (curId) clearStoryProgress(curId);
       if (nextIdx > 0 && nextIdx < B.stories.length) location.hash = B.stories[nextIdx].id;
     });
   };
@@ -919,18 +1118,21 @@ function renderQuiz() {
           }
         }
       }
+      saveStoryProgress();
       renderQuiz();
     }));
 
     el.querySelectorAll('[data-pos]').forEach((b) => b.addEventListener('click', () => {
       SFX.step();
       s.vPicked.splice(+b.dataset.pos, 1);
+      saveStoryProgress();
       renderQuiz();
     }));
 
     $('#vreset')?.addEventListener('click', () => {
       SFX.step();
       s.vPicked = [];
+      saveStoryProgress();
       renderQuiz();
     });
     return;
@@ -951,6 +1153,7 @@ function renderQuiz() {
       b.classList.add('wrong');
       toast(Q.hint && !s.hinted ? T(Q.hint) : U('wrong'));
       s.hinted = true;
+      saveStoryProgress();
     }
   }));
 }
@@ -1171,8 +1374,12 @@ $('#art').addEventListener('keydown', (e) => {
 
 $('#next').addEventListener('click', () => {
   SFX.tap();
-  if (idx === story.scenes.length - 1) location.hash = '';
-  else go(idx + 1);
+  if (idx === story.scenes.length - 1) {
+    clearStoryProgress(story.id);
+    location.hash = '';
+  } else {
+    go(idx + 1);
+  }
 });
 $('#back').addEventListener('click', () => { SFX.tap(); if (idx > 0) go(idx - 1); });
 $('#toMenu').addEventListener('click', () => { SFX.tap(); location.hash = ''; });
@@ -1186,6 +1393,12 @@ $('#colorModeBtn')?.addEventListener('click', () => {
   SFX.tap();
   $('#stageBox')?.classList.toggle('coloring', coloringMode);
   $('#colorModeBtn').setAttribute('aria-pressed', String(coloringMode));
+  saveSession();
+});
+
+$('.notes')?.addEventListener('toggle', () => {
+  notesOpen = !!$('.notes')?.open;
+  saveSession();
 });
 
 $('#printPageBtn')?.addEventListener('click', () => {
@@ -1219,7 +1432,7 @@ document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('cli
   store.set('bg-lang', lang);
   stopSpeech();
   renderChrome();
-  if (!$('#stickersDlg').hidden) openStickers();
+  if (!$('#stickersDlg').hidden) openStickers({ silent: true });
   if (!$('#challenge').hidden) renderChallenge();
   else if (story) renderText();
   else renderMenu();
@@ -1239,9 +1452,13 @@ $('#openChallenge')?.addEventListener('click', () => {
 document.querySelectorAll('.ch-mode button').forEach((b) => b.addEventListener('click', () => {
   SFX.tap();
   chMode = b.dataset.cm;
-  if (chMode === 'timeline') initTimelineRound();
-  else initBlitzRound();
+  chState = chRounds[chMode] || null;
+  if (!chState) {
+    if (chMode === 'timeline') initTimelineRound();
+    else initBlitzRound();
+  }
   renderChallenge();
+  saveSession();
 }));
 
 $('#openStickers')?.addEventListener('click', openStickers);
@@ -1301,15 +1518,77 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-function route() {
-  const id = location.hash.slice(1);
-  if (id === 'challenge') { openChallenge(); return; }
+let scrollSaveTimer = 0;
+window.addEventListener('scroll', () => {
+  if (isBooting) return;
+  clearTimeout(scrollSaveTimer);
+  scrollSaveTimer = setTimeout(saveSession, 150);
+}, { passive: true });
+window.addEventListener('pagehide', () => {
+  saveStoryProgress();
+  saveSession();
+});
+window.addEventListener('beforeunload', () => {
+  saveStoryProgress();
+  saveSession();
+});
+
+function route(fromRestore = false) {
+  const id = location.hash.replace(/^#/, '');
+  if (id === 'challenge') { openChallenge(undefined, { fromRestore }); return; }
   const s = B.stories.find((x) => x.id === id);
-  if (s) { if (s !== story) openStory(s); }
+  if (s) { if (s !== story) openStory(s, { fromRestore }); }
   else { story = null; renderMenu(); }
 }
 
-window.addEventListener('hashchange', route);
-renderChrome();
-route();
+function restoreSession() {
+  const saved = store.getJSON(SESSION_KEY);
+  if (saved) {
+    coloringMode = !!saved.coloringMode;
+    notesOpen = !!saved.notesOpen;
+    activeStickerId = saved.activeStickerId || null;
+    if (saved.chMode === 'timeline' || saved.chMode === 'blitz') chMode = saved.chMode;
+    if (saved.chRounds) {
+      chRounds.timeline = hydrateChState(saved.chRounds.timeline);
+      chRounds.blitz = hydrateChState(saved.chRounds.blitz);
+    }
+    chState = chRounds[chMode] || null;
+  }
+
+  renderChrome();
+
+  const initialHash = location.hash.replace(/^#/, '');
+  if (!initialHash && saved && saved.view && saved.view !== 'menu') {
+    if (saved.view === 'challenge') {
+      try { history.replaceState(null, '', '#challenge'); } catch (e) { location.hash = 'challenge'; }
+      openChallenge(chMode, { fromRestore: true });
+    } else if (saved.view === 'story' && saved.storyId) {
+      const target = B.stories.find((x) => x.id === saved.storyId);
+      if (target) {
+        try { history.replaceState(null, '', '#' + target.id); } catch (e) { location.hash = target.id; }
+        openStory(target, { fromRestore: true });
+      } else {
+        route(true);
+      }
+    } else {
+      route(true);
+    }
+  } else {
+    route(true);
+  }
+
+  if (saved && saved.stickerOpen) {
+    openStickers({ silent: true });
+  }
+  if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+    const sy = saved.scrollY;
+    requestAnimationFrame(() => window.scrollTo(0, sy));
+  }
+
+  isBooting = false;
+  saveSession();
+}
+
+window.addEventListener('hashchange', () => route(false));
+restoreSession();
 }

@@ -1,5 +1,5 @@
 /* Offline service worker for Bible Adventures */
-const CACHE = 'ba-offline-v3';
+const CACHE = 'ba-offline-v5';
 const ASSETS = [
   '/',
   '/index.html',
@@ -24,6 +24,7 @@ const ASSETS = [
   '/stories/storm.js',
   '/stories/heals.js',
   '/stories/feeding.js',
+  '/stories/children.js',
   '/stories/easter.js'
 ];
 

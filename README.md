@@ -18,6 +18,7 @@ An animated Bible game for children aged 5–12, in English and Italian. Childre
 | Jesus Calms the Storm | Mark 4 | 5 |
 | Jesus Heals | Mark 2, 5, 10; Luke 17 | 6 |
 | Feeding the Five Thousand | John 6; Mark 6 | 6 |
+| Jesus Blesses the Children | Matthew 19:13–15; Mark 10 | 5 |
 | Jesus Is Risen | the four Gospels | 6 |
 
 ## How to play
