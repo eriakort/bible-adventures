@@ -121,6 +121,18 @@ B.register({
 <p><b>Dettagli fedeli al testo.</b> La colonna di nuvola di giorno e di fuoco di notte (13:21), seicento carri (14:7), la nuvola tra i due accampamenti (14:19-20), il forte vento orientale per tutta la notte (14:21) e i muri d’acqua ai due lati (14:22).</p>
 <p><b>Cosa il gioco non mostra.</b> L’esercito egiziano travolto dalle acque (14:27-28) è raccontato ma non mostrato. Il gioco mostra il mare già calmo.</p>
 <p><b>Versetti.</b> La scena della nuvola (14:19-20) usa solo il racconto, così potete leggere quei versetti insieme nella vostra Bibbia.</p>`
+  },
+  living: {
+    title: { en: 'Nora’s First Piano Recital', it: 'Il primo saggio di pianoforte di Nora' },
+    verse: { en: 'Exodus 14:14', it: 'Esodo 14:14' },
+    story: {
+      en: 'Waiting behind the velvet curtain at her very first recital, Nora felt butterflies doing backflips in her tummy. When she peeked at the shiny grand piano and all those rows of watching parents, she felt trapped like Israel standing in front of a deep sea! Quietly, Nora whispered Exodus 14:14: “The LORD will fight for you; you need only to be still.” She stopped fidgeting, prayed for calm hands, and stepped onto the stage one steady foot at a time. When we are nervous about hard things—a test, a new class, or speaking up—God still goes ahead of us like a guiding light.',
+      it: 'Dietro la tenda di velluto prima del suo primo saggio di pianoforte, Nora sentiva le farfalle fare i salti mortali nello stomaco. Guardando il grande pianoforte e tutte quelle file di genitori, si sentì bloccata come Israele davanti al mare profondo! Sottovoce sussurrò Esodo 14:14: «Il Signore combatterà per voi e voi ve ne starete tranquilli». Fermò le mani tremanti, pregò per avere calma e salì sul palco un passo sicuro alla volta. Quando siamo agitati per una verifica, una scuola nuova o una prova difficile, Dio cammina ancora davanti a noi come una luce che guida.'
+    },
+    tryIt: {
+      en: 'Next time nerves flutter before something scary, pause, be still, and whisper a prayer for God’s help.',
+      it: 'La prossima volta che hai paura prima di qualcosa di difficile, fermati tranquillo e chiedi aiuto a Dio con una preghiera.'
+    }
   }
 });
 }

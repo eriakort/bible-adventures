@@ -88,6 +88,18 @@ B.register({
 <p><b>«Cinquemila uomini».</b> I Vangeli contano gli uomini; Matteo 14:21 aggiunge che c’erano anche donne e bambini, quindi la folla era più numerosa.</p>
 <p><b>Duecento denari.</b> Un denaro era più o meno la paga di una giornata di lavoro. La NIV dice «half a year’s wages» (la paga di metà anno); la Nuova Riveduta dice «duecento denari».</p>
 <p><b>Pane d’orzo.</b> Solo Giovanni dice che i pani erano d’orzo, il pane più economico della gente povera.</p>`
+  },
+  living: {
+    title: { en: 'Half a Granola Bar, Full Joy', it: 'Mezza barretta, gioia piena' },
+    verse: { en: 'John 6:9, 11', it: 'Giovanni 6:9, 11' },
+    story: {
+      en: 'After a dusty soccer scrimmage, Jonas rummaged in his lunchbox and found only one squished granola bar and two apple slices—while his teammate Mateo had forgotten his snack completely. At first Jonas thought, “One tiny bar isn’t enough for two hungry kids!” Then he remembered the boy in John 6:9 who handed Jesus five small barley loaves and two fish. Jonas whispered thanks, broke the bar right down the middle, and shared it with Mateo. Seeing that, two other kids pulled out pretzels and clementines until the whole bench was laughing and full! When we offer Jesus our little bit with thankfulness, he multiplies kindness.',
+      it: 'Dopo una partita di calcio polverosa, Giona cercò nello zaino e trovò soltanto una barretta ai cereali un po’ schiacciata e due fette di mela, mentre il suo compagno Matteo aveva dimenticato la merenda. Sulle prime pensò: «Una barretta è troppo piccola per due ragazzi affamati!» Poi ricordò il ragazzo di Giovanni 6:9 che offrì a Gesù cinque pani d’orzo e due pesci. Giona ringraziò Dio in silenzio e divise la barretta esattamente a metà. Vedendolo, altri due compagni tirarono fuori salatini e mandarini finché tutta la panchina fece merenda insieme! Quando mettiamo il nostro poco nelle mani di Gesù con gratitudine, lui moltiplica la gioia.'
+    },
+    tryIt: {
+      en: 'Share something small you enjoy today—a snack, a turn, or your time—and thank Jesus before you give it.',
+      it: 'Condividi oggi qualcosa di piccolo che ti piace — una merenda, un gioco o il tuo tempo — ringraziando Gesù.'
+    }
   }
 });
 }

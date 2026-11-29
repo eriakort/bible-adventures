@@ -173,6 +173,18 @@ B.register({
 <p><b>Un paio o sette paia?</b> Genesi 6:19-20 parla di due di ogni specie; 7:2-3 aggiunge il dettaglio delle sette paia di animali puri e di uccelli. Il gioco segue entrambi.</p>
 <p><b>Il diluvio.</b> Il testo dice che ogni essere vivente sulla terra fuori dall’arca morì (7:21-23). Il gioco mostra solo l’acqua che sale e lo racconta nella narrazione.</p>
 <p><b>Ararat.</b> 8:4 dice «le montagne dell’Ararat», una regione, non una vetta precisa.</p>`
+  },
+  living: {
+    title: { en: 'Theo and the Rainy-Day Umbrella', it: 'Teo e l’ombrello del giorno di pioggia' },
+    verse: { en: 'Genesis 6:9; 9:13', it: 'Genesi 6:9; 9:13' },
+    story: {
+      en: '“Why bring a giant yellow umbrella when the sky is bright blue?” teased two classmates at recess. Theo shrugged—he also told his teacher the truth earlier when he accidentally cracked a ruler, even when nobody had seen him. At lunchtime, dark clouds suddenly burst over the playground and sent everyone dashing! Theo grinned and held his big yellow umbrella wide so those same two classmates stayed dry too. Like Noah in Genesis 6:9, walking faithfully with God means doing the right thing even when you stand out—and trusting his rainbow promise (9:13) that he always keeps his word.',
+      it: '«Perché porti un ombrello giallo gigante con questo cielo blu?» scherzarono due compagni durante la ricreazione. Teo fece spallucce: quella mattina aveva anche detto la verità alla maestra su un righello rotto per sbaglio, anche se nessuno lo aveva visto. A pranzo, nuvole scure scoppiarono all’improvviso sul cortile facendo scappare tutti! Teo sorrise e aprì il suo grande ombrello giallo per riparare dalla pioggia proprio quei due compagni. Come Noè in Genesi 6:9, camminare con Dio significa fare ciò che è giusto anche quando si è diversi, confidando nella sua promessa dell’arcobaleno (9:13) che non viene mai meno.'
+    },
+    tryIt: {
+      en: 'Do the honest, right thing today even when no one is looking, and share kindness with someone who teased you.',
+      it: 'Fai la cosa giusta e onesta anche quando nessuno ti guarda, e condividi la gentilezza con chi ti ha preso in giro.'
+    }
   }
 });
 }

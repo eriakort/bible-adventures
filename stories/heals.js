@@ -114,6 +114,18 @@ B.register({
 <p><b>La figlia di Iairo.</b> Non è solo una guarigione: Marco dice che la ragazza era morta (5:35) e Gesù la riportò in vita.</p>
 <p><b>Parlare della guarigione.</b> I bambini potrebbero chiedere perché Dio oggi non guarisce sempre. Il gioco racconta semplicemente ciò che riportano i Vangeli. Potete parlarne insieme con parole vostre.</p>
 <p><b>Fede e salvezza.</b> Dove la NIV dice «your faith has healed you» (la tua fede ti ha guarito), la Nuova Riveduta dice «la tua fede ti ha salvato». La parola greca significa sia «guarire» sia «salvare»; per questo la domanda da ricordare ha una risposta diversa in ciascuna lingua.</p>`
+  },
+  living: {
+    title: { en: 'Crutches, Carry-Bags, and Thank-You Cards', it: 'Stampelle, zaini e biglietti di grazie' },
+    verse: { en: 'Mark 2:5; Luke 17:15–16', it: 'Marco 2:5; Luca 17:15-16' },
+    story: {
+      en: 'When Hannah twisted her ankle and had to hop on crutches for a week, she worried recess would be miserable. Instead, three friends teamed up to carry her heavy backpack up the stairs and stayed inside playing board games beside her—just like the four friends who carried their friend to Jesus in Mark 2! Once Hannah could walk again, she remembered the one healed man in Luke 17:15–16 who turned back to thank Jesus. So she drew colourful thank-you cards for her friends, her coach, and God! Loving Jesus means helping friends who are hurting and never forgetting to say thank you.',
+      it: 'Quando Anna si slogò una caviglia e dovette usare le stampelle per una settimana, temeva che l’intervallo sarebbe stato tristissimo. Invece tre amici le portarono lo zaino pesante su per le scale e restarono con lei a fare giochi da tavolo, proprio come i quattro amici che portarono il paralitico da Gesù in Marco 2! Appena guarita, Anna ricordò l’unico uomo su dieci in Luca 17:15-16 che tornò a ringraziare Gesù. Così disegnò biglietti colorati per ringraziare Dio e i suoi amici! Seguire Gesù significa aiutare chi fatica e ricordarsi sempre di dire grazie.'
+    },
+    tryIt: {
+      en: 'Help carry a heavy load for someone today, and say a genuine “thank you” to God and someone who helped you.',
+      it: 'Aiuta qualcuno a portare un peso o un compito oggi, e di’ un «grazie» sincero a Dio e a chi ti ha aiutato.'
+    }
   }
 });
 }

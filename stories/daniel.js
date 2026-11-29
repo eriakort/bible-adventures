@@ -112,6 +112,18 @@ B.register({
 <p><b>L’età di Daniele.</b> Daniele fu portato a Babilonia da giovane (Daniele 1). Al tempo di Dario aveva servito per molti decenni, perciò è disegnato anziano. La sua età esatta non è indicata.</p>
 <p><b>Cosa il gioco non mostra.</b> Daniele 6:24 dice che gli uomini che avevano accusato Daniele furono poi gettati nella fossa, insieme alle mogli e ai figli, e i leoni li sopraffecero. Il gioco omette questo versetto; potete leggerlo e parlarne con i bambini più grandi.</p>
 <p><b>«Dario il Medo».</b> Gli storici discutono ancora a quale sovrano si riferisca questo nome. Il gioco segue semplicemente il testo.</p>`
+  },
+  living: {
+    title: { en: 'Open-Window Prayer at Camp', it: 'La preghiera prima della pizza al campo' },
+    verse: { en: 'Daniel 6:10', it: 'Daniele 6:10' },
+    story: {
+      en: 'At summer camp, hot cheese pizza landed on the picnic table and everyone reached for a slice right away. Ben paused—would his cabinmates giggle if he closed his eyes to pray? Then he remembered Daniel in 6:10: even after a new law forbade praying, Daniel went home, opened his windows, knelt down, and thanked God three times a day just as before! Ben folded his hands anyway and quietly thanked God for their food and friends. When he opened his eyes, two other boys smiled and said, “Hey, wait for us next time—we want to pray too!”',
+      it: 'Al campo estivo, una teglia di pizza fumante arrivò sul tavolo di legno e tutti allungarono subito la mano. Beniamino si fermò: i suoi compagni avrebbero riso se avesse chiuso gli occhi per pregare? Poi ricordò Daniele 6:10: anche dopo la nuova legge che vietava di pregare, Daniele aprì le finestre, si mise in ginocchio e ringraziò Dio tre volte al giorno come sempre! Beniamino giunse le mani e ringraziò Dio con semplicità. Quando riaprì gli occhi, altri due ragazzi sorrisero dicendo: «Ehi, la prossima volta aspettaci, vogliamo pregare anche noi!»'
+    },
+    tryIt: {
+      en: 'Thank God before a meal or at bedtime today without hiding your faith—even if others around you don’t.',
+      it: 'Ringrazia Dio prima di un pasto o prima di dormire senza nascondere la tua fede, anche se gli altri intorno non lo fanno.'
+    }
   }
 });
 }

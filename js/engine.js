@@ -34,6 +34,11 @@ const UI = {
     title: 'Bible Adventures', tag: 'Play the stories, read the verses', choose: 'Choose a story',
     menu: '← All stories', next: 'Next', back: 'Back', again: 'Back to the stories',
     replay: 'Play again', nextStory: 'Next story →',
+    livingLabel: 'Story Time · Living the Verse',
+    tryThis: 'Try it this week:',
+    pledgeBtn: 'I’ll try this!',
+    pledgeDone: '✓ Challenge accepted!',
+    pledgeToast: 'Wonderful! God is with you as you live his Word!',
     read: 'Read aloud', reading: 'Reading…', q: 'Question',
     memory: 'Memory verse: pick the missing word',
     buildVerse: 'Memory verse: tap the words in order!',
@@ -51,7 +56,7 @@ const UI = {
     age57: 'Ages 5–7', age812: 'Ages 8–12',
     stickersBtn: 'Sticker Chest',
     stickersTitle: 'Story Sticker Chest',
-    stickersSub: 'Finish stories to collect every animated sticker. Tap any unlocked sticker to hear it chime!',
+    stickersSub: 'Finish stories to collect every animated sticker. Tap any unlocked sticker to hear it chime and read its Life Story!',
     stickerLocked: 'Finish this story to unlock',
     stickerUnlocked: (n) => `New sticker unlocked: ${n}!`,
     close: 'Close',
@@ -82,6 +87,11 @@ const UI = {
     title: 'Avventure nella Bibbia', tag: 'Gioca le storie, leggi i versetti', choose: 'Scegli una storia',
     menu: '← Tutte le storie', next: 'Avanti', back: 'Indietro', again: 'Torna alle storie',
     replay: 'Rigioca', nextStory: 'Storia successiva →',
+    livingLabel: 'Racconto · Vivere il versetto',
+    tryThis: 'Prova questa settimana:',
+    pledgeBtn: 'Ci provo!',
+    pledgeDone: '✓ Sfida accettata!',
+    pledgeToast: 'Bravissimo! Dio è con te mentre vivi la sua Parola!',
     read: 'Leggi ad alta voce', reading: 'Sto leggendo…', q: 'Domanda',
     memory: 'Versetto da ricordare: scegli la parola mancante',
     buildVerse: 'Versetto da ricordare: tocca le parole in ordine!',
@@ -99,7 +109,7 @@ const UI = {
     age57: '5–7 anni', age812: '8–12 anni',
     stickersBtn: 'Scrigno adesivi',
     stickersTitle: 'Scrigno degli adesivi',
-    stickersSub: 'Completa le storie per raccogliere tutti gli adesivi. Tocca un adesivo sbloccato per farlo brillare!',
+    stickersSub: 'Completa le storie per raccogliere tutti gli adesivi. Tocca un adesivo sbloccato per farlo brillare e leggere la sua storia di oggi!',
     stickerLocked: 'Completa la storia per sbloccarlo',
     stickerUnlocked: (n) => `Nuovo adesivo sbloccato: ${n}!`,
     close: 'Chiudi',
@@ -145,6 +155,8 @@ function toast(m, good) {
 function setSpeaking(mode) {
   document.body.classList.toggle('speaking-n', mode === 'n');
   document.body.classList.toggle('speaking-v', mode === 'v');
+  document.body.classList.toggle('speaking-l', mode === 'l');
+  document.body.classList.toggle('speaking-sl', mode === 'sl');
 }
 
 function clearHighlight() {
@@ -452,18 +464,40 @@ function totalStars() {
   return [s, m];
 }
 
+let activeStickerId = null;
+
+function renderStickerStory(s) {
+  const box = $('#stStoryBox');
+  if (!box) return;
+  if (!s || !s.living) { box.hidden = true; box.innerHTML = ''; return; }
+  const L = s.living;
+  box.hidden = false;
+  box.innerHTML = `<div class="living-head">
+      <div class="living-title">
+        <svg viewBox="0 0 80 80" aria-hidden="true">${B.STICKERS[s.id] || ''}</svg>
+        <div><span class="living-eyebrow">${U('livingLabel')} · ${T(L.verse)}</span><h4>${T(L.title)}</h4></div>
+      </div>
+      <button class="ghost" id="readStL">${SPK}<span>${U('read')}</span></button>
+    </div>
+    <p class="living-story" id="stLivingText">${T(L.story)}</p>
+    <div class="try-it"><p><b>${U('tryThis')}</b> ${T(L.tryIt)}</p></div>`;
+  $('#readStL')?.addEventListener('click', () => say('#stLivingText', 'sl'));
+}
+
 function openStickers() {
   SFX.tap();
   const dlg = $('#stickersDlg');
   $('#stTitle').textContent = U('stickersTitle');
   $('#stSub').textContent = U('stickersSub');
   $('#closeStickers').textContent = U('close');
+  const unlocked = B.stories.filter((s) => !!(store.get('ba-sticker-' + s.id) || (+store.get('ba-stars-' + s.id) || 0) > 0));
+  if (!unlocked.some((s) => s.id === activeStickerId)) activeStickerId = unlocked[0]?.id || null;
   $('#stGrid').innerHTML = B.stories.map((s) => {
     const best = +store.get('ba-stars-' + s.id) || 0;
     const got = !!(store.get('ba-sticker-' + s.id) || best > 0);
     const gold = best >= s.scenes.length;
     const art = B.STICKERS[s.id] || '';
-    return `<button class="sticker-card ${got ? 'got' : 'locked'}${gold ? ' gold' : ''}" data-sid="${s.id}" ${got ? '' : 'aria-disabled="true"'}>
+    return `<button class="sticker-card ${got ? 'got' : 'locked'}${gold ? ' gold' : ''}${s.id === activeStickerId ? ' sel' : ''}" data-sid="${s.id}" ${got ? '' : 'aria-disabled="true"'}>
       <svg viewBox="0 0 80 80" aria-hidden="true">${art}</svg>
       <b>${T(s.title)}</b>
       <span>${got ? (gold ? '★ ' + U('best')(best, s.scenes.length) : T(s.ref)) : U('stickerLocked')}</span>
@@ -471,15 +505,24 @@ function openStickers() {
   }).join('');
   $('#stGrid').querySelectorAll('.sticker-card.got').forEach((b) => b.addEventListener('click', () => {
     SFX.sparkle();
+    stopSpeech();
+    activeStickerId = b.dataset.sid;
+    $('#stGrid').querySelectorAll('.sticker-card.sel').forEach((c) => c.classList.remove('sel'));
+    b.classList.add('sel');
     b.classList.remove('pop');
     void b.offsetWidth;
     b.classList.add('pop');
+    const stObj = B.stories.find((x) => x.id === activeStickerId);
+    renderStickerStory(stObj);
   }));
+  const curObj = B.stories.find((x) => x.id === activeStickerId);
+  renderStickerStory(curObj);
   dlg.hidden = false;
   $('#closeStickers').focus();
 }
 
 function closeStickers() {
+  stopSpeech();
   $('#stickersDlg').hidden = true;
 }
 
@@ -795,13 +838,45 @@ function renderQuiz() {
     if (!last || !s.ok) return '';
     const nextIdx = B.stories.indexOf(story) + 1;
     const nxt = nextIdx > 0 && nextIdx < B.stories.length ? B.stories[nextIdx] : null;
+    const L = story.living;
+    const pledged = store.get('ba-pledge-' + story.id) === '1';
+    const livingHTML = L ? `<section class="living-card" aria-label="${U('livingLabel')}">
+        <div class="living-head">
+          <div class="living-title">
+            <svg viewBox="0 0 80 80" aria-hidden="true">${B.STICKERS[story.id] || ''}</svg>
+            <div><span class="living-eyebrow">${U('livingLabel')} · ${T(L.verse)}</span><h4>${T(L.title)}</h4></div>
+          </div>
+          <button class="ghost" id="readL">${SPK}<span>${U('read')}</span></button>
+        </div>
+        <p class="living-story" id="livingText">${T(L.story)}</p>
+        <div class="try-it">
+          <p><b>${U('tryThis')}</b> ${T(L.tryIt)}</p>
+          <button class="pledge-btn${pledged ? ' done' : ''}" id="pledgeBtn" aria-pressed="${pledged}">${pledged ? U('pledgeDone') : U('pledgeBtn')}</button>
+        </div>
+      </section>` : '';
     return `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(m - stars)} ${U('stars')(stars, m)}</div>
+      ${livingHTML}
       <div class="row" style="gap:8px;justify-content:flex-start">
         <button class="ghost" id="replayStory">${U('replay')}</button>
         ${nxt ? `<button class="primary" id="nextStory">${U('nextStory')}</button>` : ''}
       </div>`;
   };
   const bindEndActions = () => {
+    $('#readL')?.addEventListener('click', () => say('#livingText', 'l'));
+    $('#pledgeBtn')?.addEventListener('click', () => {
+      if (!story) return;
+      const key = 'ba-pledge-' + story.id;
+      const nextVal = store.get(key) === '1' ? '0' : '1';
+      store.set(key, nextVal);
+      if (nextVal === '1') {
+        SFX.win();
+        fx('sparkle', 480, 260);
+        toast(U('pledgeToast'), 1);
+      } else {
+        SFX.step();
+      }
+      renderQuiz();
+    });
     $('#replayStory')?.addEventListener('click', () => { SFX.tap(); openStory(story); });
     $('#nextStory')?.addEventListener('click', () => {
       SFX.tap();
@@ -1144,6 +1219,7 @@ document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('cli
   store.set('bg-lang', lang);
   stopSpeech();
   renderChrome();
+  if (!$('#stickersDlg').hidden) openStickers();
   if (!$('#challenge').hidden) renderChallenge();
   else if (story) renderText();
   else renderMenu();

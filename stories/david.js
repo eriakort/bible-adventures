@@ -159,6 +159,18 @@ B.register({
     it: `<p><b>L’altezza di Goliat.</b> Il testo ebraico seguito dalla NIV e dalla Nuova Riveduta dice sei cubiti e un palmo, circa 2,9 m. Il cubito variava, quindi è un valore approssimativo. Alcuni manoscritti antichi, tra cui i Rotoli del Mar Morto e la Settanta greca, dicono quattro cubiti e un palmo, circa 2 m. Il gioco segue il testo principale.</p>
 <p><b>Cosa il gioco non mostra.</b> 1 Samuele 17:51 dice che Davide prese la spada di Goliat e gli tagliò la testa. Il gioco mostra Goliat che cade con la faccia a terra (17:49) e i Filistei che fuggono, e lascia a voi la scelta di leggere il versetto 51 con i bambini più grandi.</p>
 <p><b>Dettagli fedeli al testo.</b> Cinque pietre lisce, la sacchetta e il bastone (17:40); l’elmo, la corazza e la spada di Saul tolti (17:38-39); l’elmo di bronzo di Goliat, la corazza a scaglie, le gambiere di bronzo, il giavellotto sulle spalle e lo scudiero davanti a lui (17:5-7, 41); l’aspetto fulvo e sano di Davide (17:42).</p>`
+  },
+  living: {
+    title: { en: 'Small Eli on the Playground', it: 'Il piccolo Elia in cortile' },
+    verse: { en: '1 Samuel 17:37, 45', it: '1 Samuele 17:37, 45' },
+    story: {
+      en: 'Eli was the shortest kid in his class, so when an older boy started snatching hats and teasing a shy first-grader near the swings, Eli’s heart thumped like a drum. He didn’t have giant muscles or a booming voice—just like shepherd-boy David stepping toward Goliath without heavy armor. Remembering 1 Samuel 17:45, Eli prayed silently and walked over in the strength of the Lord: “Hey, stop! Let’s all play tag together fairly.” Surprised by Eli’s calm kindness, the older boy handed back the hat. God doesn’t wait until you’re tall to use you—true courage comes from knowing God stands beside you!',
+      it: 'Elia era il bambino più basso della classe, così quando un ragazzo più grande cominciò a prendere in giro un piccolo di prima vicino alle altalene, il cuore di Elia batteva forte come un tamburo. Non aveva grandi muscoli né una voce tonante, proprio come il pastore Davide davanti a Goliat senza armatura. Ricordando 1 Samuele 17:45, Elia pregò in silenzio e si avvicinò con il coraggio del Signore: «Ehi, basta! Venite a giocare a acchiapparella con noi senza prepotenze». Sorpreso dalla sua calma, il ragazzo più grande restituì il berretto. Dio non aspetta che tu diventi grande per usarti: il vero coraggio nasce dal sapere che Dio è con te!'
+    },
+    tryIt: {
+      en: 'Stand up kindly for someone smaller or left out today, knowing God gives strength to the small.',
+      it: 'Difendi con gentilezza qualcuno più piccolo o lasciato solo oggi, sapendo che Dio dà forza anche ai più piccoli.'
+    }
   }
 });
 }

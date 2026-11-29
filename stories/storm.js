@@ -80,6 +80,18 @@ B.register({
     it: `<p><b>La barca.</b> Le barche da pesca sul lago di Galilea al tempo di Gesù erano lunghe circa 8 metri, con remi e una vela. Una barca di questo tipo del primo secolo è stata ritrovata vicino al lago nel 1986. Il gioco disegna una barca di quelle dimensioni, non una grande nave.</p>
 <p><b>Gli altri Vangeli.</b> Lo stesso episodio si trova in Matteo 8:23-27 e Luca 8:22-25, con piccole differenze. Il gioco segue Marco.</p>
 <p><b>Come è mostrato Gesù.</b> Gesù è disegnato come un uomo ebreo del primo secolo, senza aureola. La Bibbia non descrive il suo aspetto.</p>`
+  },
+  living: {
+    title: { en: 'Thunder Above the Backyard Tent', it: 'Tuoni sopra la tenda in giardino' },
+    verse: { en: 'Mark 4:39, 41', it: 'Marco 4:39, 41' },
+    story: {
+      en: 'BOOM! A sudden midnight thunderstorm rattled the backyard tent, and little Toby’s flashlight wobbled as fat raindrops drummed on the canvas roof. His big sister Sofia pulled the quilt snug around his shoulders and reminded him of Mark 4:39—Jesus stood up in a tossing fishing boat and told the wind and waves, “Quiet! Be still!” Together they prayed, “Jesus, even the storm obeys you—please give us peace right here in our tent,” and before long Toby fell fast asleep. Whenever worries boom loud inside us, Jesus is still in the boat with us!',
+      it: 'BUM! Un temporale notturno scoppiò all’improvviso sopra la tenda montata in giardino, e la torcia del piccolo Tobia tremava mentre la pioggia batteva forte sul telo. Sua sorella maggiore Sofia gli rimboccò la coperta e gli ricordò Marco 4:39: Gesù si alzò nella barca scossa dalle onde e disse al vento e al mare: «Taci, càlmati!» Insieme pregarono: «Gesù, persino il vento e il mare ti ubbidiscono: dona pace ai nostri cuori», e presto Tobia si addormentò sereno. Anche quando la paura fa rumore, Gesù è con noi nella barca!'
+    },
+    tryIt: {
+      en: 'When you feel scared at night or worried about tomorrow, pray to Jesus—the One whom wind and waves obey.',
+      it: 'Quando hai paura di notte o sei preoccupato per domani, prega Gesù: colui al quale persino il vento e il mare ubbidiscono.'
+    }
   }
 });
 }

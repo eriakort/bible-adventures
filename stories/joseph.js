@@ -118,6 +118,18 @@ B.register({
 <p><b>Venti sicli.</b> I bambini che conoscono i Vangeli potrebbero dire trenta monete d’argento, cioè il prezzo ricevuto da Giuda (Matteo 26:15). La domanda usa apposta questo tranello.</p>
 <p><b>Giuseppe in Egitto.</b> È disegnato rasato, vestito di lino bianco con una collana d’oro, secondo 41:14 e 41:42.</p>
 <p><b>Parti abbreviate.</b> La casa di Potifar, i sogni del coppiere e del panettiere in prigione e i vari viaggi dei fratelli in Egitto (Genesi 39-44) sono riassunti in una riga ciascuno. Vale la pena leggerli insieme.</p>`
+  },
+  living: {
+    title: { en: 'The Crash of the Brick Spaceship', it: 'Lo schianto dell’astronave di mattoncini' },
+    verse: { en: 'Genesis 45:5; 50:20', it: 'Genesi 45:5; 50:20' },
+    story: {
+      en: 'Marco spent three whole afternoons snapping together a towering toy spaceship—only for his little brother Luca to knock it over on purpose after Marco shouted, “No, you can’t touch it!” Marco’s ears burned red, and for one wild second he wanted to hide Luca’s favourite dump truck. Then he remembered Joseph telling his brothers in Genesis 50:20, “You intended to harm me, but God intended it for good.” Marco took a slow breath, hugged his grumpy brother, and asked, “Want to help rebuild an even cooler two-pilot space station?” Choosing forgiveness turned a ruined afternoon into the best game all week.',
+      it: 'Marco aveva passato tre pomeriggi interi a costruire un’enorme astronave di mattoncini, ma il fratellino Luca la fece crollare apposta dopo che Marco gli aveva urlato: «No, non puoi toccarla!». Le orecchie di Marco diventarono rosse dalla rabbia e per un attimo volle nascondere il camion preferito di Luca. Poi ricordò le parole di Giuseppe ai fratelli in Genesi 50:20: «Voi avevate pensato del male contro di me, ma Dio ha pensato di convertirlo in bene». Marco fece un bel respiro, abbracciò il fratellino e gli disse: «Ti va di costruire insieme una stazione spaziale a due piloti ancora più bella?» Il perdono trasformò un pomeriggio rovinato nel gioco più bello della settimana.'
+    },
+    tryIt: {
+      en: 'When someone hurts your feelings or ruins something, pray for a forgiving heart like Joseph’s and turn a rough moment into good.',
+      it: 'Quando qualcuno ti ferisce o rovina qualcosa di tuo, chiedi a Dio un cuore pronto a perdonare come Giuseppe e trasforma il male in bene.'
+    }
   }
 });
 

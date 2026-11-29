@@ -100,6 +100,18 @@ B.register({
 <p><b>Quattro racconti.</b> Ogni Vangelo racconta la Pasqua con dettagli diversi: quali donne andarono alla tomba, e se furono visti uno o due angeli. Ogni scena prende i dettagli dai versetti che cita, senza cercare di unire tutti i dettagli.</p>
 <p><b>Gli angeli.</b> Mostrati solo come luce, come nel resto del gioco.</p>
 <p><b>Versetti parziali.</b> Alcuni versetti sono mostrati in parte (segnati con «…» e una lettera dopo il numero), perché è stato possibile recuperarne solo una parte. Leggete i versetti completi insieme nella vostra Bibbia.</p>`
+  },
+  living: {
+    title: { en: 'The Butterfly on Grandpa’s Bench', it: 'La farfalla sulla panchina del nonno' },
+    verse: { en: 'Matthew 28:6; John 11:25', it: 'Matteo 28:6; Giovanni 11:25' },
+    story: {
+      en: 'When Ava’s grandpa went to be with Jesus, the garden bench where they used to read together felt very quiet and sad. On Easter morning, a bright yellow butterfly drifted right onto the wooden armrest! Mom squeezed Ava’s hand and read John 11:25: “I am the resurrection and the life. The one who believes in me will live, even though they die.” Because Jesus really walked out of the empty tomb (Matthew 28:6), goodbyes are never forever for those who trust him. Ava wiped a tear, smiled at the sunshine, and ran inside to share that living hope—just like Mary ran from the garden!',
+      it: 'Quando il nonno di Ava andò in cielo con Gesù, la panchina del giardino dove leggevano insieme sembrava troppo silenziosa e triste. La mattina di Pasqua, una farfalla giallo brillante si posò proprio sul bracciolo di legno! Mamma strinse la mano di Ava e lesse Giovanni 11:25: «Io sono la risurrezione e la vita; chi crede in me, anche se muore, vivrà». Poiché Gesù è davvero uscito dalla tomba vuota (Matteo 28:6), gli addii non sono mai per sempre per chi confida in lui. Ava asciugò una lacrima, sorrise al sole e corse in casa a portare quella gioia, proprio come Maria corse dal giardino!'
+    },
+    tryIt: {
+      en: 'Share the good news that Jesus is alive with someone you love, or cheer up someone who feels sad with his hope.',
+      it: 'Condividi la bella notizia che Gesù è vivo con chi ami, o incoraggia oggi qualcuno che è triste con la sua speranza.'
+    }
   }
 });
 }

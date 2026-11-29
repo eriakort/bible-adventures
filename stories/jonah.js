@@ -135,6 +135,18 @@ B.register({
 <p><b>Numeri dei versetti diversi.</b> Le Bibbie inglesi numerano il versetto del pesce Giona 1:17; le Bibbie italiane, seguendo l’ebraico, lo numerano 2:1. Per questo i versetti di Giona 2 in italiano hanno un numero in più. Il gioco mostra i numeri di ciascuna lingua.</p>
 <p><b>Cosa il gioco non mostra.</b> Il momento in cui Giona viene gettato in mare è raccontato ma non mostrato.</p>
 <p><b>Il finale.</b> Il libro di Giona termina con la domanda di Dio (4:10-11), senza una risposta di Giona. È una bella domanda di cui parlare insieme.</p>`
+  },
+  living: {
+    title: { en: 'Zoe’s Missed Turn—and Second Chance', it: 'La fuga di Zoe e la seconda occasione' },
+    verse: { en: 'Jonah 2:9; 3:10', it: 'Giona 2:10; 3:10' },
+    story: {
+      en: 'When Zoe kicked her soccer ball straight into Mr. Rossi’s geranium pot, she hid behind the garden shed instead of knocking on his door—just like Jonah hopping a boat away from Nineveh! Squished beside a spiderweb, Zoe felt her tummy twist tighter until she finally prayed, “Sorry, Lord, please make me brave enough to obey.” Stepping out with a dustpan and broom, she knocked, apologized, and offered to sweep the porch. Mr. Rossi grinned, handed her a cold lemonade, and forgave her! Just as God saved Jonah and showed mercy to Nineveh (3:10), he loves giving second chances when we turn back to him.',
+      it: 'Quando il pallone di Zoe colpì in pieno i gerani del signor Rossi, invece di suonare il campanello lei si nascose dietro la casetta degli attrezzi, proprio come Giona che fuggì sulla nave lontano da Ninive! Seduta lì tra le ragnatele, sentiva un nodo allo stomaco finché pregò: «Scusa Signore, dammi il coraggio di fare la cosa giusta». Presa la scopa, bussò alla porta, chiese scusa e aiutò a spazzare il vialetto. Il signor Rossi sorrise, le offrì una limonata fresca e la perdonò subito! Come Dio salvò Giona e usò bontà verso Ninive (3:10), così ama donare sempre una seconda possibilità.'
+    },
+    tryIt: {
+      en: 'Stop running from a chore or an apology today—pray, face it bravely, and accept God’s fresh start.',
+      it: 'Smetti di scappare da una scusa o da un impegno: prega, affrontalo con coraggio e accogli il nuovo inizio che Dio ti dà.'
+    }
   }
 });
 }

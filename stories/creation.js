@@ -137,6 +137,18 @@ B.register({
 <p><b>Adamo ed Eva.</b> Genesi 2:25 dice che l’uomo e la donna erano nudi e non ne provavano vergogna. Il gioco li mostra da lontano, dietro le piante, invece di dar loro vestiti di cui il testo non parla ancora.</p>
 <p><b>Come leggere i giorni.</b> I cristiani intendono i giorni di Genesi 1 in modi diversi. Il gioco segue semplicemente l’ordine del testo senza prendere posizione.</p>
 <p><b>Versetti.</b> Alcune scene (giorni 2-5) usano solo il racconto, con i riferimenti, così potete leggere quei versetti insieme nella vostra Bibbia.</p>`
+  },
+  living: {
+    title: { en: 'Maya’s Muddy Boots & the Sunday Picnic', it: 'Gli stivali infangati di Maia e il picnic della domenica' },
+    verse: { en: 'Genesis 1:31; 2:3', it: 'Genesi 1:31; 2:3' },
+    story: {
+      en: 'All week long Maya rushed from spelling quizzes to soccer practice until her boots were caked in mud and her brain felt dizzy. On Sunday morning, instead of hurrying again, Dad packed sandwiches and spread a blanket under a big oak tree. Watching shiny mallard ducks splash across the pond, Maya remembered Genesis 1:31 and 2:3—God made every feather, leaf, and cloud “very good,” and even rested to delight in what he made! Smiling, Maya picked up two stray juice wrappers by the bench and thanked God for a colourful world worth enjoying and caring for.',
+      it: 'Per tutta la settimana Maia aveva corso tra verifiche di scuola e allenamenti di calcio, finché i suoi stivali furono pieni di fango e la testa le girava. Domenica mattina, invece di correre ancora, papà preparò dei panini e stese una coperta sotto una grande quercia. Guardando le anatre tuffarsi nello stagno, Maia ricordò Genesi 1:31 e 2:3: Dio creò ogni piuma, foglia e nuvola «molto buono», e persino si riposò per godersi ciò che aveva fatto! Sorridente, raccolse due carte cadute vicino alla panchina e ringraziò Dio per un mondo meraviglioso da custodire e ammirare.'
+    },
+    tryIt: {
+      en: 'Spot three “very good” things God made today, thank him out loud, and take care of one little corner of his world.',
+      it: 'Trova tre cose «molto buone» create da Dio oggi, ringrazialo ad alta voce e prenditi cura di un piccolo angolo del suo mondo.'
+    }
   }
 });
 }

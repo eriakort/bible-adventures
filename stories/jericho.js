@@ -128,6 +128,18 @@ B.register({
 <p><b>La casa di Raab.</b> La sua casa era costruita sulle mura della città (2:15). Il testo non dice se quella parte delle mura rimase in piedi, ma solo che gli esploratori fecero uscire sana e salva la sua famiglia (6:22-23). Il gioco mostra la sua finestra ancora in piedi con la cordicella scarlatta.</p>
 <p><b>Le trombe.</b> La NIV dice «trombe di corno di montone» (shofar); la Nuova Riveduta dice «trombe squillanti». Il gioco disegna corni di montone.</p>
 <p><b>Cosa il gioco non mostra.</b> Giosuè 6:21 dice che la città e tutto ciò che conteneva furono distrutti. Il gioco termina con le mura che crollano e la famiglia di Raab salvata, e lascia a voi la lettura di quel versetto con i bambini più grandi.</p>`
+  },
+  living: {
+    title: { en: 'Seven Laps Around a Hard Puzzle', it: 'Sette giri intorno a un problema difficile' },
+    verse: { en: 'Joshua 6:2–4, 10', it: 'Giosuè 6:2-4, 10' },
+    story: {
+      en: 'Sam stared at his tricky division homework and felt like a brick wall stood right in front of his brain. After two mistakes he groaned and wanted to slam the notebook shut! Dad sat down and reminded him of Joshua 6:3–4: God didn’t ask Israel to bash down Jericho’s thick walls on day one, only to obey cheerfully one quiet lap at a time. Sam asked God for patience, stopped grumbling, and practiced one neat problem every afternoon. By Friday the “wall” tumbled down, proving that steady obedience and trust in God beat quitting every time!',
+      it: 'Samuele fissava i compiti di matematica e sentiva un muro di mattoni davanti alla testa. Dopo due errori sbuffò e voleva chiudere il quaderno! Papà si sedette accanto e gli ricordò Giosuè 6:3-4: Dio non chiese a Israele di abbattere subito le mura di Gerico a spallate, ma di ubbidire con pazienza un giro silenzioso alla volta. Samuele chiese pazienza a Dio, smise di lamentarsi e fece un esercizio ordinato ogni pomeriggio. Venerdì quel «muro» crollò, dimostrando che l’ubbidienza costante e la fiducia in Dio vincono sempre la fretta e la voglia di arrendersi!'
+    },
+    tryIt: {
+      en: 'Keep going faithfully on a tough chore or school task today without complaining, trusting God one step at a time.',
+      it: 'Continua con impegno e senza lamentarti un compito difficile o un aiuto in casa, fidandoti di Dio un passo alla volta.'
+    }
   }
 });
 }

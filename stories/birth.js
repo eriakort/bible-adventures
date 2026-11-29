@@ -110,6 +110,18 @@ B.register({
 <p><b>Stanza per gli ospiti o albergo?</b> La parola greca in Luca 2:7 può indicare una stanza per gli ospiti o un alloggio. La NIV dice «no guest room»; la Nuova Riveduta dice «nell’albergo».</p>
 <p><b>I magi.</b> Matteo non dice quanti fossero i magi, né che fossero re. Trovarono Gesù bambino in una casa (2:11), probabilmente qualche tempo dopo la nascita (vedi 2:16). Per questo il gioco tiene i pastori e i magi in scene separate.</p>
 <p><b>Versetti parziali.</b> Alcuni versetti sono mostrati in parte (segnati con «…» e una lettera dopo il numero, come 2:7b), perché è stato possibile recuperarne solo una parte. Leggete i versetti completi insieme nella vostra Bibbia.</p>`
+  },
+  living: {
+    title: { en: 'Making Room at the Lunch Table', it: 'Fare posto a tavola' },
+    verse: { en: 'Luke 2:7b, 11', it: 'Luca 2:7b, 11' },
+    story: {
+      en: 'On the noisy Friday before Christmas break, every bench in the school lunchroom was packed with paper snowflakes and giggling friends. Then Clara spotted a new student standing shyly by the trash bin holding his tray with nowhere to sit. She remembered Luke 2:7: when Jesus our Saviour was born (2:11), there was no guest room for him at all, yet he still came to welcome everyone! Clara slid her backpack onto the floor, scooted over, and waved him right beside her. Making room for someone new is one of the best gifts we can give King Jesus all year round!',
+      it: 'Il venerdì prima delle vacanze di Natale, ogni panca della mensa era piena di fiocchi di neve di carta e risate. Poi Clara vide un compagno nuovo fermo vicino alla porta con il vassoio in mano, senza un posto dove sedersi. Ricordò Luca 2:7: quando Gesù nostro Salvatore nacque (2:11), non c’era posto per loro, eppure lui venne ad accogliere tutti! Clara spostò subito lo zaino a terra, si strinse un po’ e gli fece cenno di sedersi accanto a lei. Fare posto a chi è solo è uno dei doni più belli che possiamo offrire a Gesù tutto l’anno!'
+    },
+    tryIt: {
+      en: 'Notice someone sitting or playing alone today and make room for them with a warm smile.',
+      it: 'Nota chi oggi è seduto o gioca da solo e fagli posto accanto a te con un sorriso.'
+    }
   }
 });
 }
